@@ -127,6 +127,10 @@ details.opts>summary .muted{font-weight:400;font-size:12.5px}
 p.ok{color:#17663a}
 .pce a.btn{display:inline-block;font:inherit;border-radius:9px;padding:7px 12px;background:#1f9d55;color:#fff;font-weight:700;text-decoration:none}
 .upd{border:2px solid #1f9d55}
+.pce #upd-pill{border:0;border-radius:999px;background:#ffc53d;color:#1b2232;font-size:12.5px;font-weight:700;padding:3px 10px;white-space:nowrap}
+.pce #upd-pill .it{--s:18px;vertical-align:-4px}
+#ver{text-align:center;margin:10px 0 4px}
+#ver .old{color:#b45309}
 .upd ul{margin:4px 0;padding-left:18px}
 h3.sub{margin:16px 0 4px;font-size:15px}
 .where{margin:2px 0 0;padding-left:16px;font-size:12px;color:var(--mute)}
@@ -227,6 +231,8 @@ h3.sub{margin:16px 0 4px;font-size:15px}
   .pce-h h1{font-size:17px;margin:0 2px 0 0;white-space:nowrap;flex:none}
   .pce-h .pill{font-size:11.5px;padding:2px 8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .pce-h .pill.bad{white-space:normal}
+  .pce-top.old .pill:not(.bad){display:none} /* the update button takes its place */
+  .pce #upd-pill{font-size:11.5px;padding:2px 8px}
   .pce-h .who,.pce-h .when,.pce-h #data-pill{display:none}
   .pce-h .hb{flex:none}
   .pce-h .hb{font-size:15px;padding:4px 9px;min-width:36px}

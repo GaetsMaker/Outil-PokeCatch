@@ -252,7 +252,7 @@ const header = [
   `// @supportURL   ${PAGE}/issues`,
   ...manifest.content_scripts[0].matches.map((m) => `// @match        ${m}`),
   `// @updateURL    ${RAW}outil-pokecatch.user.js`,
-  `// @downloadURL  ${REL}outil-pokecatch.user.js`,
+  `// @downloadURL  ${RAW}outil-pokecatch.user.js`,
   '// @grant        none',
   '// @run-at       document-idle',
   '// @noframes',

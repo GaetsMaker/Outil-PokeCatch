@@ -23,3 +23,5 @@
 + 'Done: tap to see the result'
 - 'le calculateur n’a pas pu démarrer'
 + 'the calculator could not start'
+- Outil Poke'Catch : une nouvelle version est disponible
++ Outil Poke'Catch: a new version is available

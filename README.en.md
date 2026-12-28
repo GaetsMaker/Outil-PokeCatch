@@ -87,10 +87,14 @@ The tool follows the game's language: French if the game is in French, English f
 
 ### Update
 
+At the very bottom of the calculator, the tool gives your version and says whether it is **up to date**, with a **Check** button. When a
+new version exists, a **yellow dot** appears on the floating button in the game, and a yellow **Update** button at the top of the
+calculator: tap it to see what's new, the link and the steps.
+
 - **Script**: your script manager installs new versions by itself.
-- **Orion**: the tool shows “New version available” with the link. In Orion's extensions, swipe the old version from right to left to
-  remove it, then install the new file. Your settings and results are kept.
-- **Firefox add-on**: same notice. Install the new file **over the old one**, without removing it: removing it would erase your
+- **Orion**: download the file with the green button. In Orion's extensions, swipe the old version from right to left to remove it, then
+  tap **+** and choose the new file. Your settings and results are kept.
+- **Firefox add-on**: install the new file **over the old one**, without removing it: removing it would erase your
   settings and results.
 
 ### Uninstall

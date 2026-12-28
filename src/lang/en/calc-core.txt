@@ -538,18 +538,38 @@
 + `Took ${num(d.ms / 1000, 1)} s.`
 
 # ---------- a new version ----------
-- 'Télécharger pour Firefox (.xpi)'
-+ 'Download for Firefox (.xpi)'
+- </i>Mise à jour</button>
++ </i>Update</button>
+- la ${esc(info.version)} est disponible</b>
++ ${esc(info.version)} is available</b>
+- </i>Mettre à jour</button>
++ </i>Update</button>
+- 'impossible de vérifier (pas de réseau ?) <
++ 'could not check (no connection?) <
+- >Réessayer</button>
++ >Try again</button>
+- ✓ à jour</span> (vérifié le ${esc(when)}) <
++ ✓ up to date</span> (checked ${esc(when)}) <
+- >Vérifier</button>
++ >Check</button>
+- 'Vérification…'
++ 'Checking…'
+- 'Mettre à jour (fichier pour Firefox)'
++ 'Update (file for Firefox)'
 - 'Mettre à jour le script'
 + 'Update the script'
-- 'Télécharger pour Orion (.zip)'
-+ 'Download for Orion (.zip)'
-- 'Ton gestionnaire de scripts l’installe en général tout seul ; sinon, touche le bouton.'
-+ 'Your script manager usually installs it by itself; otherwise, tap the button.'
-- 'Télécharge le fichier puis ouvre-le avec Firefox.'
-+ 'Download the file, then open it with Firefox.'
-- 'Télécharge le fichier, puis dans Orion : réglages des extensions, retire l’ancienne version et installe le nouveau fichier.'
-+ 'Download the file, then in Orion, in the extensions: remove the old version and install the new file.'
+- 'Mettre à jour (fichier pour Orion)'
++ 'Update (file for Orion)'
+- Ton gestionnaire de scripts l’installe en général tout seul ; sinon, touche le bouton, puis recharge le jeu.
++ Your script manager usually installs it by itself; otherwise, tap the button, then reload the game.
+- Télécharge le fichier avec le bouton, puis ouvre-le avec Firefox, sans retirer l’ancienne version : tes réglages sont gardés.
++ Download the file with the button, then open it with Firefox, without removing the old version: your settings are kept.
+- Touche le bouton pour télécharger le fichier. Ne le décompresse pas.
++ Tap the button to download the file. Don’t unzip it.
+- Dans les extensions d’Orion, retire l’ancienne version (sur iPhone, fais-la glisser de droite à gauche).
++ In Orion’s extensions, remove the old version (on iPhone, swipe it from right to left).
+- Touche <b>+</b> et choisis le nouveau fichier.</li><li>Recharge le jeu. Tes réglages et tes résultats sont gardés.
++ Tap <b>+</b> and choose the new file.</li><li>Reload the game. Your settings and results are kept.
 - Nouvelle version ${esc(info.version)} disponible</b> <span class="small muted">(tu as la ${esc(env.version)})</span>
 + New version ${esc(info.version)} available</b> <span class="small muted">(you have ${esc(env.version)})</span>
 - >Plus tard</button>

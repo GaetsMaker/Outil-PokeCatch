@@ -16,11 +16,55 @@
 //   createRunner(DATA) -> object with postMessage(msg) and onmessage / onerror, answering like calc-handler.js
 //   onClose()      closes the panel (overlay only)
 //   applyTeam(job) puts a team into the game (optional; see game-team.js) and returns a message for the player, if any
+//   version, flavor  this add-on's version, and which form it is ('orion', 'firefox', 'userscript'), to tell when a newer one exists
+//   onUpdate(u)    told what is known about newer versions (see update.state), each time it is read (optional)
 //   headless       true: nothing is drawn, only .game is used (Firefox's background page)
 // }
 // It returns { refresh(), game }; "game" answers the buttons on the game's own pages (game-buttons.js).
 'use strict';
-globalThis.PCECalc = { start };
+
+async function getJSON(url, ms) {
+  const ctl = new AbortController();
+  const t = ms ? setTimeout(() => ctl.abort(), ms) : null;
+  try {
+    const r = await fetch(url, { signal: ctl.signal, cache: 'no-cache' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return await r.json();
+  } finally { clearTimeout(t); }
+}
+
+// ---------- a newer version of the add-on ----------
+// dist/version.json on GitHub says which version is the latest and what changed. Read by itself every 6 hours at most, and when the
+// player asks for it. What it said is kept in the browser: { at: when, info: the file, later: the version the player put off }.
+const UPDATE_URL = '__PCE_RAW__version.json';
+const UPDATE_KEY = 'pce-update';
+let updateMem = {}; // the same, when the browser's storage is blocked
+const update = {
+  read() { try { return JSON.parse(localStorage.getItem(UPDATE_KEY)) || updateMem; } catch { return updateMem; } },
+  write(patch) {
+    updateMem = { ...update.read(), ...patch };
+    try { localStorage.setItem(UPDATE_KEY, JSON.stringify(updateMem)); } catch { /* storage blocked */ }
+  },
+  newer(a, b) {
+    const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
+    for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+    return false;
+  },
+  // what is known for this version: { info, at, old: a newer one exists, later: the player put it off, failed: GitHub did not answer }
+  state(version, failed = false) {
+    const { info = null, at = 0, later } = update.read();
+    const old = !!info?.version && update.newer(info.version, version);
+    return { info, at, old, later: old && later === info.version, failed };
+  },
+  async check(version, force) {
+    const st = update.read();
+    if (!force && st.info?.version && Date.now() - (st.at || 0) < 6 * 3600e3) return update.state(version);
+    const info = await getJSON(UPDATE_URL, 8000).catch(() => null);
+    if (info?.version) update.write({ at: Date.now(), info });
+    return update.state(version, !info?.version);
+  },
+};
+globalThis.PCECalc = { start, update };
 
 function template(mode) {
   const overlay = mode === 'overlay';
@@ -33,6 +77,7 @@ function template(mode) {
       <h1><i class="it it-vs-recorder"></i>Outil Poke'Catch</h1>
       <span id="save-pill" class="pill">Chargement…</span>
       <span id="data-pill" class="pill muted"></span>
+      <button type="button" id="upd-pill" hidden><i class="it it-up-grade"></i>Mise à jour</button>
       <span class="sp"></span>
       ${overlay ? '<button type="button" id="reread" class="hb" title="Relire ma boîte dans le jeu"><i class="it it-box-link"></i></button><button type="button" id="close" class="hb" title="Fermer">✕</button>' : ''}
     </div>
@@ -241,6 +286,7 @@ function template(mode) {
       </div>
     </div>
 
+    <div id="ver" class="small muted" hidden></div>
     <footer id="foot" class="small muted"></footer>
   </div>
   <div id="toast" hidden></div>
@@ -266,6 +312,54 @@ async function start(env) {
     input.addEventListener('blur', () => { check(); clearInterval(t); });
   };
 
+  // ---------- is this version up to date? ----------
+  // At the top, a notice with the changes and the file to install (the add-on cannot install itself; the userscript managers do it),
+  // which "Plus tard" closes; then the "Mise à jour" button stays at the top, and the line at the bottom says it too.
+  function showUpdate(u) {
+    if (env.onUpdate) env.onUpdate(u);
+    const { info } = u;
+    $('#upd-pill').hidden = !u.old;
+    $('.pce-top').classList.toggle('old', u.old);
+    const when = u.at ? new Date(u.at).toLocaleString('fr-FR', { dateStyle: 'short', timeStyle: 'short' }) : '';
+    const line = $('#ver');
+    line.hidden = false;
+    line.innerHTML = `<b>Version ${esc(env.version)}</b> · ${u.old ? `<b class="old">la ${esc(info.version)} est disponible</b> <button type="button" class="small" data-ver="show"><i class="it it-up-grade"></i>Mettre à jour</button>`
+      : u.failed ? 'impossible de vérifier (pas de réseau ?) <button type="button" class="ghost small" data-ver="check">Réessayer</button>'
+        : `<span class="ok">✓ à jour</span> (vérifié le ${esc(when)}) <button type="button" class="ghost small" data-ver="check">Vérifier</button>`}`;
+    const box = $('#upd');
+    if (!u.old) { box.hidden = true; return; }
+    const files = { ...info.files, ...info.downloads };
+    const flavor = env.flavor || 'orion';
+    const link = flavor === 'firefox' ? files.firefox : flavor === 'userscript' ? files.userscript : files.orion;
+    const what = flavor === 'firefox' ? 'Mettre à jour (fichier pour Firefox)' : flavor === 'userscript' ? 'Mettre à jour le script' : 'Mettre à jour (fichier pour Orion)';
+    const how = flavor === 'userscript'
+      ? '<p class="small">Ton gestionnaire de scripts l’installe en général tout seul ; sinon, touche le bouton, puis recharge le jeu.</p>'
+      : flavor === 'firefox' ? '<p class="small">Télécharge le fichier avec le bouton, puis ouvre-le avec Firefox, sans retirer l’ancienne version : tes réglages sont gardés.</p>'
+        : `<ol class="small"><li>Touche le bouton pour télécharger le fichier. Ne le décompresse pas.</li>
+          <li>Dans les extensions d’Orion, retire l’ancienne version (sur iPhone, fais-la glisser de droite à gauche).</li>
+          <li>Touche <b>+</b> et choisis le nouveau fichier.</li><li>Recharge le jeu. Tes réglages et tes résultats sont gardés.</li></ol>`;
+    const notes = (info.changes || []).filter((c) => update.newer(c.version, env.version)).flatMap((c) => c.notes || []).slice(0, 8);
+    box.innerHTML = `<b><i class="it it-up-grade"></i>Nouvelle version ${esc(info.version)} disponible</b> <span class="small muted">(tu as la ${esc(env.version)})</span>
+      ${notes.length ? `<ul class="small">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
+      ${how}
+      <div class="row">${link && /^https:\/\/(raw\.githubusercontent|github)\.com\//.test(link) ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${what}</a>` : ''}
+      <button type="button" class="ghost" id="upd-later">Plus tard</button></div>`;
+    box.hidden = u.later;
+    $('#upd-later').addEventListener('click', () => { update.write({ later: info.version }); showUpdate(update.state(env.version)); });
+  }
+  const openUpdate = () => { const box = $('#upd'); box.hidden = false; box.scrollIntoView({ block: 'center' }); };
+  const lookUpdate = async (force) => { if (env.version && !env.headless) showUpdate(await update.check(env.version, force)); };
+  $('#upd-pill').addEventListener('click', openUpdate);
+  $('#ver').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-ver]');
+    if (!b) return;
+    if (b.dataset.ver === 'show') { openUpdate(); return; }
+    b.disabled = true;
+    b.textContent = 'Vérification…';
+    await lookUpdate(true);
+  });
+  lookUpdate();
+
   try {
     const TIER_FR = ['Normal', 'Élite I', 'Élite II', 'Élite III', 'Élite IV', 'Élite V', 'Élite ✦ chromatique'];
     const REGION_FR = { kanto: 'Kanto', johto: 'Johto', hoenn: 'Hoenn', sinnoh: 'Sinnoh', unova: 'Unys', kalos: 'Kalos' };
@@ -288,15 +382,6 @@ async function start(env) {
     const savePref = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(pref)); } catch { /* private mode */ } };
 
     // ---------- data: bundled with the add-on, replaced by a newer copy from GitHub when there is one ----------
-    async function getJSON(url, ms) {
-      const ctl = new AbortController();
-      const t = ms ? setTimeout(() => ctl.abort(), ms) : null;
-      try {
-        const r = await fetch(url, { signal: ctl.signal, cache: 'no-cache' });
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return await r.json();
-      } finally { clearTimeout(t); }
-    }
     const { bundled, FR, SPR } = await env.loadAssets();
     let DATA = bundled;
     let dataFrom = 'intégrées à l’addon';
@@ -1114,47 +1199,6 @@ async function start(env) {
         +20 % sur une stat, ou +10 % sur deux.`);
       notes.push(`Calculé en ${num(d.ms / 1000, 1)} s.`);
       return `${r.teams.map(card).join('')}<p class="small muted">${notes.join(' ')}</p>`;
-    }
-
-    // ---------- a newer version of the add-on ----------
-    // dist/version.json on GitHub says which version is the latest and what changed; read at most twice a day.
-    // The add-on cannot install itself: the notice gives the file to download (the userscript managers update by themselves).
-    const UPDATE_URL = '__PCE_RAW__version.json';
-    const newer = (a, b) => {
-      const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
-      for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
-      return false;
-    };
-    async function checkUpdate() {
-      if (!env.version) return;
-      let st = {};
-      try { st = JSON.parse(localStorage.getItem('pce-update') || '{}') || {}; } catch { /* storage blocked */ }
-      let info = st.info;
-      if (!info || Date.now() - (st.at || 0) > 12 * 3600e3) {
-        info = await getJSON(UPDATE_URL, 8000).catch(() => null) || info;
-        try { localStorage.setItem('pce-update', JSON.stringify({ ...st, at: Date.now(), info })); } catch { /* storage blocked */ }
-      }
-      if (!info || !info.version || !newer(info.version, env.version) || st.later === info.version) return;
-      const files = { ...info.files, ...info.downloads };
-      const flavor = env.flavor || 'orion';
-      const link = flavor === 'firefox' ? files.firefox : flavor === 'userscript' ? files.userscript : files.orion;
-      const what = flavor === 'firefox' ? 'Télécharger pour Firefox (.xpi)' : flavor === 'userscript' ? 'Mettre à jour le script' : 'Télécharger pour Orion (.zip)';
-      const how = flavor === 'userscript'
-        ? 'Ton gestionnaire de scripts l’installe en général tout seul ; sinon, touche le bouton.'
-        : flavor === 'firefox' ? 'Télécharge le fichier puis ouvre-le avec Firefox.'
-          : 'Télécharge le fichier, puis dans Orion : réglages des extensions, retire l’ancienne version et installe le nouveau fichier.';
-      const notes = (info.changes || []).filter((c) => newer(c.version, env.version)).flatMap((c) => c.notes || []).slice(0, 8);
-      const box = $('#upd');
-      box.innerHTML = `<b>🆕 Nouvelle version ${esc(info.version)} disponible</b> <span class="small muted">(tu as la ${esc(env.version)})</span>
-        ${notes.length ? `<ul class="small">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
-        <p class="small muted">${how}</p>
-        <div class="row">${link && /^https:\/\/(raw\.githubusercontent|github)\.com\//.test(link) ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${what}</a>` : ''}
-        <button type="button" class="ghost" id="upd-later">Plus tard</button></div>`;
-      box.hidden = false;
-      $('#upd-later').addEventListener('click', () => {
-        box.hidden = true;
-        try { localStorage.setItem('pce-update', JSON.stringify({ ...st, at: Date.now(), info, later: info.version })); } catch { /* storage blocked */ }
-      });
     }
 
     // ---------- the Pokémon to go and get ----------
@@ -2575,11 +2619,11 @@ async function start(env) {
     await restore();
     paintTabs();
     renderAll();
-    checkUpdate();
     return {
       game,
       // the overlay re-reads the save each time it is opened
       async refresh() {
+        lookUpdate();
         const r = await readSave();
         const l = await readLend();
         await readDay();

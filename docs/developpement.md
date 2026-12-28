@@ -35,8 +35,8 @@ tu changes un texte, change aussi sa ligne dans `src/lang/en/`. Les noms des Pok
 
 1. Augmente `version` dans `src/orion/manifest.json` et `src/firefox/manifest.json`.
 2. Ajoute la version et ses nouveautés en haut de `src/changes.json`, en français (`notes`) et en anglais (`en`).
-3. Lance `node build/build.mjs`, puis envoie tout, `dist/` compris : les joueurs sont prévenus à la prochaine ouverture (au plus tard
-   12 heures après), et le script se met à jour tout seul.
+3. Lance `node build/build.mjs`, puis envoie tout, `dist/` compris : les joueurs sont prévenus à la prochaine ouverture du jeu (au
+   plus tard 6 heures après), et le script se met à jour tout seul.
 4. Pour que les téléchargements soient comptés, publie la version sur GitHub (**Releases**, **Draft a new release**), avec l'étiquette
    `vX.Y.Z` et les trois fichiers de `dist/`, sans changer leurs noms : `outil-pokecatch-orion.zip`, `outil-pokecatch-firefox.xpi` et
    `outil-pokecatch.user.js`.
@@ -48,8 +48,8 @@ L'adresse des mises à jour vient de `build/config.json` : si le dépôt change 
 ### Les téléchargements
 
 `https://api.github.com/repos/GaetsMaker/Outil-PokeCatch/releases` donne le nombre de téléchargements de chaque fichier
-(`download_count`). Sont comptés : les fichiers pour Orion et pour Firefox, et les mises à jour automatiques du script (`@downloadURL`). La
-première installation du script ne l'est pas : son lien ouvre le fichier de `dist/`, que les gestionnaires de scripts savent installer.
+(`download_count`). Sont comptés : les fichiers pour Orion et pour Firefox. Le script ne l'est pas : il s'installe et se met à jour
+depuis `dist/` (`@downloadURL`), pour que ses mises à jour marchent même si une version n'est pas publiée dans les Releases.
 
 ## Bon à savoir
 

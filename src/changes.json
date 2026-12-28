@@ -1,5 +1,16 @@
 [
   {
+    "version": "1.17.0",
+    "notes": [
+      "L’addon dit s’il est à jour : une ligne en bas du calculateur donne ta version, avec un bouton « Vérifier ».",
+      "Quand une nouvelle version existe, un point jaune apparaît sur le bouton flottant dans le jeu, et un bouton « Mise à jour » en haut du calculateur, avec le lien et les étapes."
+    ],
+    "en": [
+      "The add-on says whether it is up to date: a line at the bottom of the calculator gives your version, with a “Check” button.",
+      "When a new version exists, a yellow dot appears on the floating button in the game, and an “Update” button at the top of the calculator, with the link and the steps."
+    ]
+  },
+  {
     "version": "1.16.1",
     "notes": [
       "Les prochaines mises à jour se téléchargeront depuis la page des versions sur GitHub, qui compte les téléchargements : un simple total, rien sur toi. Rien d’autre ne change."

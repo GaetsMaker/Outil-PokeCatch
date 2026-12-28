@@ -139,6 +139,7 @@
         createRunner,
         version: A.version,
         flavor: A.flavor,
+        onUpdate: paintDot,
         // the language chosen by the player (applied when the page is loaded again)
         lang: {
           choice: ls.get(globalThis.PCELang.KEY) || '',
@@ -231,11 +232,15 @@
     @keyframes pce-pulse{50%{transform:scale(1.15)}}
     .tip{position:absolute;top:44px;white-space:nowrap;font:600 12px -apple-system,system-ui,sans-serif;background:#1f9d55;color:#fff;border-radius:8px;
       padding:4px 8px;box-shadow:0 3px 10px rgba(0,0,0,.3);pointer-events:none}
-    .tip[hidden]{display:none}</style>
+    .tip[hidden],.dot[hidden]{display:none}
+    .dot{position:absolute;top:-4px;right:-4px;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:#ffc53d;border:2px solid #fff;pointer-events:none}</style>
     <button type="button" aria-label="Outil Poke'Catch" title="Outil Poke'Catch : meilleure équipe avec ta boîte (fais-moi glisser pour me déplacer)"><img src="__PCE_ICON:vs-recorder__" alt=""></button>
-    <span class="tip" hidden>Calcul terminé ✓</span>`;
+    <span class="dot" hidden></span><span class="tip" hidden>Calcul terminé ✓</span>`;
   const btn = fr.querySelector('button');
   const tipEl = fr.querySelector('.tip');
+  // a yellow dot on the button when a newer version exists, until the player reads the notice and taps "Plus tard"
+  const dot = fr.querySelector('.dot');
+  function paintDot(u) { dot.hidden = !(u && u.old && !u.later); paintFab(); }
   let tipTimer = null;
   function paintFab() {
     const hidden = !panel || panel.style.display === 'none';
@@ -246,7 +251,7 @@
     btn.style.setProperty('--p', `${Math.max(3, Math.min(100, act.pct)).toFixed(0)}%`);
     if (run || done) btn.textContent = run ? `${Math.round(act.pct)}%` : '✓';
     else if (!btn.querySelector('img')) btn.replaceChildren(FAB_IMG.cloneNode()); // the Enregistreur VS, the calculator's item
-    btn.title = run ? 'Calcul en cours : touche pour voir' : done ? 'Calcul terminé : touche pour voir le résultat' : "Outil Poke'Catch : meilleure équipe avec ta boîte (fais-moi glisser pour me déplacer)";
+    btn.title = run ? 'Calcul en cours : touche pour voir' : done ? 'Calcul terminé : touche pour voir le résultat' : !dot.hidden ? "Outil Poke'Catch : une nouvelle version est disponible" : "Outil Poke'Catch : meilleure équipe avec ta boîte (fais-moi glisser pour me déplacer)";
     const showTip = done && tipEl.hidden;
     tipEl.hidden = !done;
     tipEl.style.cssText = side === 'left' ? 'left:0' : 'right:0';
@@ -302,6 +307,12 @@
   window.addEventListener('resize', () => { if (!dragging) place(); });
   place();
   (document.body || document.documentElement).appendChild(fab);
+
+  // is there a newer version? Looked up without opening the calculator, a little after the game and then every hour (GitHub is asked
+  // every 6 hours at most, see calc-core.js)
+  const look = () => { if (!document.hidden) globalThis.PCECalc.update.check(A.version).then(paintDot, () => {}); };
+  setTimeout(look, 5000);
+  setInterval(look, 3600e3);
 
   // ---------- the buttons on the legendaries' pages (game-buttons.js) ----------
   // The same calculator as the panel, started hidden the first time a legendary's page is on screen.

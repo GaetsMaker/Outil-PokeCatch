@@ -68,6 +68,22 @@ function lzRun(what, req) {
   return id;
 }
 
+// ---------- a newer version of the add-on? ----------
+// Looked up when the game is opened (GitHub is asked every 6 hours at most, see calc-core.js); content.js then shows a dot on its button.
+let lookedAt = 0;
+async function lookUpdate() {
+  let at = 0;
+  try { at = JSON.parse(localStorage.getItem('pce-update')).at || 0; } catch { /* never looked up */ }
+  if (Date.now() - Math.max(at, lookedAt - 5.5 * 3600e3) < 6 * 3600e3) return; // no answer from GitHub: tried again after half an hour
+  lookedAt = Date.now();
+  if (!globalThis.PCECalc) {
+    globalThis.PCE_LANG = await language();
+    await loadScript('calc-core.js');
+  }
+  const u = await globalThis.PCECalc.update.check(api.runtime.getManifest().version);
+  await api.storage.local.set({ newVersion: u.old && !u.later ? u.info.version : '' });
+}
+
 // the game's tab, to send it the teams to put in the game (the most recent one the game page reported).
 // Kept in storage.session, because this script is unloaded when idle.
 let memTab = null;
@@ -79,6 +95,7 @@ api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (msg.type === 'open-calc' || msg.type === 'game-here') {
     if (sender.tab) rememberTab(sender.tab.id);
     if (msg.type === 'open-calc') openCalc(msg.req);
+    else lookUpdate().catch(() => {});
     return undefined;
   }
   if (msg.type === 'lz-run') { sendResponse({ id: lzRun(msg.what, msg.req) }); return undefined; }

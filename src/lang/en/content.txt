@@ -5,3 +5,5 @@
 + Outil Poke'Catch: the game’s save can’t be found on this page. Start playing, wait a few seconds, then try again.
 - 'le calcul s’est arrêté, réessaie'
 + 'the search stopped, try again'
+- Outil Poke'Catch : une nouvelle version est disponible
++ Outil Poke'Catch: a new version is available

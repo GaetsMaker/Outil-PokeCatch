@@ -46,6 +46,8 @@
     createRunner: () => new Worker('worker.js', { name: globalThis.PCE_LANG }),
     version: api.runtime.getManifest().version,
     flavor: 'firefox',
+    // the game page's button shows a dot when a newer version exists (content.js)
+    onUpdate: (u) => { api.storage.local.set({ newVersion: u.old && !u.later ? u.info.version : '' }).catch(() => {}); },
     // the language chosen by the player (applied when the page is loaded again)
     lang: {
       choice: choice.langChoice || '',

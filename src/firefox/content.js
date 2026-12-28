@@ -71,7 +71,17 @@
       padding:5px 9px;font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;display:none}
     button:hover + .tip{display:block}
     button img{display:block;width:30px;height:30px;margin:5px;image-rendering:pixelated}
-  </style><button type="button" aria-label="Outil Poke'Catch"><img src="__PCE_ICON:vs-recorder__" alt=""></button><span class="tip">Outil Poke'Catch : meilleure équipe avec ta boîte</span>`;
+    .dot{position:fixed;left:40px;bottom:40px;z-index:2147483647;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:#ffc53d;border:2px solid #fff;pointer-events:none}
+    .dot[hidden]{display:none}
+  </style><button type="button" aria-label="Outil Poke'Catch"><img src="__PCE_ICON:vs-recorder__" alt=""></button><span class="tip">Outil Poke'Catch : meilleure équipe avec ta boîte</span><i class="dot" hidden></i>`;
+  // a dot on the button when the calculator has seen a newer version of the add-on
+  const newVersion = (v) => {
+    const old = !!v && v.localeCompare(api.runtime.getManifest().version, undefined, { numeric: true }) > 0;
+    root.querySelector('.dot').hidden = !old;
+    root.querySelector('.tip').textContent = old ? "Outil Poke'Catch : une nouvelle version est disponible" : "Outil Poke'Catch : meilleure équipe avec ta boîte";
+  };
+  api.storage.local.get(['newVersion']).then((s) => newVersion(s.newVersion)).catch(() => {});
+  api.storage.onChanged.addListener((ch, area) => { if (area === 'local' && ch.newVersion) newVersion(ch.newVersion.newValue); });
   root.querySelector('button').addEventListener('click', async () => {
     const ok = await sync();
     if (!ok) {

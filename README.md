@@ -88,10 +88,14 @@ tout en bas du calculateur, **Langue · Language**, puis **Recharger maintenant*
 
 ### Mettre à jour
 
+Tout en bas du calculateur, l'outil donne ta version et dit si elle est **à jour**, avec un bouton **Vérifier**. Quand une nouvelle
+version existe, un **point jaune** apparaît sur le bouton flottant dans le jeu, et un bouton jaune **Mise à jour** en haut du calculateur :
+touche-le pour voir les nouveautés, le lien et les étapes.
+
 - **Script** : ton gestionnaire de scripts installe les nouvelles versions tout seul.
-- **Orion** : l'outil affiche « Nouvelle version disponible » avec le lien. Dans les extensions d'Orion, fais glisser l'ancienne version de
-  droite à gauche pour la retirer, puis installe le nouveau fichier. Tes réglages et tes résultats sont gardés.
-- **Module Firefox** : même annonce. Installe le nouveau fichier **par-dessus**, sans retirer l'ancienne version : la retirer
+- **Orion** : télécharge le fichier avec le bouton vert. Dans les extensions d'Orion, fais glisser l'ancienne version de droite à
+  gauche pour la retirer, puis touche **+** et choisis le nouveau fichier. Tes réglages et tes résultats sont gardés.
+- **Module Firefox** : installe le nouveau fichier **par-dessus**, sans retirer l'ancienne version : la retirer
   effacerait tes réglages et tes résultats.
 
 ### Désinstaller
