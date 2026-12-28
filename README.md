@@ -80,8 +80,10 @@ Le fichier n'est pas signé par Mozilla, donc Firefox normal refuse de le garder
 ### Mettre à jour
 
 - **Script** : ton gestionnaire de scripts installe les nouvelles versions tout seul.
-- **Orion et module Firefox** : l'outil affiche « Nouvelle version disponible » avec le lien. Retire l'ancienne version et installe le
-  nouveau fichier. Tes réglages et tes résultats sont gardés.
+- **Orion** : l'outil affiche « Nouvelle version disponible » avec le lien. Retire l'ancienne version, puis installe le nouveau fichier.
+  Tes réglages et tes résultats sont gardés.
+- **Module Firefox** : même annonce. Installe le nouveau fichier **par-dessus**, sans retirer l'ancienne version : la retirer
+  effacerait tes réglages et tes résultats.
 
 ### Désinstaller
 
