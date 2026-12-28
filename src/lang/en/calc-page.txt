@@ -1,0 +1,15 @@
+# Firefox, the calculator's tab (src/firefox/calc-page.js)
+- ${path} : HTTP
++ ${path}: HTTP
+- `✓ Calcul terminé · ${base}`
++ `✓ Done · ${base}`
+- 'Regarde l’onglet du jeu.' : 'Équipe envoyée : regarde l’onglet du jeu.'
++ 'Look at the game’s tab.' : 'Team sent: look at the game’s tab.'
+- 'Ouvre d’abord le jeu dans un onglet de Firefox (ou recharge-le), puis réessaie.'
++ 'Open the game in a Firefox tab first (or reload it), then try again.'
+- 'Boutons sur les pages des légendaires, dans le jeu'
++ 'Buttons on the legendaries’ pages, in the game'
+- ' · ton % de victoire et « Mettre la meilleure équipe », sous l’équipe de chaque légendaire'
++ ' · your win rate and “Use my best team”, under each legendary’s team'
+- 'collée'
++ 'pasted'

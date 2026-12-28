@@ -4,7 +4,7 @@
 |---|---|---|
 | `game-data.json` | règles et données du jeu | [pokecatch-sim](https://github.com/nukoahgnay/pokecatch-sim), licence MIT (texte dans `vendor/pokecatch-sim/LICENSE`) |
 | `move-names.csv` | noms des attaques, anglais et français | [PokéAPI](https://github.com/PokeAPI/pokeapi) (voir sa licence dans son dépôt) |
-| `pokemon-fr.json` | noms français, types, lieux de capture | noms : PokéAPI ; lieux : [PokeCatch Online Guide](https://github.com/eeeeeeeedison/pokecatch-online-guide), traduits |
+| `pokemon-fr.json`, `pokemon-en.json` | noms, types, lieux de capture, en français et en anglais | noms : PokéAPI ; lieux : [PokeCatch Online Guide](https://github.com/eeeeeeeedison/pokecatch-online-guide), les explications longues réécrites plus court (`build/places.mjs`) |
 | `sprite-sheet.json` | images des Pokémon | images du jeu, prises dans le même guide |
 
 Pokémon et les noms associés sont des marques de Nintendo, Game Freak et Creatures.

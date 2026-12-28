@@ -150,7 +150,7 @@ globalThis.PCEGameTeam = (() => {
     }
     if (!cell) {
       const empty = box.querySelector('.pg-empty');
-      return { why: empty && /Ligue/i.test(empty.textContent) ? 'ne peut pas être emprunté ici : il faut d’abord gagner la Ligue de cette région' : 'n’est plus prêté par ton ami' };
+      return { why: empty && /Ligue|League|Liga|联盟|聯盟|리그|リーグ/i.test(empty.textContent) ? 'ne peut pas être emprunté ici : il faut d’abord gagner la Ligue de cette région' : 'n’est plus prêté par ton ami' };
     }
     if (cell.classList.contains('evt-lock')) {
       const t = (cell.getAttribute('title') || '').split('·').slice(1).join('·').trim();

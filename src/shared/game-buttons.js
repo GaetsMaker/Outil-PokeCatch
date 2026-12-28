@@ -88,7 +88,8 @@ globalThis.PCEGameButtons = (() => {
     if (!m) me.textContent = !busy && st.rated === null && st.sig ? 'Chances de victoire : calcul…' : '';
     else {
       me.innerHTML = `${m.adv ? 'Ton équipe d’aventure' : 'Ton équipe'} : <b class="${tone(m.win)}">${pct(m.win)}</b> de victoire`;
-      me.title = `Sur ${m.runs || 1000} combats simulés (± ${Math.max(1, Math.round((m.margin || 0) * 100))} points)`;
+      const pts = Math.max(1, Math.round((m.margin || 0) * 100));
+      me.title = `Sur ${(m.runs || 1000).toLocaleString('fr-FR')} combats simulés (± ${pts} point${pts > 1 ? 's' : ''})`;
     }
     const note = $('.note');
     let n = st.note;

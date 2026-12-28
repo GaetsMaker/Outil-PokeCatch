@@ -439,7 +439,7 @@ async function start(env) {
         let data;
         try {
           data = JSON.parse(JSON.stringify({
-            v: 1, data: DATA.meta?.version || '', at: Date.now(),
+            v: 1, data: DATA.meta?.version || '', lang: globalThis.PCE_LANG || 'fr', at: Date.now(),
             last, sweep: sweep && sweep.done ? sweep : null,
             up: lastOf(upRes, 20), lad: lastOf(ladRes, 20), ladTeams: lastOf(ladTeams, 10), dr: lastOf(drRes, 20), ms: lastOf(msRes, 20), cr: lastOf(crRes, 20), bl: lastOf(blRes, 20),
           }));
@@ -449,7 +449,9 @@ async function start(env) {
     }
     async function restore() {
       const k = await store.get(KEEP_KEY);
+      // (the steps of "rank by rank" hold their names, so they are kept for their own language only; before 1.16.0, all are French)
       if (!k || k.v !== 1 || k.data !== (DATA.meta?.version || '')) return;
+      if ((k.lang || 'fr') !== (globalThis.PCE_LANG || 'fr')) k.lad = [];
       for (const [map, list] of [[upRes, k.up], [ladRes, k.lad], [ladTeams, k.ladTeams], [drRes, k.dr], [msRes, k.ms], [crRes, k.cr], [blRes, k.bl]]) {
         for (const [key, val] of list || []) if (!map.has(key)) map.set(key, val);
       }
@@ -2151,6 +2153,25 @@ async function start(env) {
     $('#foot').innerHTML = `Calculs faits par le moteur de combat open source <a href="https://github.com/nukoahgnay/pokecatch-sim" target="_blank" rel="noopener">pokecatch-sim</a> (licence MIT), qui reproduit les combats du jeu.
       Données du jeu ${esc(DATA.meta?.version || '')}. ${runner.kind === 'page' ? 'Les calculs se font sur la page du jeu. ' : runner.kind === 'worker' ? 'Les calculs se font en arrière-plan. ' : ''}Ta sauvegarde reste dans ton navigateur. Outil non officiel, sans lien avec les auteurs du jeu.
       <a href="__PCE_PAGE__#readme" target="_blank" rel="noopener">Mode d’emploi et nouvelles versions</a>`;
+    // the language, chosen by the player (env.lang), the same words in both versions (see lang.js)
+    if (env.lang) {
+      const L = globalThis.PCELang;
+      const box = document.createElement('div');
+      box.className = 'lang';
+      box.innerHTML = `<label>${L.label} : <select id="lang">${L.options.map(([v, t]) => `<option value="${v}"${v === env.lang.choice ? ' selected' : ''}>${t}</option>`).join('')}</select></label> <span id="lang-msg"></span>`;
+      box.querySelector('select').addEventListener('change', async (e) => {
+        const choice = e.target.value; // read now: after an await, a shadow root has cleared e.target
+        await env.lang.set(choice);
+        const next = env.lang.next(choice);
+        const msg = box.querySelector('#lang-msg');
+        msg.innerHTML = '';
+        if (next === (globalThis.PCE_LANG || 'fr')) return;
+        const b = Object.assign(document.createElement('button'), { type: 'button', textContent: L.reload[next][1] });
+        b.addEventListener('click', () => env.lang.reload());
+        msg.append(L.reload[next][0], ' ', b);
+      });
+      $('#foot').prepend(box);
+    }
     $('#boss-q').value = pref.bossQ;
     $('#box-q').value = pref.boxQ;
     $('#only-unl').checked = pref.onlyUnl;

@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.16.0",
+    "notes": [
+      "Version anglaise : l’addon suit la langue du jeu (français, ou anglais pour les autres langues). Tu peux aussi la choisir tout en bas du calculateur.",
+      "Nouveau logo : une Poké Ball.",
+      "Lieux de capture mieux écrits : les Méga-Gemmes, les fossiles et les légendaires ont enfin des explications claires, sans mots anglais ou chinois au milieu."
+    ],
+    "en": [
+      "English version: the add-on follows the game’s language (French, or English for every other language). You can also choose it at the very bottom of the calculator.",
+      "New logo: a Poké Ball.",
+      "Clearer places to catch Pokémon: Mega Stones, fossils and legendaries now have proper explanations."
+    ]
+  },
+  {
     "version": "1.15.0",
     "notes": [
       "L’addon s’appelle maintenant Outil Poke'Catch, et il a sa propre page sur GitHub avec un mode d’emploi en images. Tes réglages et tes résultats sont gardés.",

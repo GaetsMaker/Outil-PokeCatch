@@ -2,8 +2,8 @@
   "manifest_version": 3,
   "name": "Outil Poke'Catch",
   "short_name": "Outil Poke'Catch",
-  "version": "1.15.0",
-  "description": "Outil non officiel pour Poke'Catch : lit ta boîte, affiche tes chances de victoire sur la page de chaque légendaire, trouve la meilleure équipe et la place dans le jeu.",
+  "version": "1.16.0",
+  "description": "Pour Poke'Catch, en français et en anglais : chances de victoire et meilleure équipe. For Poke'Catch: win rates and best team.",
   "homepage_url": "__PCE_PAGE__",
   "icons": {
     "32": "icons/icon-32.png",
@@ -16,6 +16,7 @@
   ],
   "background": {
     "scripts": [
+      "lang.js",
       "background.js"
     ]
   },
@@ -35,6 +36,7 @@
         "*://*.pokecatch-online.com/*"
       ],
       "js": [
+        "lang.js",
         "game-team.js",
         "game-buttons.js",
         "content.js"

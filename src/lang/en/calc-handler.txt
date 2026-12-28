@@ -1,0 +1,65 @@
+# The calculations (src/shared/calc-handler.js): what the progress bar says, the errors, the names of the steps
+- 'Recherche de ta meilleure équipe…'
++ 'Looking for your best team…'
+- 'aucune équipe possible avec ta boîte'
++ 'no possible team with your box'
+- 'Combats de ton équipe actuelle…'
++ 'Battles with your current team…'
+- `Essai ${k + 1} sur ${jobs.length}…`
++ `Try ${k + 1} of ${jobs.length}…`
+- 'Terminé'
++ 'Done'
+- 'ce Pokémon n’est pas dans les Pokémon utilisés (pension et Souterrain compris ?)'
++ 'this Pokémon is not among those used (Day Care and Underground included?)'
+- 'Aujourd’hui'
++ 'Today'
+- `Rang ${r}`
++ `Rank ${r}`
+- `Niveau ${L}`
++ `Level ${L}`
+- `Niveau ${m.cap} et rang ${m.rankMax}`
++ `Level ${m.cap} and rank ${m.rankMax}`
+- `${st.label} : recherche de la meilleure équipe…`
++ `${st.label}: looking for the best team…`
+- `${st.label} : combats…`
++ `${st.label}: battles…`
+- `Préparation des ${Object.keys(DEX).length} Pokémon…`
++ `Getting ${Object.keys(DEX).length} Pokémon ready…`
+- 'Choix du meilleur goût de chaque Pokémon…'
++ 'Choosing the best taste for each Pokémon…'
+- 'Recherche de la meilleure équipe parmi tous les Pokémon…'
++ 'Looking for the best team among all Pokémon…'
+- 'aucune équipe possible'
++ 'no possible team'
+- `Réglage du goût de chaque Pokémon (${j + 1} sur ${best.length})…`
++ `Tuning each Pokémon’s taste (${j + 1} of ${best.length})…`
+- 'Combats de vérification…'
++ 'Checking battles…'
+- 'Combats de ta meilleure équipe…'
++ 'Battles with your best team…'
+- 'Tri des Pokémon qui te manquent…'
++ 'Sorting the Pokémon you lack…'
+- `Essai des Pokémon qui te manquent (${k + 1} sur ${cands.length})…`
++ `Trying the Pokémon you lack (${k + 1} of ${cands.length})…`
+- 'Combats des meilleurs candidats…'
++ 'Battles with the best candidates…'
+- 'Essai du meilleur duo…'
++ 'Trying the best pair…'
+- 'type inconnu : '
++ 'unknown type: '
+- 'Analyse de ta boîte…'
++ 'Looking at your box…'
+- 'aucun Pokémon utilisable'
++ 'no usable Pokémon'
+- `Essai d’autres équipes (tour ${pass + 1}) : étage ${cur.floor.toFixed(1)} en moyenne pour l’instant…`
++ `Trying other teams (round ${pass + 1}): floor ${cur.floor.toFixed(1)} on average so far…`
+- 'Vérification des meilleures équipes…'
++ 'Checking the best teams…'
+- 'boss inconnu : '
++ 'unknown boss: '
+- `rang ${roman(st.r)}` : `niveau ${st.lv}`
++ `rank ${roman(st.r)}` : `level ${st.lv}`
+- `Essai d’autres équipes (tour ${pass + 1}) : ${stepTxt(cur)} en moyenne pour l’instant…`
++ `Trying other teams (round ${pass + 1}): ${stepTxt(cur)} on average so far…`
+- 'Vérification…'
++ 'Checking…'

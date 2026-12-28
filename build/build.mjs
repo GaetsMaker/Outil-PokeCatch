@@ -6,6 +6,8 @@
 //   src/shared/               calculator (calc-core.js), battle runner (calc-handler.js), styles,
 //                             placing a team in the game (game-team.js), the buttons on the legendaries' pages
 //                             (game-buttons.js)
+//                             the choice between French and English (lang.js)
+//   src/lang/en/              the English version of the texts (applied by i18n.mjs: one file holds both versions)
 //   src/firefox/, src/orion/  what differs between the two add-ons; icons/ the icons
 //   vendor/pokecatch-sim/     battle engine (MIT), copied unchanged (two small additions at build time: patchEngine)
 //   data/                     game data (pokecatch-sim), French names and places, Pokémon pictures (see data/SOURCES.md)
@@ -15,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { toEnglish, both } from './i18n.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -24,15 +27,19 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 // ---------- data shared by both versions ----------
 const game = JSON.parse(read('data/game-data.json'));
 
-// French names, types and places (data/pokemon-fr.json), French move names from PokeAPI (data/move-names.csv)
+// names, types and places in both languages (data/pokemon-fr.json, pokemon-en.json), move names from PokeAPI (data/move-names.csv)
 const { poke, types: TYPE_FR, where } = JSON.parse(read('data/pokemon-fr.json'));
+const EN = JSON.parse(read('data/pokemon-en.json'));
 const rows = read('data/move-names.csv').trim().split('\n').slice(1).map((l) => l.split(','));
 const enById = new Map(rows.filter((r) => r[1] === '9').map((r) => [r[0], r[2]]));
 const frById = new Map(rows.filter((r) => r[1] === '5').map((r) => [r[0], r[2]]));
 const norm = (s) => s.toLowerCase().replace(/[^a-z0-9]/g, '');
 const frByNorm = new Map([...enById].map(([id, en]) => [norm(en), frById.get(id)]).filter(([, fr]) => fr));
 const MOVE_FIX = { 'vice-grip': 'Force Poigne', 'hyperspace-fury': 'Furie Dimension' }; // PokeAPI: spelt "Vise Grip"; no French name
+const enByNorm = new Map([...enById].map(([, en]) => [norm(en), en]));
+const MOVE_FIX_EN = { 'vice-grip': 'Vise Grip' };
 const moves = {};
+const movesEn = {};
 let missing = 0;
 for (const key of Object.keys(game.moves)) {
   let fr = MOVE_FIX[key] || frByNorm.get(norm(key));
@@ -43,9 +50,14 @@ for (const key of Object.keys(game.moves)) {
   }
   if (!fr) { missing++; fr = key.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' '); }
   moves[key] = fr;
+  const v = /^(.*)-(\w+)$/.exec(key);
+  movesEn[key] = MOVE_FIX_EN[key] || enByNorm.get(norm(key)) || (v && EN.types[v[2]] && enByNorm.has(norm(v[1])) ? `${enByNorm.get(norm(v[1]))} (${EN.types[v[2]]})` : null)
+    || key.split('-').map((w) => w[0].toUpperCase() + w.slice(1)).join(' ');
 }
 const gameText = JSON.stringify(game);
 const frText = JSON.stringify({ poke, moves, types: TYPE_FR, where });
+const enText = JSON.stringify({ poke: EN.poke, moves: movesEn, types: EN.types, where: EN.where });
+if (Object.keys(EN.poke).join() !== Object.keys(poke).join() || Object.keys(EN.where).join() !== Object.keys(where).join()) throw new Error('data/pokemon-fr.json and pokemon-en.json do not hold the same Pokémon');
 
 // version and changes, read by the add-on to tell the player a newer version exists (dist/version.json)
 // (build/config.json: the GitHub repository the add-on is published from)
@@ -55,6 +67,8 @@ const PAGE = `https://github.com/${SITE}`;
 const VERSION = JSON.parse(read('src/orion/manifest.json')).version;
 const changes = JSON.parse(read('src/changes.json'));
 if (changes[0].version !== VERSION) throw new Error(`src/changes.json starts with ${changes[0].version}, the manifests say ${VERSION}`);
+if (JSON.parse(read('src/firefox/manifest.json')).version !== VERSION) throw new Error('the two manifests have different versions');
+if ((changes[0].en || []).length !== changes[0].notes.length) throw new Error('src/changes.json: the last version needs its notes in English ("en") too');
 const sprText = read('data/sprite-sheet.json');
 JSON.parse(sprText);
 // Small additions to the engine, in the built copy only:
@@ -109,7 +123,15 @@ function patchEngine(src) {
   return src;
 }
 const engineSrc = patchEngine(read('vendor/pokecatch-sim/engine.js'));
-const handlerSrc = read('src/shared/calc-handler.js');
+// a script in both languages: its French source and the English version made from src/lang/en/NAME.txt; the language
+// (PCE_LANG, set by src/shared/lang.js) says which of the two runs
+const twoLangs = (file) => {
+  const src = read(file);
+  const name = path.basename(file, '.js');
+  return both(src, toEnglish(src, path.join(ROOT, 'src/lang/en', `${name}.txt`), name));
+};
+const langSrc = read('src/shared/lang.js');
+const handlerSrc = twoLangs('src/shared/calc-handler.js');
 // icons: the game's item pictures, one sheet; <i class="it it-NAME"></i> shows the item NAME (see build/items.py).
 // On the game page (the 🧮 button, the banner), "__PCE_ICON:NAME__" becomes the data: URL of that icon alone.
 const items = JSON.parse(read('assets/items.json'));
@@ -130,9 +152,9 @@ const fontFace = (weight, size) => `@font-face{font-family:'PCE Jersey';font-sty
   + 'unicode-range:U+20-7E,U+A0-A3,U+A5,U+A7-AB,U+AE-B0,U+B4,U+B6-B8,U+BA-BB,U+BF-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2212}\n';
 const fontCss = fontFace('400 500', 114) + fontFace('600 800', 125);
 const fontLicense = read('assets/fonts/LICENSE-jersey.txt');
-const coreSrc = read('src/shared/calc-core.js').replaceAll('__PCE_RAW__', RAW).replaceAll('__PCE_PAGE__', PAGE);
-const gameTeamSrc = withIcons(read('src/shared/game-team.js'));
-const gameButtonsSrc = withIcons(read('src/shared/game-buttons.js'));
+const coreSrc = twoLangs('src/shared/calc-core.js').replaceAll('__PCE_RAW__', RAW).replaceAll('__PCE_PAGE__', PAGE);
+const gameTeamSrc = withIcons(twoLangs('src/shared/game-team.js'));
+const gameButtonsSrc = withIcons(twoLangs('src/shared/game-buttons.js'));
 const cssText = itemsCss + read('src/shared/calc.css');
 const licenseText = read('vendor/pokecatch-sim/LICENSE');
 
@@ -172,7 +194,9 @@ const FF = path.join(DIST, 'extension');
 fresh(FF);
 fs.cpSync(path.join(ROOT, 'src/firefox'), FF, { recursive: true });
 put(FF, 'manifest.json', read('src/firefox/manifest.json').replaceAll('__PCE_PAGE__', PAGE));
-put(FF, 'content.js', withIcons(read('src/firefox/content.js')));
+put(FF, 'content.js', withIcons(twoLangs('src/firefox/content.js')));
+put(FF, 'calc-page.js', twoLangs('src/firefox/calc-page.js'));
+put(FF, 'lang.js', langSrc);
 put(FF, 'LICENSE-jersey.txt', fontLicense);
 copyIcons(FF);
 put(FF, 'engine.js', engineSrc);
@@ -184,6 +208,7 @@ put(FF, 'calc.css', fontCss + cssText);
 put(FF, 'LICENSE-pokecatch-sim.txt', licenseText);
 put(FF, 'data/game-data.json', gameText);
 put(FF, 'data/fr.json', frText);
+put(FF, 'data/en.json', enText);
 put(FF, 'data/sprites.json', sprText);
 const XPI = path.join(DIST, 'outil-pokecatch-firefox.xpi');
 const nFF = zipDir(FF, XPI);
@@ -191,14 +216,15 @@ const nFF = zipDir(FF, XPI);
 // ---------- Orion ----------
 // The data are kept as text and parsed only when the calculator is first opened, so the game loads as fast as before.
 const workerSrc = `${engineSrc}\n;\n${handlerSrc}\n;\n(() => {\n  const handle = self.PCECalcHandler(self.PCBossEngine);\n  self.onmessage = ({ data }) => handle(data, (out) => self.postMessage(out));\n})();\n`;
-const dataJsFor = (flavor) => '// Generated by build/build.mjs: game data (pokecatch-sim), French names, sprites, styles and the battle Worker, as text.\n'
-  + `globalThis.__PCE_ASSETS = {\n  game: ${JSON.stringify(gameText)},\n  fr: ${JSON.stringify(frText)},\n  spr: ${JSON.stringify(sprText)},\n`
+const dataJsFor = (flavor) => '// Generated by build/build.mjs: game data (pokecatch-sim), French and English names, sprites, styles and the battle Worker, as text.\n'
+  + `globalThis.__PCE_ASSETS = {\n  game: ${JSON.stringify(gameText)},\n  fr: ${JSON.stringify(frText)},\n  en: ${JSON.stringify(enText)},\n  spr: ${JSON.stringify(sprText)},\n`
   + `  css: ${JSON.stringify(cssText)},\n  font: ${JSON.stringify(fontCss)},\n  worker: ${JSON.stringify(workerSrc)},\n  version: ${JSON.stringify(VERSION)},\n  flavor: ${JSON.stringify(flavor)},\n};\n`;
-const overlaySrc = withIcons(read('src/orion/overlay.js'));
+const overlaySrc = withIcons(twoLangs('src/orion/overlay.js'));
 const OR = path.join(DIST, 'orion');
 fresh(OR);
 put(OR, 'manifest.json', read('src/orion/manifest.json').replaceAll('__PCE_PAGE__', PAGE));
 copyIcons(OR);
+put(OR, 'lang.js', langSrc);
 put(OR, 'engine.js', engineSrc);
 put(OR, 'calc-handler.js', handlerSrc);
 put(OR, 'calc-core.js', coreSrc);
@@ -218,7 +244,8 @@ const header = [
   `// @name         ${manifest.name}`,
   '// @namespace    pokecatch-guide', // unchanged since the add-on's first name: script managers know a script by it
   `// @version      ${manifest.version}`,
-  "// @description  Outil non officiel pour Poke'Catch : lit ta boîte, trouve la meilleure équipe contre chaque légendaire et la place dans le jeu.",
+  "// @description  Unofficial tool for Poke'Catch: reads your box, finds the best team against each legendary and puts it in the game.",
+  "// @description:fr  Outil non officiel pour Poke'Catch : lit ta boîte, trouve la meilleure équipe contre chaque légendaire et la place dans le jeu.",
   `// @homepageURL  ${PAGE}`,
   `// @supportURL   ${PAGE}/issues`,
   ...manifest.content_scripts[0].matches.map((m) => `// @match        ${m}`),
@@ -239,7 +266,7 @@ const header = [
 ].join('\n');
 // "module" is hidden so that the engine always registers itself as a global
 const USER = path.join(DIST, 'outil-pokecatch.user.js');
-fs.writeFileSync(USER, `${header}(function () {\n  var module;\n${engineSrc}\n;\n${handlerSrc}\n;\n${coreSrc}\n;\n${dataJsFor('userscript')}\n;\n${gameTeamSrc}\n;\n${gameButtonsSrc}\n;\n${overlaySrc}\n})();\n`);
+fs.writeFileSync(USER, `${header}(function () {\n  var module;\n${langSrc}\n;\n${engineSrc}\n;\n${handlerSrc}\n;\n${coreSrc}\n;\n${dataJsFor('userscript')}\n;\n${gameTeamSrc}\n;\n${gameButtonsSrc}\n;\n${overlaySrc}\n})();\n`);
 
 fs.writeFileSync(path.join(DIST, 'version.json'), JSON.stringify({
   version: VERSION,
@@ -247,7 +274,7 @@ fs.writeFileSync(path.join(DIST, 'version.json'), JSON.stringify({
   changes: changes.slice(0, 8),
 }, null, 2) + '\n');
 
-console.log(`data: game ${game.meta?.version} · ${Object.keys(poke).length} names · ${Object.keys(moves).length} moves (${missing} without French name)`);
+console.log(`data: game ${game.meta?.version} · ${Object.keys(poke).length} names, French and English · ${Object.keys(moves).length} moves (${missing} without French name)`);
 console.log(`firefox: ${nFF} files · ${path.relative(ROOT, XPI)} ${kb(XPI)}`);
 console.log(`orion: ${nOR} files · ${path.relative(ROOT, ZIP)} ${kb(ZIP)}`);
 console.log(`userscript: ${path.relative(ROOT, USER)} ${kb(USER)}`);

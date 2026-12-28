@@ -29,7 +29,21 @@
     try { await api.storage.local.set({ dayfile: day }); lastDay = day; } catch { /* retried at the next sync */ }
   }
 
+  // the language: the game's setting is copied for the calculator's tab and the background page; the language chosen in the
+  // calculator is copied here, where lang.js reads it when the game's page is loaded
+  let lastLang = '';
+  async function syncLang() {
+    let lang = null;
+    try { lang = localStorage.getItem(globalThis.PCELang.GAME_KEY); } catch { /* storage blocked */ }
+    if (!lang) lang = 'auto';
+    if (lang === lastLang) return;
+    try { await api.storage.local.set({ gameLang: lang }); lastLang = lang; } catch { /* retried at the next sync */ }
+  }
+  const takeChoice = (v) => { try { if (v) localStorage.setItem(globalThis.PCELang.KEY, v); else localStorage.removeItem(globalThis.PCELang.KEY); } catch { /* storage blocked */ } };
+  api.storage.local.get(['langChoice']).then((s) => takeChoice(s.langChoice)).catch(() => {});
+
   async function sync() {
+    syncLang();
     syncLend();
     syncDay();
     let raw = null;
@@ -106,7 +120,7 @@
   });
   const setLz = (v) => { lzOn = v !== 'off'; buttons.refresh(); };
   api.storage.local.get(['lz']).then((s) => setLz(s.lz)).catch(() => {});
-  api.storage.onChanged.addListener((ch, area) => { if (area === 'local' && ch.lz) setLz(ch.lz.newValue); });
+  api.storage.onChanged.addListener((ch, area) => { if (area === 'local' && ch.lz) setLz(ch.lz.newValue); if (area === 'local' && ch.langChoice) takeChoice(ch.langChoice.newValue); });
 
   api.runtime.onMessage.addListener((msg, sender, sendResponse) => {
     if (msg?.type !== 'apply-team') return undefined;

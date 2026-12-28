@@ -1,8 +1,12 @@
+<img src="icons/icon-128.png" alt="Logo : une Poké Ball" width="88">
+
 # Outil Poke'Catch
+
+**Français** · [English](README.en.md)
 
 **La meilleure équipe contre chaque légendaire, directement dans [Poke'Catch](https://pokecatch-online.app).**
 
-Outil gratuit et **non officiel**, en français. Il lit ta boîte tout seul, simule des milliers de combats, te donne ton
+Outil gratuit et **non officiel**, en français et en anglais (il suit la langue du jeu). Il lit ta boîte tout seul, simule des milliers de combats, te donne ton
 % de victoire et place l'équipe pour toi.
 
 ![Le bouton dans le jeu, les meilleures équipes et les Pokémon à monter en priorité](docs/images/apercu.png)
@@ -36,8 +40,8 @@ navigateur. Connecte-toi à ton compte dans le jeu pour y retrouver ta partie.
 1. Installe [Orion](https://apps.apple.com/app/id1484498200) depuis l'App Store.
 2. Dans Orion, touche le lien [**Fichier pour Orion**](https://github.com/GaetsMaker/Outil-PokeCatch/raw/main/dist/outil-pokecatch-orion.zip)
    et télécharge-le. **Ne le décompresse pas.** Range-le sur l'iPhone (app Fichiers, « Sur mon iPhone »), pas dans iCloud Drive.
-3. Dans Orion, ouvre le menu, puis **Extensions**. Touche **+**, puis **Installer depuis un fichier**, et choisis
-   `outil-pokecatch-orion.zip`. Les noms des menus changent un peu selon la version d'Orion.
+3. Dans Orion, ouvre les **Extensions** (l'icône en forme de pièce de puzzle, ou le menu). Touche **+** en bas à droite, choisis
+   l'installation depuis un fichier, puis `outil-pokecatch-orion.zip`. Les noms des menus changent un peu selon la version d'Orion.
 4. Ouvre [pokecatch-online.app](https://pokecatch-online.app) dans Orion. S'il demande d'autoriser l'extension sur ce site, accepte.
 
 Le fichier est grisé, ou rien ne se passe ? Dans Orion, installe plutôt l'extension Tampermonkey ou Violentmonkey, puis ouvre le lien
@@ -77,11 +81,16 @@ Le fichier n'est pas signé par Mozilla, donc Firefox normal refuse de le garder
 
 </details>
 
+### Langue
+
+L'outil suit la langue du jeu : français si le jeu est en français, anglais pour toutes les autres langues. Pour la choisir toi-même :
+tout en bas du calculateur, **Langue · Language**, puis **Recharger maintenant**.
+
 ### Mettre à jour
 
 - **Script** : ton gestionnaire de scripts installe les nouvelles versions tout seul.
-- **Orion** : l'outil affiche « Nouvelle version disponible » avec le lien. Retire l'ancienne version, puis installe le nouveau fichier.
-  Tes réglages et tes résultats sont gardés.
+- **Orion** : l'outil affiche « Nouvelle version disponible » avec le lien. Dans les extensions d'Orion, fais glisser l'ancienne version de
+  droite à gauche pour la retirer, puis installe le nouveau fichier. Tes réglages et tes résultats sont gardés.
 - **Module Firefox** : même annonce. Installe le nouveau fichier **par-dessus**, sans retirer l'ancienne version : la retirer
   effacerait tes réglages et tes résultats.
 
@@ -247,7 +256,7 @@ Cette page est publique : ne montre pas d'informations personnelles.
 
 - Moteur de combat et données du jeu : [pokecatch-sim](https://github.com/nukoahgnay/pokecatch-sim) (licence MIT).
 - Lieux de capture : [PokeCatch Online Guide](https://github.com/eeeeeeeedison/pokecatch-online-guide), guide de la communauté.
-- Noms français des attaques : [PokéAPI](https://github.com/PokeAPI/pokeapi).
+- Noms des attaques : [PokéAPI](https://github.com/PokeAPI/pokeapi).
 - Police : [Jersey](https://github.com/scfried/soft-type-jersey) (licence SIL Open Font License 1.1).
 - Images des Pokémon et des objets : celles du jeu (Pokémon Showdown, Smogon Sprite Project, PokeRogue, PokéSprite, Icon Dex).
 

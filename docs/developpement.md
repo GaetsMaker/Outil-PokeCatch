@@ -3,26 +3,38 @@
 ```
 src/shared/               calculateur (calc-core.js), simulation des combats (calc-handler.js), styles (calc.css),
                           placement d'une équipe dans le jeu (game-team.js), boutons sur les pages des légendaires
-                          (game-buttons.js)
+                          (game-buttons.js), choix de la langue (lang.js)
+src/lang/en/              la version anglaise des textes, un fichier par script (voir « Les deux langues »)
 src/firefox/              version Firefox : onglet du calculateur, Worker, script de la page du jeu, page d'arrière-plan
                           (calculs demandés par les boutons du jeu), manifest
 src/orion/                version Orion et script : panneau sur la page du jeu (overlay.js), manifest
 src/changes.json          nouveautés de chaque version (dist/version.json, lu par l'annonce de mise à jour)
-data/                     données du jeu, noms français, images des Pokémon (origine : data/SOURCES.md)
+data/                     données du jeu, noms et lieux en français et en anglais, images des Pokémon (origine : data/SOURCES.md)
 assets/items.json         images des objets du jeu utilisées comme icônes, en une planche (build/items.py)
 assets/fonts/             police Jersey 15 (OFL) et sa licence
-icons/                    icônes de l'extension
+icons/                    icônes de l'extension (dessinées par build/icons.py)
 vendor/pokecatch-sim/     moteur de combat (MIT), copié tel quel (petits ajouts à la construction) : voir SOURCE.md
-build/                    build.mjs (construction), config.json (dépôt de publication), import-data.mjs, items.py
+build/                    build.mjs (construction), i18n.mjs (version anglaise), config.json (dépôt de publication), import-data.mjs et
+                          places.mjs (données, lieux de capture), items.py, icons.py
 dist/                     les fichiers à installer, et version.json
 ```
 
 `node build/build.mjs` reconstruit les trois versions dans `dist/` (il faut Node et la commande `zip`, rien d'autre à installer).
 
+## Les deux langues
+
+Les sources sont écrites en français. `src/lang/en/NOM.txt` donne la version anglaise de chaque morceau de texte de `NOM.js`, sur deux
+lignes : `- le texte français, tel qu'il est dans la source` puis `+ le texte anglais` (avec les `${…}`, qui peuvent changer de place).
+Chaque fichier construit contient les deux versions, et une seule s'exécute, selon la langue du jeu ou le choix du joueur.
+
+La construction s'arrête si un texte français n'a pas de version anglaise, ou si un morceau traduit n'existe plus dans la source : quand
+tu changes un texte, change aussi sa ligne dans `src/lang/en/`. Les noms des Pokémon, des types et les lieux sont dans
+`data/pokemon-fr.json` et `data/pokemon-en.json`.
+
 ## Publier une nouvelle version
 
 1. Augmente `version` dans `src/orion/manifest.json` et `src/firefox/manifest.json`.
-2. Ajoute la version et ses nouveautés en haut de `src/changes.json`.
+2. Ajoute la version et ses nouveautés en haut de `src/changes.json`, en français (`notes`) et en anglais (`en`).
 3. Lance `node build/build.mjs`, puis envoie tout, `dist/` compris : les joueurs sont prévenus à la prochaine ouverture (au plus tard
    12 heures après), et le script se met à jour tout seul.
 

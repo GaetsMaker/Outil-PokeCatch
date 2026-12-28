@@ -1,6 +1,7 @@
 # Guide complet
 
 Tout ce que fait l'outil, en détail. Pour l'installer et bien démarrer, lis d'abord le [mode d'emploi en images](../README.md).
+(English version: [full guide](full-guide.md).)
 
 - [Le calculateur](#le-calculateur)
 - [L'équipe idéale (tous les Pokémon du jeu)](#léquipe-idéale-tous-les-pokémon-du-jeu)

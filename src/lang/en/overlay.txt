@@ -1,0 +1,25 @@
+# The panel and the floating button (src/orion/overlay.js)
+- Chargement du calculateur…
++ Loading the calculator…
+- <b>Bouton <i class="it it-vs-recorder"></i> sur le jeu</b> <span class="muted">· tu peux aussi le faire glisser avec le doigt</span>
++ <b><i class="it it-vs-recorder"></i> button on the game</b> <span class="muted">· you can also drag it with your finger</span>
+- >À gauche</button>
++ >Left</button>
+- >À droite</button>
++ >Right</button>
+- >Remettre à sa place</button>
++ >Put it back</button>
+- <b>Boutons sur les pages des légendaires</b>
++ <b>Buttons on the legendaries’ pages</b>
+- · ton % de victoire et « Mettre la meilleure équipe », sous l’équipe de chaque légendaire
++ · your win rate and “Use my best team”, under each legendary’s team
+- Outil Poke'Catch : meilleure équipe avec ta boîte (fais-moi glisser pour me déplacer)
++ Outil Poke'Catch: the best team with your box (drag me to move me)
+- Calcul terminé ✓
++ Done ✓
+- 'Calcul en cours : touche pour voir'
++ 'Searching: tap to see'
+- 'Calcul terminé : touche pour voir le résultat'
++ 'Done: tap to see the result'
+- 'le calculateur n’a pas pu démarrer'
++ 'the calculator could not start'

@@ -1,0 +1,7 @@
+# Firefox, on the game's page (src/firefox/content.js)
+- Outil Poke'Catch : meilleure équipe avec ta boîte
++ Outil Poke'Catch: the best team with your box
+- Outil Poke'Catch : la sauvegarde du jeu est introuvable sur cette page. Lance une partie, attends quelques secondes, puis réessaie.
++ Outil Poke'Catch: the game’s save can’t be found on this page. Start playing, wait a few seconds, then try again.
+- 'le calcul s’est arrêté, réessaie'
++ 'the search stopped, try again'

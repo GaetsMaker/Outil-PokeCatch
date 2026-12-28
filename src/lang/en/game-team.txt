@@ -1,0 +1,105 @@
+# The banner shown while a team is being placed (src/shared/game-team.js)
+- de: 'de la <b>Fabrique de Bonbons</b>', go: 'Ouverture de la <b>Fabrique de Bonbons</b> (onglet Raids)…', pour: 'pour la <b>Fabrique de Bonbons</b>'
++ de: '<b>Candy Factory</b>', go: 'Opening the <b>Candy Factory</b> (Raids tab)…', pour: 'for the <b>Candy Factory</b>'
+- la: 'la Fabrique de Bonbons (onglet Raids)', busy: 'Une course de la Fabrique est en cours : son équipe ne peut pas changer avant la fin de la course.'
++ la: 'the Candy Factory (Raids tab)', busy: 'A Factory run is under way: its team can’t change until the run is over.'
+- de: 'du <b>boss des Pokéblocs</b>', go: 'Ouverture du <b>boss des Pokéblocs</b> (onglet Raids)…', pour: 'pour le <b>boss des Pokéblocs</b>'
++ de: '<b>Pokéblock boss</b>', go: 'Opening the <b>Pokéblock boss</b> (Raids tab)…', pour: 'for the <b>Pokéblock boss</b>'
+- la: 'le boss des Pokéblocs (onglet Raids)', busy: 'Le boss des Pokéblocs a déjà été affronté aujourd’hui (ou une attaque est en cours) : le jeu ne laisse changer son équipe qu’au prochain boss.'
++ la: 'the Pokéblock boss (Raids tab)', busy: 'You have already faced the Pokéblock boss today (or an attack is under way): the game won’t let its team change before the next boss.'
+- de: 'de capture d’<b>Arceus</b>', go: 'Ouverture du <b>world boss</b> (onglet Raids)…', pour: 'pour capturer <b>Arceus</b>'
++ de: '<b>Arceus</b> catch', go: 'Opening the <b>World boss</b> (Raids tab)…', pour: 'to catch <b>Arceus</b>'
+- la: 'le world boss (onglet Raids)', busy: 'Arceus n’est pas capturable en ce moment : le jeu ne montre son équipe de capture qu’après la chute du bouclier, jusqu’à sa capture.'
++ la: 'the World boss (Raids tab)', busy: 'Arceus can’t be caught right now: the game only shows its catch team once the shield has fallen, until it is caught.'
+- `du <b>Raid Méga</b> (${esc(job.boss)})`, go: 'Ouverture du <b>Raid Méga légendaire</b> (onglet Raids)…', pour: (job) => `pour le <b>Raid Méga</b> (${esc(job.boss)})`
++ `<b>Mega Raid</b> (${esc(job.boss)})`, go: 'Opening the <b>Legendary Mega Raid</b> (Raids tab)…', pour: (job) => `for the <b>Mega Raid</b> (${esc(job.boss)})`
+- la: 'le Raid Méga légendaire (onglet Raids)'
++ la: 'the Legendary Mega Raid (Raids tab)'
+- `Le Raid Méga ouvert dans le jeu n’est pas celui de ${esc(job.boss)} : le jeu ne laisse préparer que l’équipe de la Méga de la semaine (ou de la prochaine).`
++ `The Mega Raid open in the game is not ${esc(job.boss)}’s: the game only lets you prepare the team for this week’s Mega (or the next one).`
+- cancel ? 'Annuler' : '✕'
++ cancel ? 'Cancel' : '✕'
+- 'ne peut pas être emprunté ici (pas d’onglet « Prêtés par tes amis »)'
++ 'can’t be borrowed here (no “Lent by your friends” tab)'
+- 'ne peut pas être emprunté ici : il faut d’abord gagner la Ligue de cette région'
++ 'can’t be borrowed here: win this region’s League first'
+- 'n’est plus prêté par ton ami'
++ 'is no longer lent by your friend'
+- `ne peut pas être emprunté : ${
++ `can’t be borrowed: ${
+- 'est déjà emprunté aujourd’hui'
++ 'has already been borrowed today'
+- `Placement de <b>${esc(m.name)}</b> (
++ `Placing <b>${esc(m.name)}</b> (
+- `Recherche de ${label} dans le Pokédex du jeu…`
++ `Looking up ${label} in the game’s Pokédex…`
+- `Je n’ai pas trouvé le Pokédex du jeu (menu Collection) : ouvre-le et cherche ${label} pour voir où le trouver.`
++ `I couldn’t find the game’s Pokédex (Collection menu): open it and search for ${label} to see where to find it.`
+- `Où trouver ${label}…`
++ `Where to find ${label}…`
+- `Où trouver ${label} : je regarde aussi <b>${esc(mon.name)}</b>, dont il évolue…`
++ `Where to find ${label}: also checking <b>${esc(mon.name)}</b>, which it evolves from…`
+- `Je n’ai pas trouvé ${label} dans le Pokédex du jeu : cherche-le par son numéro (${esc(job.mons[0].num)}) pour voir où le trouver.`
++ `I couldn’t find ${label} in the game’s Pokédex: search for it by number (${esc(job.mons[0].num)}) to see where to find it.`
+- `${label} ne se rencontre pas à l’état sauvage${job.mons.length > 1 ? ', ni ce dont il évolue' : ''} : sa fiche dit comment l’obtenir (« Où le trouver »).`
++ `${label} is not found in the wild${job.mons.length > 1 ? ', nor is what it evolves from' : ''}: its card tells how to get it (“Where to find it”).`
+- ` (attrape <b>${esc(best.mon.name)}</b> chromatique, puis fais-le évoluer)`
++ ` (catch a shiny <b>${esc(best.mon.name)}</b>, then evolve it)`
+- ' Ce chapitre n’est pas encore débloqué.'
++ ' This chapter is not unlocked yet.'
+- `Le meilleur endroit pour ${label}${evo} : ${what}.${lock}`
++ `The best place for ${label}${evo}: ${what}.${lock}`
+- }Le meilleur endroit pour ${label}${evo} : ${what}.${lock}${
++ }The best place for ${label}${evo}: ${what}.${lock}${
+- ' Lance ce chapitre depuis la carte pour le capturer.'
++ ' Start this chapter from the map to catch it.'
+- 'a été refusé par le jeu (regarde son message)'
++ 'was refused by the game (see its message)'
+- 'est en pension'
++ 'is at the Day Care'
+- 'est au Souterrain'
++ 'is in the Underground'
+- 'est introuvable dans le PC du jeu'
++ 'can’t be found in the game’s PC'
+- `La recherche a échoué : ${
++ `The search failed: ${
+- : `de ${label}`;
++ : label;
+- : `pour ${label}`;
++ : `for ${label}`;
+- `Préparation de l’équipe ${de}…`
++ `Preparing the ${de} team…`
+- `Ouverture de la zone de ${label} sur la carte…`
++ `Opening ${label}’s zone on the map…`
+- } L’équipe n’a pas été placée.`
++ } The team was not placed.`
+- `Ouvre ${ev.la} : l’équipe s’y placera toute seule.`
++ `Open ${ev.la}: the team will be placed there by itself.`
+- `Je n’ai pas trouvé la page ${de} : l’équipe n’a pas été placée.`
++ `I couldn’t find the ${de} page: the team was not placed.`
+- `Ouvre le raid Méga de ${label} (Raids, puis Méga) : l’équipe s’y placera toute seule.`
++ `Open ${label}’s Mega raid (Raids, then Mega): the team will be placed there by itself.`
+- `Ouvre la zone de ${label} sur la carte : l’équipe s’y placera toute seule.`
++ `Open ${label}’s zone on the map: the team will be placed there by itself.`
+- `Je n’ai pas trouvé la zone de ${label} : l’équipe n’a pas été placée.`
++ `I couldn’t find ${label}’s zone: the team was not placed.`
+- `Ouverture de l’équipe ${de}…`
++ `Opening the ${de} team…`
+- `La fenêtre de l’équipe ${de} ne s’est pas ouverte. Ouvre-la, puis réessaie depuis le calculateur.`
++ `The ${de} team window did not open. Open it, then try again from the calculator.`
+- 'Placement annulé.'
++ 'Cancelled.'
+- `✓ Équipe placée ${pour}.`
++ `✓ Team placed ${pour}.`
+- `✓ Cette équipe est déjà en place ${pour}.`
++ `✓ This team is already in place ${pour}.`
+- `✓ Équipe placée ${pour} : ${r.placed.length} / ${job.mons.length}. Vérifie-la puis ${ev ? 'lance-toi' : 'lance le combat'}.`
++ `✓ Team placed ${pour}: ${r.placed.length} / ${job.mons.length}. Check it, then ${ev ? 'go for it' : 'start the fight'}.`
+- .join(', ')} : ${own.length > 1 ? 'ajoute-les' : 'ajoute-le'} à la main une fois ${own.length > 1 ? 'qu’ils sont' : 'qu’il est'} dans le PC.
++ .join(', ')}: add ${own.length > 1 ? 'them' : 'it'} by hand once ${own.length > 1 ? 'they are' : 'it is'} in the PC.
+- .join(', ')} : prends un autre Pokémon à sa place, ou relance le calcul.
++ .join(', ')}: take another Pokémon instead, or run the search again.
+- / ${job.mons.length} placés ${pour}. ${
++ / ${job.mons.length} placed ${pour}. ${
+- `Le placement a échoué : ${
++ `Placing the team failed: ${

@@ -1,0 +1,59 @@
+# The buttons on the legendaries' pages (src/shared/game-buttons.js)
+- ${v > 0 && v < 9.95 ? v.toFixed(1).replace('.', ',') : Math.round(v)} %
++ ${v > 0 && v < 9.95 ? v.toFixed(1) : Math.round(v)}%
+- 'Je ne trouve pas ta sauvegarde : attends quelques secondes, puis réessaie.'
++ 'I can’t find your save: wait a few seconds, then try again.'
+- 'Je n’ai pas encore les données de ce légendaire.'
++ 'I don’t have this legendary’s data yet.'
+- 'Aucune équipe possible avec les Pokémon de ton PC contre ce légendaire.'
++ 'No possible team with the Pokémon in your PC against this legendary.'
+- hidden>Arrêter</button>
++ hidden>Stop</button>
+- hidden>Détails</button>
++ hidden>Details</button>
+- `Recherche… ${Math.round(st.pct)} %`
++ `Searching… ${Math.round(st.pct)}%`
+- 'Placement de l’équipe…'
++ 'Placing the team…'
+- `Mettre l’équipe trouvée (${pct(st.found.win)})`
++ `Use the team found (${pct(st.found.win)})`
+- 'Mettre la meilleure équipe'
++ 'Use my best team'
+- 'Cherche dans ta boîte l’équipe qui a le plus de chances de gagner ici, et la met en place. Le combat n’est pas lancé.'
++ 'Looks in your box for the team most likely to win here, and puts it in place. The fight is not started.'
+- 'Chances de victoire : calcul…'
++ 'Win rate: working…'
+- ${m.adv ? 'Ton équipe d’aventure' : 'Ton équipe'} : <b class="${tone(m.win)}">${pct(m.win)}</b> de victoire
++ ${m.adv ? 'Your adventure team' : 'Your team'}: <b class="${tone(m.win)}">${pct(m.win)}</b> win rate
+- `Sur ${(m.runs || 1000).toLocaleString('fr-FR')} combats simulés (± 
++ `Over ${(m.runs || 1000).toLocaleString('en-GB')} simulated battles (± 
+- 'J’essaie des centaines d’équipes de ta boîte. La meilleure se placera toute seule.'
++ 'Trying hundreds of teams from your box. The best one will be placed by itself.'
+- `Le boss garde en moyenne ${Math.round(m.hp * 100)} % de ses PV.`
++ `The boss keeps ${Math.round(m.hp * 100)}% of its HP on average.`
+- 'Ton équipe contient un Pokémon prêté que je ne connais pas encore : ouvre « Prêtés par tes amis » dans la fenêtre de l’équipe pour que je le lise.'
++ 'Your team has a borrowed Pokémon I don’t know yet: open “Lent by your friends” in the team window so that I can read it.'
+- 'Le calcul n’a pas abouti : réessaie.'
++ 'The search did not finish: try again.'
+- '✓ Ta meilleure équipe est déjà en place.'
++ '✓ Your best team is already in place.'
+- `✓ Je ne trouve pas mieux : garde ton équipe (la meilleure autre fait ${pct(r.win)}).`
++ `✓ I can’t find better: keep your team (the best other one gets ${pct(r.win)}).`
+- `Équipe trouvée : <b>${pct(r.win)}</b> de victoire${was ? ` (la tienne : ${pct(was.win)})` : ''}.`
++ `Team found: <b>${pct(r.win)}</b> win rate${was ? ` (yours: ${pct(was.win)})` : ''}.`
+- </b> est prêté par ${esc(r.lent.by)} : dès une victoire, il est pris jusqu’à demain.
++ </b> is lent by ${esc(r.lent.by)}: after one win, it is taken until tomorrow.
+- ` : aucune équipe de ta boîte ne gagne encore ici, mais le boss finit à <b>${left(r)}</b> de ses PV${was && was.win < 0.005 && was.hp ? ` au lieu de ${left(was)}` : ''}`
++ `: no team from your box wins here yet, but the boss ends at <b>${left(r)}</b> of its HP${was && was.win < 0.005 && was.hp ? ` instead of ${left(was)}` : ''}`
+- ` : ${pct(was.win)} → <b>
++ `: ${pct(was.win)} → <b>
+- `✓ Meilleure équipe en place${gain}.${lent}`
++ `✓ Best team in place${gain}.${lent}`
+- `${p.placed.length} Pokémon sur ${r.job.mons.length} en place : ${
++ `${p.placed.length} of ${r.job.mons.length} Pokémon in place: ${
+- ${p.missing.length > 1 ? 'n’ont pas pu être ajoutés' : 'n’a pas pu être ajouté'}.
++ could not be added.
+- 'L’équipe n’a pas été placée.'
++ 'The team was not placed.'
+- `Le calcul a échoué : ${
++ `The search failed: ${

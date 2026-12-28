@@ -2,9 +2,9 @@
 // panel over the game. The save is read straight from the page (browser storage, key "gachamon-save-v1") and never
 // leaves the browser. The battles run in a background Worker when the browser allows it, otherwise on the page
 // between short pauses.
-// Needs, loaded before: engine.js (PCBossEngine), calc-handler.js (PCECalcHandler), calc-core.js (PCECalc), game-team.js (PCEGameTeam),
+// Needs, loaded before: lang.js (PCE_LANG), engine.js (PCBossEngine), calc-handler.js (PCECalcHandler), calc-core.js (PCECalc), game-team.js (PCEGameTeam),
 // game-buttons.js (PCEGameButtons)
-// and data.js (__PCE_ASSETS: game data, French names, sprites and styles as text, parsed only on first open).
+// and data.js (__PCE_ASSETS: game data, French and English names, sprites and styles as text, parsed only on first open).
 (() => {
   'use strict';
   if (window.top !== window || document.getElementById('pce-fab')) return;
@@ -40,7 +40,7 @@
     };
     try {
       if (!A.worker || typeof Worker !== 'function') throw new Error('no worker');
-      const url = URL.createObjectURL(new Blob([A.worker], { type: 'text/javascript' }));
+      const url = URL.createObjectURL(new Blob([`globalThis.PCE_LANG = ${JSON.stringify(globalThis.PCE_LANG)};\n`, A.worker], { type: 'text/javascript' }));
       const worker = new Worker(url);
       worker.onmessage = ({ data }) => {
         if (target.page) return;
@@ -123,7 +123,7 @@
         root,
         mode: 'overlay',
         async loadAssets() {
-          return { bundled: JSON.parse(A.game), FR: JSON.parse(A.fr), SPR: A.spr ? JSON.parse(A.spr) : null };
+          return { bundled: JSON.parse(A.game), FR: JSON.parse(globalThis.PCE_LANG === 'en' ? A.en : A.fr), SPR: A.spr ? JSON.parse(A.spr) : null };
         },
         async readSave() {
           const raw = ls.get(KEY);
@@ -139,6 +139,13 @@
         createRunner,
         version: A.version,
         flavor: A.flavor,
+        // the language chosen by the player (applied when the page is loaded again)
+        lang: {
+          choice: ls.get(globalThis.PCELang.KEY) || '',
+          set(v) { if (v) ls.set(globalThis.PCELang.KEY, v); else try { localStorage.removeItem(globalThis.PCELang.KEY); } catch { /* storage blocked */ } },
+          next: (v) => globalThis.PCELang.pick(v, ls.get(globalThis.PCELang.GAME_KEY)),
+          reload: () => location.reload(),
+        },
         onActivity,
         onClose: closePanel,
         // the panel closes and the team is placed on the game page, in the legendary's "Composer l'équipe" window

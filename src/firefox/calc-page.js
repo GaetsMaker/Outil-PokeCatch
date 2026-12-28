@@ -9,11 +9,12 @@
     return r.json();
   };
 
+  const choice = await api.storage.local.get(['langChoice', 'gameLang']);
   const app = await PCECalc.start({
     root: document.getElementById('pce-root'),
     mode: 'page',
     async loadAssets() {
-      const [bundled, FR, SPR] = await Promise.all([getJSON('data/game-data.json'), getJSON('data/fr.json'), getJSON('data/sprites.json').catch(() => null)]);
+      const [bundled, FR, SPR] = await Promise.all([getJSON('data/game-data.json'), getJSON(`data/${globalThis.PCE_LANG}.json`), getJSON('data/sprites.json').catch(() => null)]);
       return { bundled, FR, SPR };
     },
     async readSave() {
@@ -42,9 +43,16 @@
         if (area === 'local' && ch.save?.newValue) cb(ch.save.newValue);
       });
     },
-    createRunner: () => new Worker('worker.js'),
+    createRunner: () => new Worker('worker.js', { name: globalThis.PCE_LANG }),
     version: api.runtime.getManifest().version,
     flavor: 'firefox',
+    // the language chosen by the player (applied when the page is loaded again)
+    lang: {
+      choice: choice.langChoice || '',
+      set(v) { return v ? api.storage.local.set({ langChoice: v }) : api.storage.local.remove('langChoice'); },
+      next: (v) => globalThis.PCELang.pick(v, choice.gameLang),
+      reload: () => location.reload(),
+    },
     // the tab's title shows a calculation going on, and when it is done while the tab is in the background
     onActivity(st) {
       const base = "Outil Poke'Catch";

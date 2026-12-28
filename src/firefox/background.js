@@ -17,15 +17,26 @@ async function openCalc(req) {
 // The same calculator as the tab, with nothing drawn, loaded in this background page when first needed. Firefox unloads the
 // page once it has been idle: it is loaded again the next time.
 let headless = null;
+let headlessLang = null;
+let workers = [];
+// the language: the player's choice, else the game's (see content.js)
+async function language() {
+  const s = await api.storage.local.get(['langChoice', 'gameLang']);
+  return globalThis.PCELang.pick(s.langChoice, s.gameLang);
+}
 const loadScript = (src) => new Promise((ok, no) => {
   const s = document.createElement('script');
   s.src = api.runtime.getURL(src);
   s.onload = ok;
-  s.onerror = () => no(new Error(`${src} introuvable`));
+  s.onerror = () => no(new Error(src));
   document.head.append(s);
 });
-function calculator() {
+async function calculator() {
+  const lang = await language();
+  if (headless && headlessLang !== lang) { headless = null; for (const w of workers.splice(0)) w.terminate(); }
+  headlessLang = lang;
   headless ||= (async () => {
+    globalThis.PCE_LANG = lang; // read by calc-core.js when it is loaded
     await loadScript('engine.js');
     await loadScript('calc-core.js');
     const json = async (path) => (await fetch(api.runtime.getURL(path))).json();
@@ -34,14 +45,14 @@ function calculator() {
       root: document.createElement('div'),
       mode: 'page',
       headless: true,
-      async loadAssets() { const [bundled, FR] = await Promise.all([json('data/game-data.json'), json('data/fr.json')]); return { bundled, FR, SPR: null }; },
+      async loadAssets() { const [bundled, FR] = await Promise.all([json('data/game-data.json'), json(`data/${lang}.json`)]); return { bundled, FR, SPR: null }; },
       async readSave() { const s = await api.storage.local.get(['save', 'savedAt']); return s.save ? { raw: s.save, at: s.savedAt } : null; },
       readLend: () => get('lend'),
-      createRunner: () => new Worker(api.runtime.getURL('worker.js')),
+      createRunner: () => { const w = new Worker(api.runtime.getURL('worker.js'), { name: lang }); workers.push(w); return w; },
       version: api.runtime.getManifest().version,
       flavor: 'firefox',
     });
-    if (!app) throw new Error('le calculateur n’a pas pu démarrer');
+    if (!app) throw new Error(lang === 'en' ? 'the calculator could not start' : 'le calculateur n’a pas pu démarrer');
     return app;
   })().catch((e) => { headless = null; throw e; });
   return headless;

@@ -1,0 +1,1066 @@
+# The calculator (src/shared/calc-core.js). The game's own English words are used: Candy Factory, Pokéblock boss, Legendary
+# Mega Raid, Day Care, Underground, Supreme Gem…
+
+# ---------- the panel ----------
+- <summary>Comment ça marche</summary>
++ <summary>How it works</summary>
+- type="button">Arrêter</button>
++ type="button">Stop</button>
+- class="pill">Chargement…</span>
++ class="pill">Loading…</span>
+- title="Relire ma boîte dans le jeu"
++ title="Read my box again from the game"
+- title="Fermer"
++ title="Close"
+- <span>Légendaires</span>
++ <span>Legendaries</span>
+- <span>Progresser</span>
++ <span>Progress</span>
+- <span>Événements</span>
++ <span>Events</span>
+- <span>Outils</span>
++ <span>Tools</span>
+- Chargement des données du jeu…
++ Loading the game’s data…
+- Il me faut ta sauvegarde
++ I need your save
+- Je ne trouve pas encore ta sauvegarde sur cette page. Lance ta partie, attends quelques secondes, puis touche <i class="it it-box-link"></i> en haut.
++ I can’t find your save on this page yet. Start your game, wait a few seconds, then tap <i class="it it-box-link"></i> at the top.
+- Ouvre le jeu (<b>pokecatch-online.app</b>) dans ce navigateur et lance ta partie.
++ Open the game (<b>pokecatch-online.app</b>) in this browser and start playing.
+- Clique sur le bouton <i class="it it-vs-recorder"></i> en bas à gauche de la page du jeu.
++ Click the <i class="it it-vs-recorder"></i> button at the bottom left of the game’s page.
+- Ta boîte arrive ici toute seule, et elle se met à jour pendant que tu joues.
++ Your box shows up here by itself, and stays up to date while you play.
+- Ta sauvegarde reste dans ton navigateur : rien n'est envoyé sur Internet.
++ Your save stays in your browser: nothing is sent over the Internet.
+- Autre solution : coller la sauvegarde à la main
++ Another way: paste the save by hand
+- Sur un ordinateur, sur la page du jeu : touche <kbd>F12</kbd>, onglet <b>Console</b>, tape
++ On a computer, on the game’s page: press <kbd>F12</kbd>, open the <b>Console</b> tab, type
+- </code> puis <kbd>Entrée</kbd>. Colle ensuite le résultat ici :</p>
++ </code> then <kbd>Enter</kbd>. Then paste the result here:</p>
+- placeholder="Colle ta sauvegarde ici"
++ placeholder="Paste your save here"
+- Utiliser cette sauvegarde
++ Use this save
+- <h2>Légendaire</h2>
++ <h2>Legendary</h2>
+-  Débloqués seulement</label>
++  Unlocked only</label>
+- placeholder="Chercher un légendaire…"
++ placeholder="Find a legendary…"
+- <h2>Difficulté</h2>
++ <h2>Difficulty</h2>
+- Options du calcul <span id="opts-sum"
++ Search options <span id="opts-sum"
+- <label>Niveaux :
++ <label>Levels:
+- réels (comme dans ta boîte)
++ real (as in your box)
+- rangs 1 et plus comptés niveau 100
++ ranks 1 and up counted at level 100
+- tous niveau 100 (pour savoir qui monter)
++ all at level 100 (to see who to raise)
+-  Inclure les Pokémon en pension et au Souterrain</label>
++  Include Pokémon in the Day Care and the Underground</label>
+- Meilleures équipes avec ta boîte
++ Best teams with your box
+- </i>Calculer les meilleures équipes</button>
++ </i>Find the best teams</button>
+- </i>Toutes les Élites de ce légendaire</button>
++ </i>All Elite tiers of this legendary</button>
+- </i>Tous mes légendaires d’un coup</button>
++ </i>All my legendaries at once</button>
+- </i>Qui monter</button>
++ </i>Who to raise</button>
+- </i>Équipe idéale</button>
++ </i>Ideal team</button>
+- <h2>Qui monter en priorité</h2>
++ <h2>Who to raise first</h2>
+- </i>Trouver qui monter en priorité</button>
++ </i>Find who to raise first</button>
+- <label>Ou un Pokémon précis : <select
++ <label>Or one Pokémon: <select
+- </i>Rang par rang</button>
++ </i>Rank by rank</button>
+- <h2>L’équipe idéale</h2>
++ <h2>The ideal team</h2>
+- <label>Rang de chaque Pokémon : <select
++ <label>Rank of each Pokémon: <select
+- <label>Chromatique : <select
++ <label>Shiny: <select
+- >oui, bonus max (+20 %)</option>
++ >yes, full bonus (+20%)</option>
+- >oui, +10 %</option>
++ >yes, +10%</option>
+- >non</option>
++ >no</option>
+- </i>Trouver l’équipe idéale</button>
++ </i>Find the ideal team</button>
+- </i>Les Pokémon à aller chercher</h3>
++ </i>Pokémon worth catching</h3>
+- </i>Quels Pokémon aller chercher</button>
++ </i>Which Pokémon to catch</button>
+- <label>Rang supposé : <select
++ <label>Assumed rank: <select
+- </i>Raid Méga</button>
++ </i>Mega Raid</button>
+- </i>Fabrique</button>
++ </i>Factory</button>
+- </i>Pokéblocs</button>
++ </i>Pokéblocks</button>
+- <h2>Raid Méga légendaire</h2>
++ <h2>Legendary Mega Raid</h2>
+- </i>Attaque du bouclier</h3>
++ </i>Attacking the shield</h3>
+- <label>Bonus du jour : <select id="wb-boost"><option value="1">aucun</option><option value="1.5">× 1,5</option>
++ <label>Today’s bonus: <select id="wb-boost"><option value="1">none</option><option value="1.5">× 1.5</option>
+- </i>Capture d’Arceus</h3>
++ </i>Catching Arceus</h3>
+- </i>Meilleure équipe pour capturer Arceus</button>
++ </i>Best team to catch Arceus</button>
+- <h2>Fabrique de bonbons</h2>
++ <h2>Candy Factory</h2>
+- <label>Type du jour : <select
++ <label>Type of the day: <select
+- </i>Meilleure équipe pour la Fabrique</button>
++ </i>Best team for the Factory</button>
+- <h2>Boss des Pokéblocs</h2>
++ <h2>Pokéblock boss</h2>
+- <label>Boss du jour : <select
++ <label>Today’s boss: <select
+- <label>Goût du jour : <select
++ <label>Today’s taste: <select
+- </i>Meilleure équipe contre le boss</button>
++ </i>Best team against the boss</button>
+- </i>Ma boîte</button>
++ </i>My box</button>
+- </i>Tester une équipe</button>
++ </i>Test a team</button>
+- </i>Pokédex chromatique</button>
++ </i>Shiny Pokédex</button>
+- <h2>Ma boîte <span
++ <h2>My box <span
+- placeholder="Chercher dans ma boîte…"
++ placeholder="Search my box…"
+- <h2>Tester une équipe</h2>
++ <h2>Test a team</h2>
+- Ajoute des Pokémon avec « ＋ » dans Ma boîte, ou charge ton équipe du jeu.
++ Add Pokémon with “＋” in My box, or load your team from the game.
+- >Charger mon équipe du jeu<
++ >Load my team from the game<
+- >Vider<
++ >Clear<
+- </i>Simuler 1 000 combats</button>
++ </i>Simulate 1,000 battles</button>
+- </i>Mettre dans le jeu</button>
++ </i>Put in the game</button>
+- <h2>Pokédex chromatique</h2>
++ <h2>Shiny Pokédex</h2>
+- </i>Pour un Pokémon de ta boîte</h3>
++ </i>For a Pokémon from your box</h3>
+- <label>Pokémon : <select
++ <label>Pokémon: <select
+
+# ---------- names and numbers ----------
+- 'fr-FR'
++ 'en-GB'
+- ['Normal', 'Élite I', 'Élite II', 'Élite III', 'Élite IV', 'Élite V', 'Élite ✦ chromatique']
++ ['Normal', 'Elite I', 'Elite II', 'Elite III', 'Elite IV', 'Elite V', 'Shiny Elite ✦']
+- unova: 'Unys'
++ unova: 'Unova'
+- 'Pluie'
++ 'Rain'
+- 'Orage'
++ 'Thunderstorm'
+- 'Grand soleil'
++ 'Harsh sunlight'
+- 'Tempête de sable'
++ 'Sandstorm'
+- 'Neige'
++ 'Snow'
+- 'Cendres'
++ 'Ashfall'
+- 'Brouillard'
++ 'Fog'
+- 'Brise'
++ 'Breeze'
+- 'Bourrasque'
++ 'Gale'
+- 'Nuit'
++ 'Night'
+- 'Jour'
++ 'Day'
+- 'Pleine lune'
++ 'Full moon'
+- 'Nouvelle lune'
++ 'New moon'
+- { hp: 'PV', atk: 'Atq', def: 'Déf', spa: 'Atq Spé', spd: 'Déf Spé', spe: 'Vit' }
++ { hp: 'HP', atk: 'Atk', def: 'Def', spa: 'SpA', spd: 'SpD', spe: 'Spe' }
+- let dataFrom = 'intégrées à l’addon'
++ let dataFrom = 'built into the add-on'
+- dataFrom = 'mises à jour depuis GitHub'
++ dataFrom = 'updated from GitHub'
+- } (forme)`
++ } (form)`
+- 'erreur du calcul'
++ 'calculation error'
+- 'trop lent'
++ 'too slow'
+- 'à l’instant'
++ 'just now'
+- `il y a ${min} min`
++ `${min} min ago`
+- `il y a ${Math.round(min / 60)} h`
++ `${Math.round(min / 60)} h ago`
+- `il y a ${Math.round(min / 1440)} jours`
++ `${Math.round(min / 1440)} days ago`
+- Aucun Pokémon trouvé dans cette sauvegarde.
++ No Pokémon found in this save.
+- 'ce texte n’est pas une sauvegarde complète du jeu.'
++ 'this text is not a complete save of the game.'
+- 'un ami'
++ 'a friend'
+- (!n ? 'd’un ami' : /^[aeiouyâàéèêîïôûAEIOUYÂÀÉÈÊÎÏÔÛ]/.test(n) ? `d’${n}` : `de ${n}`)
++ (!n ? 'from a friend' : `from ${n}`)
+- 'les légendaires ne se prêtent pas'
++ 'legendaries can’t be lent'
+- 'déjà emprunté aujourd’hui : de retour demain'
++ 'already borrowed today: back tomorrow'
+- `il faut d’abord gagner la Ligue de ${regFr(r)}`
++ `win the ${regFr(r)} League first`
+
+# ---------- the legendaries ----------
+- [['all', 'Tous'], ...
++ [['all', 'All'], ...
+- </i>Raid Méga']]
++ </i>Mega Raid']]
+- 'Capture · Élite I'
++ 'Catch · Elite I'
+- 'Élite V · capture ✦'
++ 'Elite V · catch ✦'
+- b.mega ? 'Raid Méga légendaire' : b.wb
++ b.mega ? 'Legendary Mega Raid' : b.wb
+- 'capture après la chute du bouclier'
++ 'catch it once the shield has fallen'
+- </i>gagne la Ligue de Sinnoh'
++ </i>win the Sinnoh League'
+- </i>gagne la Ligue de Kalos'
++ </i>win the Kalos League'
+- </i>pas débloqué en Élite'
++ </i>not unlocked in Elite'
+- `✓ ${TIER_FR[Math.min(t, 6)]} réussie`
++ `✓ ${TIER_FR[Math.min(t, 6)]} cleared`
+- 'pas encore battu en Élite'
++ 'not beaten in Elite yet'
+- Aucun légendaire ne correspond.
++ No legendary matches.
+- 'pas de météo particulière'
++ 'no special weather'
+- · Raid Méga légendaire (le mardi) ·
++ · Legendary Mega Raid (on Tuesdays) ·
+- · prochaine étape : <b>${esc(st.next ? st.next.label : 'tout est fait')}</b>
++ · next step: <b>${esc(st.next ? st.next.label : 'all done')}</b>
+- Niveau 100, un rang de plus par palier, statuts réduits, essais illimités. La capture se joue comme l’Élite I,
++ Level 100, one more rank per tier, reduced status effects, unlimited tries. The catch is fought like Elite I,
+- la capture chromatique comme l’Élite V (1 % par Ball, une Ball par victoire). 1 légendaire et 1 Méga au plus, un Pokémon prêté possible.
++ the shiny catch like Elite V (1% per Ball, one Ball per win). 1 legendary and 1 Mega at most, one borrowed Pokémon allowed.
+- Le combat de capture, après la chute du bouclier : mode normal, niveau 100, sans Pokémon prêté. Chaque victoire lance une Ball (1 % de chance). L’aura d’Arceus grandit avec le niveau et le rang de ton équipe (sauf pour les chromatiques). Pour les attaques du bouclier : onglet Événements, Arceus.
++ The catch battle, once the shield has fallen: normal mode, level 100, no borrowed Pokémon. Each win throws one Ball (1% chance). Arceus’s aura grows with your team’s levels and ranks (not for Shinies). For the shield attacks: Events tab, Arceus.
+- 'Raid Méga du mardi'
++ 'Tuesday’s Mega Raid'
+- `déjà réussi jusqu’en <b>${TIER_FR[Math.min(t, 6)]}</b>`
++ `already cleared up to <b>${TIER_FR[Math.min(t, 6)]}</b>`
+- </i>pas encore débloqué en Élite'
++ </i>not unlocked in Elite yet'
+- `Règles de l’Élite : 1 légendaire ou fabuleux et 1 Méga au maximum, pas deux fois la même espèce. Les rangs au-dessus de ${TIER_FR[Math.min(pref.tier, 5)]} ne comptent que pour 1/10.`
++ `Elite rules: 1 Legendary or Mythical and 1 Mega at most, never the same species twice. Ranks above ${TIER_FR[Math.min(pref.tier, 5)]} only count for 1/10.`
+- 'Mode normal : l’aura du boss grandit avec le niveau et le rang de ton équipe (sauf pour les chromatiques).'
++ 'Normal mode: the boss’s aura grows with your team’s levels and ranks (not for Shinies).'
+- 'Erreur du calcul : '
++ 'Calculation error: '
+
+# ---------- the box ----------
+- [['all', 'Tous'], ['core', 'Non légendaires'], ['leg', 'Légendaires'], ['mega', 'Méga'], ['shiny', 'Chromatiques'], ['team', 'Mon équipe']]
++ [['all', 'All'], ['core', 'Not legendary'], ['leg', 'Legendaries'], ['mega', 'Mega'], ['shiny', 'Shinies'], ['team', 'My team']]
+- ['score', 'Contre ce boss', 'l'], ['rank', 'Rang'], ['level', 'Niv.'], ['taste', 'Goût', 'l']
++ ['score', 'Against this boss', 'l'], ['rank', 'Rank'], ['level', 'Lv.'], ['taste', 'Taste', 'l']
+- </i>pension</span>
++ </i>Day Care</span>
+- </i>Souterrain</span>
++ </i>Underground</span>
+- </i>prêté par ${esc(
++ </i>lent by ${esc(
+- </i>équipe</span>
++ </i>team</span>
+- <span class="tag mega">Méga</span>
++ <span class="tag mega">Mega</span>
+- <span class="tag leg">Légendaire</span>
++ <span class="tag leg">Legendary</span>
+- (compte ${num(eff, 1)})
++ (counts as ${num(eff, 1)})
+- `Statistiques en ${TIER_FR[tier]} contre ${nameOf(currentBoss().foeId)} : rang (compté à 1/10 au-dessus du niveau d’Élite), bonus chromatique, goût et niveau inclus. « Contre ce boss » : force de chaque Pokémon seul contre ce boss, 100 = le meilleur de ta boîte.`
++ `Stats in ${TIER_FR[tier]} against ${nameOf(currentBoss().foeId)}: rank (counted at 1/10 above the Elite tier), shiny bonus, taste and level included. “Against this boss”: how strong each Pokémon is on its own against this boss, 100 = the best in your box.`
+- title="Ajouter à « Tester une équipe »"
++ title="Add to “Test a team”"
+- title="Chromatique : +' +
++ title="Shiny: +' +
+- + ' % de stats">
++ + '% stats">
+- Aucun Pokémon ne correspond.
++ No Pokémon matches.
+
+# ---------- the best teams ----------
+- 'Analyse de ta boîte…'
++ 'Looking at your box…'
+- 'Essais de remplacements dans les équipes…'
++ 'Trying swaps in the teams…'
+- 'Nouvelle vérification des 12 meilleures équipes…'
++ 'Checking the 12 best teams again…'
+- `Recherche fine et vérification finale (${runs} combats par équipe)…`
++ `Fine search and final check (${runs} battles per team)…`
+- ` Meilleure équipe pour l’instant : ${num(m.best)} %.`
++ ` Best team so far: ${num(m.best)}%.`
+- ${m._source === 'pension' ? 'est en pension' : 'est au Souterrain'}`
++ ${m._source === 'pension' ? 'is at the Day Care' : 'is in the Underground'}`
+- ${away.map(one).join(', ')} : ${many ? 'reprends-les' : 'reprends-le'} d’abord dans le jeu, sinon ${many ? 'ils ne seront pas placés' : 'il ne sera pas placé'}. Pour ne chercher que dans le PC, décoche « Inclure les Pokémon en pension et au Souterrain » dans <i class="it it-up-grade"></i>Options du calcul.
++ ${away.map(one).join(', ')}: take ${many ? 'them' : 'it'} back in the game first, otherwise ${many ? 'they' : 'it'} won’t be placed. To search the PC only, untick “Include Pokémon in the Day Care and the Underground” in <i class="it it-up-grade"></i>Search options.
+- `victoire en ${num(s.avgWinTurns, 1)} tours en moyenne, ${num(s.avgSurvivors, 1)} Pokémon encore debout`
++ `wins in ${num(s.avgWinTurns, 1)} turns on average, ${num(s.avgSurvivors, 1)} Pokémon still standing`
+- `défaite : le boss garde en moyenne ${pc(s.avgLossBossHpPct, 0)} de ses PV`
++ `defeat: the boss keeps ${pc(s.avgLossBossHpPct, 0)} of its HP on average`
+-  · Niv. ${m.level}${m._origLevel != null ? ` (vraiment ${m._origLevel})` : ''} 
++  · Lv. ${m.level}${m._origLevel != null ? ` (really ${m._origLevel})` : ''} 
+- ${pc((pm.avgDealt + pm.avgDot) / total, 0)} des dégâts · mis K.O. ${pc(pm.koRate, 0)} du temps
++ ${pc((pm.avgDealt + pm.avgDot) / total, 0)} of the damage · KO’d ${pc(pm.koRate, 0)} of the time
+- ` Sans emprunt, ta meilleure équipe fait ${pc(last.ownBest)}.`
++ ` Without borrowing, your best team gets ${pc(last.ownBest)}.`
+- </b> est prêté par ${esc(lentIn.lent.name || 'un ami')}.${own} Dans le jeu, il est pris jusqu’au lendemain dès qu’il te fait gagner (point d’amitié) : garde-le pour le combat le plus dur de ta journée.
++ </b> is lent by ${esc(lentIn.lent.name || 'a friend')}.${own} In the game, it is taken until the next day as soon as it wins you a battle (friendship point): save it for your hardest battle of the day.
+- </i>Dans le jeu, désactive l’attaque <b>${esc(moveFr(t.moveKey))}</b> de ${esc(nameOf(t.id))} : ${pc(t.afterWr)} de victoire (
++ </i>In the game, turn off ${esc(nameOf(t.id))}’s move <b>${esc(moveFr(t.moveKey))}</b>: ${pc(t.afterWr)} win rate (
+- <b>Équipe ${i + 1}</b>
++ <b>Team ${i + 1}</b>
+- >de victoire (± ${num(s.margin95 * 100, 1)}) · ${line}</span>
++ >win rate (± ${num(s.margin95 * 100, 1)}) · ${line}</span>
+- </i>Mettre cette équipe dans le jeu</button>
++ </i>Put this team in the game</button>
+- </i>Copier dans « Tester une équipe »</button>
++ </i>Copy to “Test a team”</button>
+- >Revérifier sur 3 000 combats</button>
++ >Check again over 3,000 battles</button>
+- title="déjà réussie"
++ title="already cleared"
+- ' · le mardi'
++ ' · on Tuesdays'
+- >aucune équipe possible</span>
++ >no possible team</span>
+- >calcul…</span>
++ >working…</span>
+- ">erreur</span>
++ ">error</span>
+- >en attente</span>
++ >waiting</span>
+- <button type="button">Voir</button>
++ <button type="button">View</button>
+- </i>Prochaine Élite à battre : <b>${TIER_FR[next]}</b>, ${pc(nextRow.results[0].stats.winRate)} de victoire avec la meilleure équipe.
++ </i>Next Elite tier to beat: <b>${TIER_FR[next]}</b>, ${pc(nextRow.results[0].stats.winRate)} win rate with the best team.
+- ✓ Tu as déjà réussi toutes les Élites de ce légendaire.
++ ✓ You have already cleared every Elite tier of this legendary.
+- La plus haute Élite où tu gagnes au moins une fois sur deux : <b>
++ The highest Elite tier you win at least half the time: <b>
+- Aucune Élite à 50 % de victoire ou plus avec ta boîte pour l’instant.
++ No Elite tier at a 50% win rate or more with your box for now.
+- </i>Meilleur choix : <b>${esc(nameOf(bossByKey(best.boss).foeId))}</b> en <b>${TIER_FR[best.tier]}</b>, ${pc(winOf(best))} de victoire.
++ </i>Best pick: <b>${esc(nameOf(bossByKey(best.boss).foeId))}</b> in <b>${TIER_FR[best.tier]}</b>, ${pc(winOf(best))} win rate.
+- `${ok} légendaire${ok > 1 ? 's' : ''} sur ${done.length} à 50 % de victoire ou plus à leur prochaine Élite.`
++ `${ok} of ${done.length} ${done.length > 1 ? 'legendaries' : 'legendary'} at a 50% win rate or more on the next Elite tier.`
+- `Toutes les Élites contre ${esc(
++ `All Elite tiers against ${esc(
+- 'Tous tes légendaires, à la prochaine Élite à battre'
++ 'All your legendaries, on the next Elite tier to beat'
+- Calcul rapide : une équipe par légendaire, vérifiée sur 200 combats (± 7 points). Touche « Voir », puis « <i class="it it-thunder-stone"></i>Calculer les meilleures équipes » pour un résultat précis.
++ Quick search: one team per legendary, checked over 200 battles (± 7 points). Tap “View”, then “<i class="it it-thunder-stone"></i>Find the best teams” for a precise result.
+- `${sw.cleared} légendaires déjà réussis jusqu’en Élite V ne sont pas dans la liste.`
++ `${sw.cleared} legendaries already cleared up to Elite V are not in the list.`
+- 'Un légendaire déjà réussi jusqu’en Élite V n’est pas dans la liste.'
++ 'One legendary already cleared up to Elite V is not in the list.'
+- Chaque Élite : les 3 meilleures équipes, vérifiées sur 600 combats. Touche « Voir » pour les détails.
++ Each Elite tier: the 3 best teams, checked over 600 battles. Tap “View” for the details.
+- `Calcul arrêté : ${done.length} sur ${sw.rows.length} calculés.`
++ `Stopped: ${done.length} of ${sw.rows.length} done.`
+- </i>Calculé ${sw.at ? agoTxt(sw.at) : 'plus tôt'} avec ta boîte d’avant : relance pour mettre à jour.
++ </i>Worked out ${sw.at ? agoTxt(sw.at) : 'earlier'} with your previous box: run it again to update.
+- ${sw.kind === 'tiers' ? 'Élite' : 'Légendaire'}</th><th class="l">Meilleure équipe</th><th>Victoire</th>
++ ${sw.kind === 'tiers' ? 'Elite' : 'Legendary'}</th><th class="l">Best team</th><th>Win rate</th>
+- Le calcul essaie des centaines d’équipes tirées de ta boîte et simule chaque combat avec le moteur du jeu, en respectant les règles de l’Élite. Compte entre 10 secondes et une minute${env.mode === 'overlay' ? ', un peu plus sur téléphone' : ''}${runner.kind === 'page' ? ' (le jeu peut ralentir pendant le calcul)' : ''}.
++ The search tries hundreds of teams from your box and simulates each battle with the game’s rules, Elite rules included. It takes between 10 seconds and a minute${env.mode === 'overlay' ? ', a little more on a phone' : ''}${runner.kind === 'page' ? ' (the game may slow down meanwhile)' : ''}.
+- « Toutes les Élites » calcule les Élites I à V du légendaire choisi ; « Tous mes légendaires » calcule la prochaine Élite à battre de chaque légendaire débloqué, et peut prendre plusieurs minutes.
++ “All Elite tiers” works out Elite I to V of the chosen legendary; “All my legendaries” works out the next Elite tier to beat for each unlocked legendary, and may take several minutes.
+- Détails : ${esc(nameOf(b.foeId))} en ${tierName(b, last.tier)}
++ Details: ${esc(nameOf(b.foeId))} in ${tierName(b, last.tier)}
+- </i>Calculé ${last.at ? agoTxt(last.at) : 'plus tôt'} avec ta boîte d’avant : tes Pokémon (ou ceux que tes amis te prêtent) ont changé depuis. Relance le calcul pour le mettre à jour.
++ </i>Worked out ${last.at ? agoTxt(last.at) : 'earlier'} with your previous box: your Pokémon (or those your friends lend you) have changed since. Run the search again to update it.
+- Aucune équipe possible avec ta boîte pour ce boss (règles de l’Élite).
++ No possible team with your box for this boss (Elite rules).
+- 'depuis la page du légendaire dans le jeu : seulement tes Pokémon du PC, à leur vrai niveau, chaque équipe jouée sur 1 000 combats.'
++ 'from the legendary’s page in the game: only your Pokémon in the PC, at their real level, each team played over 1,000 battles.'
+- 'calcul rapide : la meilleure équipe, vérifiée sur 200 combats. Touche « <i class="it it-thunder-stone"></i>Calculer les meilleures équipes » pour 3 équipes vérifiées sur 600 combats.'
++ 'quick search: the best team, checked over 200 battles. Tap “<i class="it it-thunder-stone"></i>Find the best teams” for 3 teams checked over 600 battles.'
+- 'les 3 meilleures équipes trouvées, chacune vérifiée sur 600 combats.'
++ 'the 3 best teams found, each checked over 600 battles.'
+- </i>Aucun Pokémon prêté par tes amis ne fait mieux que ta boîte contre ce boss : ces équipes n’en prennent pas.
++ </i>No Pokémon lent by your friends does better than your box against this boss: these teams don’t use any.
+- >Contre <b>${esc(nameOf(b.foeId))}</b> en <b>${tierName(b, last.tier)}</b> · calculé en ${num(last.ms / 1000, 1)} s · ${how}
++ >Against <b>${esc(nameOf(b.foeId))}</b> in <b>${tierName(b, last.tier)}</b> · took ${num(last.ms / 1000, 1)} s · ${how}
+- 'Préparation…'
++ 'Getting ready…'
+- Le calcul a échoué : ${
++ The calculation failed: ${
+- 'Calcul arrêté.'
++ 'Stopped.'
+
+# ---------- who to raise ----------
+- `Contre <b>${esc(nameOf(b.foeId))}</b> en <b>${TIER_FR[tier]}</b> : quel Pokémon rapporte le plus de % de victoire
++ `Against <b>${esc(nameOf(b.foeId))}</b> in <b>${TIER_FR[tier]}</b>: which Pokémon adds the most to your win rate
+- si tu le montes <b>au niveau ${cap}</b> (avec des bonbons) ou <b>d’un rang</b>. Chaque amélioration est essayée sur ta meilleure équipe,
++ if you raise it <b>to level ${cap}</b> (with candies) or <b>by one rank</b>. Each upgrade is tried on your best team,
+- et sur les Pokémon de ta boîte qui pourraient y entrer. « <i class="it it-rare-candy"></i>Rang par rang » détaille un Pokémon de son rang actuel au rang ${C.RANK_MAX},
++ and on the Pokémon in your box that could join it. “<i class="it it-rare-candy"></i>Rank by rank” follows one Pokémon from its current rank to rank ${C.RANK_MAX},
+- en cherchant à chaque étape la meilleure équipe. Toujours 1 légendaire et 1 Méga au plus par équipe.
++ looking for the best team at each step. Always 1 legendary and 1 Mega at most per team.
+- >Équipe de départ <span
++ >Starting team <span
+- `: le boss garde ${pc(r.base.hpLeft, 0)} de ses PV en moyenne`
++ `the boss keeps ${pc(r.base.hpLeft, 0)} of its HP on average`
+- `: ${pc(r.base.winRate)} de victoire`} sur ${num(r.runs, 0)} combats.
++ `${pc(r.base.winRate)} win rate`} over ${num(r.runs, 0)} battles.
+- 'Comme tu ne gagnes pas encore, le classement se fait sur les PV que garde le boss.'
++ 'Since you don’t win yet, the ranking uses the HP the boss has left.'
+- 'avec des bonbons'
++ 'with candies'
+- `ne compte que pour 1/10 en ${TIER_FR[u.tier]}`
++ `only counts for 1/10 in ${TIER_FR[u.tier]}`
+- </i>dans l’équipe</span>
++ </i>in the team</span>
+- >entre à la place de ${esc(
++ >comes in for ${esc(
+- </i>Même sans l’améliorer, il fait déjà mieux que ${esc(nameAt(x.replaces))} : ${lose
++ </i>Even without raising it, it already does better than ${esc(nameAt(x.replaces))}: ${lose
+- `le boss garde ${num(x.plainGain.dHp * 100, 1)} % de PV en moins`
++ `the boss keeps ${num(x.plainGain.dHp * 100, 1)}% less HP`
+- ''} de victoire`}.</div>`
++ ''} of win rate`}.</div>`
+-  % PV<small>± 
++ % HP<small>± 
+-  · le boss garde ${pc(x.before.hpLeft, 0)}
++  · the boss keeps ${pc(x.before.hpLeft, 0)}
+- ${pc(x.after.winRate)} de victoire
++ ${pc(x.after.winRate)} win rate
+- `Chaque gain est mesuré sur ${num(r.runs, 0)} combats rejoués avec les mêmes tirages qu’avant l’amélioration ; « ± » est sa marge d’erreur. Seuls les gains nets sont listés.`
++ `Each gain is measured over ${num(r.runs, 0)} battles replayed with the same random draws as before the upgrade; “±” is its margin of error. Only clear gains are listed.`
+- `En ${TIER_FR[u.tier]}, un rang au-dessus de ${Math.min(u.tier, 5)} ne compte que pour 1/10 : au-delà, monter le rang rapporte peu.`
++ `In ${TIER_FR[u.tier]}, a rank above ${Math.min(u.tier, 5)} only counts for 1/10: beyond that, ranking up brings little.`
+- 'Réglage « tous niveau 100 » : les gains de niveau ne sont pas comptés. Choisis « réels » pour les voir.'
++ '“All at level 100” is on: level gains are not counted. Choose “real” to see them.'
+- 'Après chaque amélioration, refais le calcul : l’ordre peut changer.'
++ 'After each upgrade, run it again: the order may change.'
+- `<p>Monter un seul Pokémon ne change presque rien contre ce boss (aucun gain net sur ${r.tried} essais) : ${lose
++ `<p>Raising a single Pokémon changes almost nothing against this boss (no clear gain in ${r.tried} tries): ${lose
+- 'il te faut des Pokémon plus forts, ou essaie une Élite plus basse.'
++ 'you need stronger Pokémon, or try a lower Elite tier.'
+- 'ta meilleure équipe est déjà presque au maximum de ce qu’elle peut faire.'
++ 'your best team is already close to the best it can do.'
+-  · calculé en ${num(u.ms / 1000, 1)} s.</p>
++  · took ${num(u.ms / 1000, 1)} s.</p>
+
+# ---------- the ideal team, the Pokémon to catch ----------
+- ` En ${TIER_FR[tier]}, les rangs au-dessus de ${Math.min(tier, 5)} ne comptent que pour 1/10.`
++ ` In ${TIER_FR[tier]}, ranks above ${Math.min(tier, 5)} only count for 1/10.`
+- `Contre <b>${esc(nameOf(b.foeId))}</b> en <b>${TIER_FR[tier]}</b> : la meilleure équipe possible parmi
++ `Against <b>${esc(nameOf(b.foeId))}</b> in <b>${TIER_FR[tier]}</b>: the best possible team among
+- les ${Object.keys(DEX).length} Pokémon du jeu (Méga compris), <b>sans regarder ta boîte</b>. Chaque Pokémon est au niveau 100,
++ the game’s ${Object.keys(DEX).length} Pokémon (Megas included), <b>whatever is in your box</b>. Each Pokémon is at level 100,
+- au rang choisi, chromatique si tu le veux, avec le meilleur goût pour ce boss. 1 légendaire et 1 Méga au plus.
++ at the chosen rank, shiny if you like, with the best taste for this boss. 1 legendary and 1 Mega at most.
+- ' (tout juste attrapé)'
++ ' (just caught)'
+- `Les Pokémon qui <b>ne sont pas dans ta boîte</b> et qui feraient le plus monter ton % contre ${esc(nameOf(b.foeId))}
++ `The Pokémon that <b>are not in your box</b> and would raise your win rate the most against ${esc(nameOf(b.foeId))}
+- en ${TIER_FR[tier]}, et le meilleur duo. Chacun est essayé dans ta meilleure équipe comme s’il venait d’être attrapé puis monté
++ in ${TIER_FR[tier]}, and the best pair. Each one is tried in your best team as if it had just been caught, then raised
+- au niveau ${zoneLv(b, tier)}, au rang choisi, sans goût et pas chromatique ; avec où le trouver.
++ to level ${zoneLv(b, tier)}, at the chosen rank, with no taste and not shiny; with where to find it.
+- ' en chromatique'
++ ' as Shinies'
+- </i>Tu as les ${n} dans ta boîte${sh}.
++ </i>You have all ${n} in your box${sh}.
+- ` ${plain === 1 ? 'Un autre y est' : `${plain} autres y sont`}, mais pas en chromatique : sans le bonus chromatique (jusqu’à +20 % de stats), ton % sera plus bas.`
++ ` ${plain === 1 ? 'One more is there' : `${plain} more are there`}, but not shiny: without the shiny bonus (up to +20% stats), your win rate will be lower.`
+- `Tu en as ${have} sur ${n} dans ta boîte${sh}.${more}`
++ `You have ${have} of ${n} in your box${sh}.${more}`
+- `en ${num(v.turns, 1)} tours en moyenne, ${num(v.survivors, 1)} Pokémon encore debout quand tu gagnes`
++ `in ${num(v.turns, 1)} turns on average, ${num(v.survivors, 1)} Pokémon still standing when you win`
+- `le boss garde en moyenne ${pc(v.hpLeft, 0)} de ses PV`
++ `the boss keeps ${pc(v.hpLeft, 0)} of its HP on average`
+- · Niv. ${o.level}${o.shiny ? ' ★' : ''}${o._source === 'pension' ? ' · pension' : o._source === 'under' ? ' · Souterrain' : ''}`
++ · Lv. ${o.level}${o.shiny ? ' ★' : ''}${o._source === 'pension' ? ' · Day Care' : o._source === 'under' ? ' · Underground' : ''}`
+- </i>${m.shiny ? 'chromatique ' : ''}dans ta boîte : ${what}</span>
++ </i>${m.shiny ? 'shiny ' : ''}in your box: ${what}</span>
+- >pas chromatique dans ta boîte : ${what}</span>
++ >not shiny in your box: ${what}</span>
+- >pas dans ta boîte${m.shiny ? ' (ni chromatique, ni normal)' : ''}</span>
++ >not in your box${m.shiny ? ' (neither shiny nor normal)' : ''}</span>
+-  · Niv. ${m.level} · Goût : ${tn ?
++  · Lv. ${m.level} · Taste: ${tn ?
+- `Attaque : ${esc(moveFr(t.moves[j]))} · `
++ `Move: ${esc(moveFr(t.moves[j]))} · `
+- ${pc(pm.dealt / total, 0)} des dégâts · ${pm.ko < 0.005 ? 'jamais mis K.O.' : `mis K.O. ${pc(pm.ko, 0)} du temps`}
++ ${pc(pm.dealt / total, 0)} of the damage · ${pm.ko < 0.005 ? 'never KO’d' : `KO’d ${pc(pm.ko, 0)} of the time`}
+- `Autre très bonne équipe ${i}`
++ `Another very good team ${i}`
+- </i>L’équipe idéale'
++ </i>The ideal team'
+- >de victoire sur ${num(r.runs, 0)} combats · ${line}</span>
++ >win rate over ${num(r.runs, 0)} battles · ${line}</span>
+- `Ta meilleure équipe avec ta boîte (onglet Légendaires) : <b>${pc(mine.stats.winRate)}</b> de victoire.`
++ `Your best team with your box (Legendaries tab): <b>${pc(mine.stats.winRate)}</b> win rate.`
+- `Rang ${r.rank}, niveau 100, ${r.shiny ? `chromatique (+${Math.round(r.shiny * 100)} % de stats)` : 'pas chromatique'}.
++ `Rank ${r.rank}, level 100, ${r.shiny ? `shiny (+${Math.round(r.shiny * 100)}% stats)` : 'not shiny'}.
+- Les goûts de l’équipe idéale sont réglés en combat ; ceux des autres équipes par une estimation rapide.
++ The ideal team’s tastes are tuned in battle; those of the other teams with a quick estimate.
+- Pour un goût : un Pokébloc arc-en-ciel tire au hasard le goût détesté (refais-le jusqu’à avoir le bon), puis les Pokéblocs de couleur montent le goût aimé :
++ To get a taste: a Rainbow Pokéblock draws the disliked taste at random (use it again until you get the right one), then coloured Pokéblocks raise the liked taste:
+- +20 % sur une stat, ou +10 % sur deux.
++ +20% on one stat, or +10% on two.
+- `Calculé en ${num(d.ms / 1000, 1)} s.`
++ `Took ${num(d.ms / 1000, 1)} s.`
+
+# ---------- a new version ----------
+- 'Télécharger pour Firefox (.xpi)'
++ 'Download for Firefox (.xpi)'
+- 'Mettre à jour le script'
++ 'Update the script'
+- 'Télécharger pour Orion (.zip)'
++ 'Download for Orion (.zip)'
+- 'Ton gestionnaire de scripts l’installe en général tout seul ; sinon, touche le bouton.'
++ 'Your script manager usually installs it by itself; otherwise, tap the button.'
+- 'Télécharge le fichier puis ouvre-le avec Firefox.'
++ 'Download the file, then open it with Firefox.'
+- 'Télécharge le fichier, puis dans Orion : réglages des extensions, retire l’ancienne version et installe le nouveau fichier.'
++ 'Download the file, then in Orion, in the extensions: remove the old version and install the new file.'
+- Nouvelle version ${esc(info.version)} disponible</b> <span class="small muted">(tu as la ${esc(env.version)})</span>
++ New version ${esc(info.version)} available</b> <span class="small muted">(you have ${esc(env.version)})</span>
+- >Plus tard</button>
++ >Later</button>
+- flatMap((c) => c.notes || [])
++ flatMap((c) => c.en || c.notes || [])
+
+# ---------- where to find a Pokémon ----------
+- `et ${w.more} autre${w.more > 1 ? 's' : ''} endroit${w.more > 1 ? 's' : ''}`
++ `and ${w.more} other place${w.more > 1 ? 's' : ''}`
+- `Légendaire : ${w.l}`
++ `Legendary: ${w.l}`
+- `Évolue de ${nameOf(w.f[0])} (${w.f[1]})`
++ `Evolves from ${nameOf(w.f[0])} (${w.f[1]})`
+- Lieu inconnu dans le guide (événement ?).
++ Place not in the guide (event?).
+- `−${num(x.dHp * 100, 1)} % PV<small>± ${num(1.96 * x.seHp * 100, 1)} · le boss garde ${pc(r.base.hpLeft, 0)}
++ `−${num(x.dHp * 100, 1)}% HP<small>± ${num(1.96 * x.seHp * 100, 1)} · the boss keeps ${pc(r.base.hpLeft, 0)}
+- Ta meilleure équipe : <b>${lose ? `le boss garde ${pc(r.base.hpLeft, 0)} de ses PV` : `${pc(r.base.winRate)} de victoire`}</b>
++ Your best team: <b>${lose ? `the boss keeps ${pc(r.base.hpLeft, 0)} of its HP` : `${pc(r.base.winRate)} win rate`}</b>
+- sur ${num(r.runs, 0)} combats. ${r.lacking} Pokémon ne sont pas dans ta boîte ; les ${r.tried} plus prometteurs ont été essayés.
++ over ${num(r.runs, 0)} battles. ${r.lacking} Pokémon are not in your box; the ${r.tried} most promising ones were tried.
+- </i>Le meilleur duo : ${
++ </i>The best pair: ${
+- `à la place de ${out.map((m) => esc(nameOf(m.id))).join(' et ')}` : ''} :
++ `instead of ${out.map((m) => esc(nameOf(m.id))).join(' and ')}` : ''}:
+- `le boss garde ${pc(r.base.hpLeft, 0)} → ${pc(r.pair.after.hpLeft, 0)} de PV`
++ `the boss keeps ${pc(r.base.hpLeft, 0)} → ${pc(r.pair.after.hpLeft, 0)} HP`
+-  · à la place de ${esc(nameOf(out.id))}</span>
++  · instead of ${esc(nameOf(out.id))}</span>
+- Aucun Pokémon qui te manque ne ferait monter nettement ton % avec ces réglages${pref.msRank ? '' : ' (essaie un rang supposé plus haut)'}.
++ No Pokémon you lack would clearly raise your win rate with these settings${pref.msRank ? '' : ' (try a higher assumed rank)'}.
+- « ± » est la marge d’erreur sur ${num(r.runs, 0)} combats rejoués avec les mêmes tirages ; seuls les gains nets sont listés.
++ “±” is the margin of error over ${num(r.runs, 0)} battles replayed with the same random draws; only clear gains are listed.
+- Le gain compte ton équipe telle qu’elle est, avec le nouveau à la meilleure place : en refaisant le calcul <i class="it it-thunder-stone"></i>après l’avoir attrapé, l’équipe peut encore s’améliorer.
++ The gain is for your team as it is, with the new one in the best place: search again <i class="it it-thunder-stone"></i>once you have caught it, the team may get even better.
+- Calculé en ${num(u.ms / 1000, 1)} s.</p>`;
++ Took ${num(u.ms / 1000, 1)} s.</p>`;
+
+# ---------- the Candy Factory and the Pokéblock boss ----------
+- { atk: 'Attaque', def: 'Défense', spa: 'Atq. Spé.', spd: 'Déf. Spé.', spe: 'Vitesse' }
++ { atk: 'Attack', def: 'Defense', spa: 'Sp. Atk', spd: 'Sp. Def', spe: 'Speed' }
+- { atk: 'rouges', def: 'jaunes', spa: 'bleus', spd: 'verts', spe: 'roses' }
++ { atk: 'red', def: 'yellow', spa: 'blue', spd: 'green', spe: 'pink' }
+- { 'exp-candy-xl': 'Bonbons Exp. XL', 'exp-candy-big': 'Bonbons Exp. Big', 'rare-candy': 'Super Bonbons' }
++ { 'exp-candy-xl': 'Exp. Candies XL', 'exp-candy-big': 'Exp. Candies Big', 'rare-candy': 'Rare Candies' }
+- (st.r ? `Rang ${roman(st.r)}` : `Niv. ${st.lv}`)
++ (st.r ? `Rank ${roman(st.r)}` : `Lv. ${st.lv}`)
+-  · Niv. ${Math.min(100, m.level)}
++  · Lv. ${Math.min(100, m.level)}
+- which === 'cr' ? 'Fabrique de Bonbons' : 'Boss des Pokéblocs'
++ which === 'cr' ? 'Candy Factory' : 'Pokéblock boss'
+- 'Impossible d’envoyer l’équipe au jeu : '
++ 'The team could not be sent to the game: '
+- >étage ${num(t.floor, 1)}</span>
++ >floor ${num(t.floor, 1)}</span>
+- >en moyenne</span>
++ >on average</span>
+- `Chances de passer l’étage ${marks}`
++ `Chances of clearing floor ${marks}`
+- `La course s’arrête presque toujours vers l’étage ${Math.round(t.floor)}.`
++ `The run almost always ends around floor ${Math.round(t.floor)}.`
+- Gagné en moyenne par course : ${got}.
++ Won per run on average: ${got}.
+- `Autre bonne équipe ${i}`
++ `Another good team ${i}`
+- </i>Équipe conseillée'
++ </i>Best team found'
+- 'Ton équipe de la Fabrique dans le jeu'
++ 'Your Factory team in the game'
+- Tu n’as pas encore d’équipe pour la Fabrique dans le jeu.
++ You have no Factory team in the game yet.
+- </i>Avec l’équipe conseillée : <b>étage ${num(r.teams[0].floor, 1)}</b> en moyenne, contre ${num(r.mine.floor, 1)} avec ton équipe actuelle (+${num(gain, 1)} étages).
++ </i>With the best team found: <b>floor ${num(r.teams[0].floor, 1)}</b> on average, against ${num(r.mine.floor, 1)} with your current team (+${num(gain, 1)} floors).
+- </i>Ton équipe actuelle de la Fabrique est déjà parmi les meilleures possibles.
++ </i>Your current Factory team is already among the best possible.
+- Adversaires : 6 Pokémon de type ${esc(typeFr(r.ctype))} tirés parmi les ${r.pool} possibles (les mêmes pour chaque équipe comparée) ;
++ Opponents: 6 ${esc(typeFr(r.ctype))}-type Pokémon drawn from the ${r.pool} possible ones (the same for every team compared);
+- niveau 80 au 1er étage puis 100 dès l’étage 56, rang 1 à 5 de l’étage 60 à 80, puis +4 % de stats à chaque étage.
++ level 80 on the 1st floor, then 100 from floor 56, rank 1 to 5 from floor 60 to 80, then +4% stats on each floor.
+- Tous les 5 étages, les bonbons sont donnés et toute l’équipe est soignée ; entre deux, les PV restent d’un combat à l’autre.
++ Every 5 floors, the candies are given and the whole team is healed; in between, HP carry over from one battle to the next.
+- ${num(r.runs, 0)} courses par équipe (${num(r.fights, 0)} combats simulés en tout, ${num(u.ms / 1000, 1)} s).
++ ${num(r.runs, 0)} runs per team (${num(r.fights, 0)} battles simulated in all, ${num(u.ms / 1000, 1)} s).
+- Dans le jeu, environ 3 combats sur 10 se jouent à 2 contre 2 : ils sont simulés ici en 1 contre 1.
++ In the game, about 3 battles in 10 are 2 against 2: here they are simulated 1 against 1.
+- 'Le bouton <i class="it it-link-cable"></i>ouvre l’onglet Raids, puis la Fabrique de Bonbons, et y place l’équipe (pas pendant une course).'
++ 'The <i class="it it-link-cable"></i>button opens the Raids tab, then the Candy Factory, and puts the team there (not during a run).'
+- 'Pour mettre l’équipe dans le jeu : Raids → Fabrique de Bonbons → Équipe.'
++ 'To put the team in the game: Raids → Candy Factory → Team.'
+- 'de toutes les couleurs'
++ 'of every colour'
+-  · ${pc(x.dealt / total, 0)} des dégâts</div>
++  · ${pc(x.dealt / total, 0)} of the damage</div>
+- palier atteint le plus souvent
++ tier reached most often
+- Palier atteint : ${dist}.
++ Tier reached: ${dist}.
+- Gagné en moyenne : <b>${num(g, 1)} Pokéblocs ${esc(color)}</b>${rb ? ` et ${num(rb, 1)} Pokéblocs arc-en-ciel` : ''}.
++ Won on average: <b>${num(g, 1)} ${r.multi ? 'Pokéblocks of every colour' : `${esc(color)} Pokéblocks`}</b>${rb ? ` and ${num(rb, 1)} Rainbow Pokéblocks` : ''}.
+- 'Ton équipe des Pokéblocs dans le jeu'
++ 'Your Pokéblock boss team in the game'
+- Tu n’as pas encore d’équipe pour le boss des Pokéblocs dans le jeu.
++ You have no Pokéblock boss team in the game yet.
+- </i>L’équipe conseillée amène le boss plus loin : ${esc(stepName(r.steps[Math.floor(r.teams[0].v)]))} au lieu de ${esc(stepName(r.steps[Math.floor(r.mine.v)]))} avec ton équipe actuelle.
++ </i>The best team found takes the boss further: ${esc(stepName(r.steps[Math.floor(r.teams[0].v)]))} instead of ${esc(stepName(r.steps[Math.floor(r.mine.v)]))} with your current team.
+- </i>Ton équipe actuelle est déjà parmi les meilleures possibles contre ce boss.
++ </i>Your current team is already among the best possible against this boss.
+- Le calcul reprend celui du jeu : 150 secondes ; chaque Pokémon frappe environ toutes les 1,1 s avec son attaque la plus forte
++ This follows the game’s own rules: 150 seconds; each Pokémon hits about every 1.1 s with its strongest move
+- contre le boss (celle affichée), plus une attaque spéciale (×3) toutes les 12 s ; le boss frappe toutes les 5 s un Pokémon au hasard, ou tous à la fois
++ against the boss (the one shown), and a special attack (×3) every 12 s; the boss hits one Pokémon at random every 5 s, or all of them at once
+- (dégâts ÷ 2) avec ${
++ (damage ÷ 2) with ${
+- Chaque barre de PV vidée fait passer le boss
++ Each HP bar emptied takes the boss
+- au palier suivant. ${num(r.runs, 0)} combats par équipe (${num(u.ms / 1000, 1)} s). Dans le jeu, le résultat d’une équipe est fixé pour la journée.
++ to the next tier. ${num(r.runs, 0)} battles per team (${num(u.ms / 1000, 1)} s). In the game, a team’s result is set for the day.
+- 'Le bouton <i class="it it-link-cable"></i>ouvre l’onglet Raids, puis le boss des Pokéblocs, et y place l’équipe (seulement avant de l’affronter : ensuite, le jeu la bloque jusqu’au prochain boss).'
++ 'The <i class="it it-link-cable"></i>button opens the Raids tab, then the Pokéblock boss, and puts the team there (only before you face it: after that, the game locks the team until the next boss).'
+- 'Pour mettre l’équipe dans le jeu : Raids → Boss des Pokéblocs → Équipe.'
++ 'To put the team in the game: Raids → Pokéblock boss → Team.'
+- `Chaque jour, la Fabrique t’oppose étage par étage à des dresseurs d’un seul type, le « type du jour ».
++ `Every day, the Factory sets you against trainers of a single type, the “type of the day”, floor after floor.
+- Choisis-le : le calculateur cherche dans ta boîte les 6 Pokémon qui montent le plus haut, en simulant des courses entières.
++ Choose it: the calculator looks in your box for the 6 Pokémon that climb the highest, by simulating whole runs.
+- `Dernière course : type ${esc(typeFr(lc.type))}${dayFr(lc.day) ? ` le ${dayFr(lc.day)}` : ''}, étage ${lc.floor ?? '?'}.`
++ `Last run: ${esc(typeFr(lc.type))} type${dayFr(lc.day) ? ` on ${dayFr(lc.day)}` : ''}, floor ${lc.floor ?? '?'}.`
+- `Ton record : étage ${best}.`
++ `Your record: floor ${best}.`
+- 'Le boss des Pokéblocs n’est pas dans les données du jeu.'
++ 'The Pokéblock boss is not in the game’s data.'
+- `${v} (Pokéblocs ${BLOC_COLOR[k]})`
++ `${v} (${BLOC_COLOR[k]} Pokéblocks)`
+- 'Tous (le week-end)'
++ 'All (at the weekend)'
+- `Chaque jour, un boss et un goût : 150 secondes pour faire le plus de dégâts avec 10 Pokémon. Chaque barre de PV vidée
++ `Every day, one boss and one taste: 150 seconds to deal as much damage as you can with 10 Pokémon. Each HP bar emptied
+- fait monter le boss d’un palier et rapporte des Pokéblocs de la couleur du goût. Choisis le boss et le goût du jour.
++ takes the boss up one tier and gives Pokéblocks of the taste’s colour. Choose today’s boss and taste.
+- `Dernier boss : ${esc(nameOf(+lb.boss))}, ${esc(lb.taste === MULTI ? 'tous les goûts' : TASTE_FR[lb.taste] || lb.taste)}${dayFr(lb.day) ? ` le ${dayFr(lb.day)}` : ''}.`
++ `Last boss: ${esc(nameOf(+lb.boss))}, ${esc(lb.taste === MULTI ? 'every taste' : TASTE_FR[lb.taste] || lb.taste)}${dayFr(lb.day) ? ` on ${dayFr(lb.day)}` : ''}.`
+- `Ton record : ${esc(stepName(BL.STEPS[bb]))}.`
++ `Your record: ${esc(stepName(BL.STEPS[bb]))}.`
+
+# ---------- the shiny Pokédex ----------
+- 'Impossible d’ouvrir le jeu : '
++ 'The game could not be opened: '
+- </i>Y aller</span>
++ </i>Go there</span>
+- title="Ouvrir dans le jeu l’endroit où il apparaît le plus"
++ title="Open in the game the place where it appears most often"
+- >— choisis —<
++ >— choose —<
+- ${m.shiny ? ' ★' : ''} · R${engine.rankOf(m)} · Niv. ${m.level}${
++ ${m.shiny ? ' ★' : ''} · R${engine.rankOf(m)} · Lv. ${m.level}${
+- ' · dans ta meilleure équipe'
++ ' · in your best team'
+- Choisis un Pokémon : tu verras quels chromatiques de sa région attraper pour augmenter ses stats, et où.
++ Choose a Pokémon: you will see which Shinies of its region to catch to raise its stats, and where.
+- >R${engine.rankOf(m)} · Niv. ${m.level} · région ${regName}</div>
++ >R${engine.rankOf(m)} · Lv. ${m.level} · ${regName} region</div>
+- La région ${regName} n’a pas de Pokédex chromatique.
++ The ${regName} region has no Shiny Pokédex.
+- >Total de ses stats (${esc(TIER_FR[tier] || 'Normal')}) : <b>
++ >Total of its stats (${esc(TIER_FR[tier] || 'Normal')}): <b>
+- ' (bonus maximum)'
++ ' (full bonus)'
+- </b> avec ${info.need} de plus → <b>${num(tot(max), 0)}</b> au complet`
++ </b> with ${info.need} more → <b>${num(tot(max), 0)}</b> once complete`
+- </i>Ton ${esc(nameOf(m.id))} n’est pas chromatique : le bonus du Pokédex chromatique ne compte que pour les Pokémon chromatiques.
++ </i>Your ${esc(nameOf(m.id))} is not shiny: the Shiny Pokédex bonus only counts for shiny Pokémon.
+- Attrape-le d’abord en chromatique${env.applyTeam ?
++ Catch a shiny one first${env.applyTeam ?
+- </i>Où l’attraper</button>
++ </i>Where to catch it</button>
+- >Pokédex chromatique de ${regName} : <b>${info.n} / ${info.all}</b> · bonus <b>+${pct(info.bonus)}</b> de stats
++ >${regName} Shiny Pokédex: <b>${info.n} / ${info.all}</b> · bonus <b>+${pct(info.bonus)}</b> stats
+- '· ✓ complet'
++ '· ✓ complete'
+- `· encore <b>${info.need}</b> chromatique${info.need > 1 ? 's' : ''} de ${regName} pour <b>+${pct(info.bonus + info.per)}</b> (jusqu’à +${pct(max)} au complet)`
++ `· <b>${info.need}</b> more ${regName} ${info.need > 1 ? 'Shinies' : 'Shiny'} for <b>+${pct(info.bonus + info.per)}</b> (up to +${pct(max)} once complete)`
+- 'Touche un Pokémon : le calculateur ouvre sa fiche dans le Pokédex du jeu, puis le chapitre où il apparaît le plus souvent (parmi ceux que tu as débloqués). '
++ 'Tap a Pokémon: the calculator opens its card in the game’s Pokédex, then the chapter where it appears most often (among those you have unlocked). '
+- }Les plus faciles à attraper d’abord :</p>
++ }The easiest to catch first:</p>
+- >Voir les ${x.missing.length} chromatiques qui manquent à ${regName}</button>
++ >See the ${x.missing.length} Shinies missing in ${regName}</button>
+- </i>Le plus rentable : <b>${esc(REGION_FR[best.x.r.key] || best.x.r.key)}</b> — encore <b>${best.x.info.need}</b> chromatique${best.x.info.need > 1 ? 's' : ''}
++ </i>Best value: <b>${esc(REGION_FR[best.x.r.key] || best.x.r.key)}</b> — <b>${best.x.info.need}</b> more ${best.x.info.need > 1 ? 'Shinies' : 'Shiny'}
+- pour +${pct(best.x.info.per)} de stats sur tes ${best.x.mine.length} chromatique${best.x.mine.length > 1 ? 's' : ''} de cette région${best.x.inTeam ? ` (dont ${best.x.inTeam} dans ta meilleure équipe)` : ''}.
++ for +${pct(best.x.info.per)} stats on your ${best.x.mine.length} ${best.x.mine.length > 1 ? 'Shinies' : 'Shiny'} from this region${best.x.inTeam ? ` (${best.x.inTeam} of them in your best team)` : ''}.
+- '✓ complet : bonus maximum'
++ '✓ complete: full bonus'
+- `Encore <b>${x.info.need}</b> pour passer à +${pct(x.info.bonus + x.info.per)}`
++ `<b>${x.info.need}</b> more to reach +${pct(x.info.bonus + x.info.per)}`
+- `${x.mine.length} chromatique${x.mine.length > 1 ? 's' : ''} de cette région dans ta boîte${x.inTeam ? `, dont ${x.inTeam} dans ta meilleure équipe` : ''}`
++ `${x.mine.length} ${x.mine.length > 1 ? 'Shinies' : 'Shiny'} from this region in your box${x.inTeam ? `, ${x.inTeam} of them in your best team` : ''}`
+- 'Aucun chromatique de cette région dans ta boîte'
++ 'No Shiny from this region in your box'
+- ${open ? 'Masquer la liste' : `Voir les ${x.missing.length} qui manquent`}
++ ${open ? 'Hide the list' : `See the ${x.missing.length} missing`}
+- ${esc(REGION_FR[opened.r.key] || opened.r.key)} : les ${opened.missing.length} chromatiques qui manquent <span class="small muted">(les plus faciles à attraper d’abord)</span>
++ ${esc(REGION_FR[opened.r.key] || opened.r.key)}: the ${opened.missing.length} missing Shinies <span class="small muted">(the easiest to catch first)</span>
+- Touche un Pokémon pour ouvrir dans le jeu le chapitre où il apparaît le plus souvent.
++ Tap a Pokémon to open in the game the chapter where it appears most often.
+- Chaque tranche de 10 % du Pokédex chromatique d’une région donne <b>+${pct(rows[0]?.info.per || 0.02)} de stats</b>
++ Every 10% of a region’s Shiny Pokédex gives <b>+${pct(rows[0]?.info.per || 0.02)} stats</b>
+- à tous tes Pokémon chromatiques de cette région (Méga compris), jusqu’à +${pct((rows[0]?.info.per || 0.02) * (rows[0]?.info.steps || 10))} quand il est complet.
++ to all your shiny Pokémon from that region (Megas included), up to +${pct((rows[0]?.info.per || 0.02) * (rows[0]?.info.steps || 10))} once it is complete.
+- Une forme compte pour son espèce.${dex ? '' : ' <b>Ta sauvegarde ne dit pas quels chromatiques tu as attrapés.</b>'}
++ A form counts for its species.${dex ? '' : ' <b>Your save does not say which Shinies you have caught.</b>'}
+
+# ---------- rank by rank ----------
+- Aucune équipe possible avec ce Pokémon.
++ No possible team with this Pokémon.
+- % PV du boss`
++ % of the boss’s HP`
+- 'aucun changement'
++ 'no change'
+-  % de stats${tenth ? ` · ce rang ne compte que pour 1/10 en ${TIER_FR[tier]} (rang effectif ${num(eff, 1)})` : ''}
++ % stats${tenth ? ` · this rank only counts for 1/10 in ${TIER_FR[tier]} (effective rank ${num(eff, 1)})` : ''}
+- <small>de PV au boss</small>
++ <small>HP left on the boss</small>
+- <small>de victoire</small>
++ <small>win rate</small>
+- ${gainOf(st.vsNow)} depuis aujourd’hui`
++ ${gainOf(st.vsNow)} since today`
+- >Il n’entre pas dans la meilleure équipe${st.forced ? ` (avec lui forcé : ${lose ? `boss à ${pc(st.forced.hpLeft, 0)} de PV` : `${pc(st.forced.winRate)} de victoire`})` : ''}.</span>
++ >It is not in the best team${st.forced ? ` (if you take it anyway: ${lose ? `boss at ${pc(st.forced.hpLeft, 0)} HP` : `${pc(st.forced.winRate)} win rate`})` : ''}.</span>
+- >R${st.rank} · Niv. ${st.level}</span>
++ >R${st.rank} · Lv. ${st.level}</span>
+- 'Tu gagnes déjà presque à coup sûr contre ce boss : l’améliorer ne change rien ici. Essaie une Élite plus haute.'
++ 'You already win almost every time against this boss: raising it changes nothing here. Try a higher Elite tier.'
+- </i>L’étape qui rapporte le plus : <b>${esc(bestStep.label)}</b> (${gainOf(bestStep.vsPrev)} par rapport à ${esc(bestStep.prevLabel.toLowerCase())}).
++ </i>The step that brings the most: <b>${esc(bestStep.label)}</b> (${gainOf(bestStep.vsPrev)} compared with ${esc(bestStep.prevLabel.toLowerCase())}).
+- `Du rang ${now.rank} au rang ${lastRank.rank} : ${gainOf(lastRank.vsNow)} (${lose ? `boss à ${pc(now.view.hpLeft, 0)} → ${pc(lastRank.view.hpLeft, 0)} de PV`
++ `From rank ${now.rank} to rank ${lastRank.rank}: ${gainOf(lastRank.vsNow)} (${lose ? `boss at ${pc(now.view.hpLeft, 0)} → ${pc(lastRank.view.hpLeft, 0)} HP`
+- `Du niveau ${now.level} au niveau ${lastLv.level} : ${gainOf(lastLv.vsNow)}.`
++ `From level ${now.level} to level ${lastLv.level}: ${gainOf(lastLv.vsNow)}.`
+- `Tout au max (niveau ${mx.level}, rang ${mx.rank}) : ${gainOf(mx.vsNow)} (${lose ? `boss à ${pc(mx.view.hpLeft, 0)} de PV` : `${pc(mx.view.winRate)} de victoire`}).`
++ `Everything maxed (level ${mx.level}, rank ${mx.rank}): ${gainOf(mx.vsNow)} (${lose ? `boss at ${pc(mx.view.hpLeft, 0)} HP` : `${pc(mx.view.winRate)} win rate`}).`
+- `En ${TIER_FR[tier]}, ses rangs au-dessus de ${Math.min(tier, 5)} ne comptent que pour 1/10 : chaque rang ne lui ajoute qu’environ 1,4 % de stats.`
++ `In ${TIER_FR[tier]}, its ranks above ${Math.min(tier, 5)} only count for 1/10: each one only adds about 1.4% to its stats.`
+- `En ${TIER_FR[tier]}, ses rangs au-dessus de ${Math.min(tier, 5)} ne comptent que pour 1/10 : les premiers rangs rapportent bien plus que les derniers.`
++ `In ${TIER_FR[tier]}, its ranks above ${Math.min(tier, 5)} only count for 1/10: the first ranks bring much more than the last ones.`
+- 'Même amélioré, il n’entre pas dans ta meilleure équipe contre ce boss : mieux vaut améliorer un autre Pokémon.'
++ 'Even once raised, it does not make your best team against this boss: raising another Pokémon is a better idea.'
+- 'Il est déjà au rang et au niveau maximum.'
++ 'It is already at the maximum rank and level.'
+- </i>Sur ces ${num(r.runs, 0)} combats, l’équipe d’« Aujourd’hui » fait un peu mieux que la 1re des meilleures équipes (onglet Légendaires)
++ </i>Over these ${num(r.runs, 0)} battles, the “Today” team does slightly better than the 1st of the best teams (Legendaries tab)
+- (${lose ? `boss à ${pc(now.view.hpLeft, 0)} de PV contre ${pc(st0.view.hpLeft, 0)}` : `${pc(now.view.winRate)} contre ${pc(st0.view.winRate)}`}). Les gains ci-dessous partent de cette équipe-là.
++ (${lose ? `boss at ${pc(now.view.hpLeft, 0)} HP against ${pc(st0.view.hpLeft, 0)}` : `${pc(now.view.winRate)} against ${pc(st0.view.winRate)}`}). The gains below start from that team.
+- >Contre ${esc(nameOf(b.foeId))} en ${TIER_FR[tier]}. À chaque étape, la meilleure équipe est recherchée avec lui amélioré
++ >Against ${esc(nameOf(b.foeId))} in ${TIER_FR[tier]}. At each step, the best team is searched with it raised
+- (1 légendaire et 1 Méga au plus) parmi ${r.teams} équipes trouvées pendant le calcul, puis rejouée sur ${num(r.runs, 0)} combats
++ (1 legendary and 1 Mega at most) among ${r.teams} teams found along the way, then replayed over ${num(r.runs, 0)} battles
+- avec les mêmes tirages ; « ± » est la marge d’erreur. Les gains en gras sont nets ; les autres peuvent venir du hasard.
++ with the same random draws; “±” is the margin of error. Gains in bold are clear; the others may be luck.
+- `Rangs (au niveau ${now.level})`
++ `Ranks (at level ${now.level})`
+- `Niveau (au rang ${now.rank}, avec des bonbons)`
++ `Level (at rank ${now.rank}, with candies)`
+- sec('Tout au max',
++ sec('Everything maxed',
+- >Calculé en ${num(l.ms / 1000, 1)} s.</p>
++ >Took ${num(l.ms / 1000, 1)} s.</p>
+
+# ---------- everything at once ----------
+- `${nameOf(b.foeId)} n’a pas d’Élite : touche « Calculer les meilleures équipes ».`
++ `${nameOf(b.foeId)} has no Elite tiers: tap “Find the best teams”.`
+- 'Tu as déjà réussi toutes tes Élites jusqu’en Élite V.'
++ 'You have already cleared all your Elite tiers up to Elite V.'
+- 'Aucun légendaire débloqué en Élite dans ta sauvegarde.'
++ 'No legendary is unlocked in Elite in your save.'
+- ` · encore environ ${min} min`
++ ` · about ${min} min left`
+- ' · moins d’une minute restante'
++ ' · less than a minute left'
+- ` · ${chans.length} calculs en même temps`
++ ` · ${chans.length} searches at once`
+- 'Toutes les Élites sont calculées.'
++ 'All Elite tiers are done.'
+- 'Tous tes légendaires sont calculés.'
++ 'All your legendaries are done.'
+
+# ---------- testing a team ----------
+- ${simLine(s)} contre ${esc(nameOf(currentBoss().foeId))} en ${TIER_FR[pref.tier]}.
++ ${simLine(s)} against ${esc(nameOf(currentBoss().foeId))} in ${TIER_FR[pref.tier]}.
+- 'Un seul Pokémon prêté par un ami par équipe.'
++ 'Only one borrowed Pokémon per team.'
+- 'Le même Pokémon ne peut pas être là en Méga et en forme normale.'
++ 'The same Pokémon can’t be there both as a Mega and in its normal form.'
+- '1 seul Pokémon Méga par équipe.'
++ 'Only 1 Mega per team.'
+- '1 seul légendaire ou fabuleux par équipe en Élite.'
++ 'Only 1 Legendary or Mythical per team in Elite.'
+- 'Pas deux fois la même espèce.'
++ 'Never the same species twice.'
+- 'Deux de ces Pokémon ne peuvent pas être dans la même équipe.'
++ 'Two of these Pokémon can’t be in the same team.'
+- 'L’équipe est vide.'
++ 'The team is empty.'
+- '6 Pokémon au maximum.'
++ '6 Pokémon at most.'
+- >R${engine.rankOf(m)} · Niv. ${m.level}</div></div><button
++ >R${engine.rankOf(m)} · Lv. ${m.level}</div></div><button
+- title="Retirer"
++ title="Remove"
+- Vide : utilise le bouton ＋ dans « Ma boîte »
++ Empty: use the ＋ button in “My box”
+- </span> de victoire sur ${num(s.runs, 0)} combats (±
++ </span> win rate over ${num(s.runs, 0)} battles (±
+- `victoire en ${num(s.avgWinTurns, 1)} tours en moyenne` : `le boss garde ${pc(s.avgLossBossHpPct, 0)} de ses PV`
++ `wins in ${num(s.avgWinTurns, 1)} turns on average` : `the boss keeps ${pc(s.avgLossBossHpPct, 0)} of its HP`
+- || 'Ta sauvegarde')}
++ || 'Your save')}
+-  · lue le ${esc(when)}</span>
++  · read on ${esc(when)}</span>
+- `Sauvegarde illisible : ${saveError}`
++ `Save unreadable: ${saveError}`
+- 'Pas encore de sauvegarde'
++ 'No save yet'
+
+# ---------- the Mega raids ----------
+- 'capture (comme une Élite I)', short: 'Capture'
++ 'catch (like an Elite I)', short: 'Catch'
+- 'capture chromatique (comme une Élite V)', short: 'Capture ✦'
++ 'shiny catch (like an Elite V)', short: 'Catch ✦'
+- </i>possède ${esc(nameOf(st.base))}`
++ </i>own ${esc(nameOf(st.base))}`
+- `prochaine étape : ${esc(st.next.short)}`
++ `next step: ${esc(st.next.short)}`
+- '✓ tout est fait'
++ '✓ all done'
+- { 1: '2 Gemmes suprêmes', 2: '2 Gemmes suprêmes', 3: 'son cadre', 4: '2 Gemmes suprêmes', 5: '2 Gemmes suprêmes' }
++ { 1: '2 Supreme Gems', 2: '2 Supreme Gems', 3: 'its frame', 4: '2 Supreme Gems', 5: '2 Supreme Gems' }
+- '●', 'Capture')
++ '●', 'Catch')
+- `${TIER_FR[t]} : ${MEGA_GIFT[t]}`
++ `${TIER_FR[t]}: ${MEGA_GIFT[t]}`
+- 'Capture chromatique'
++ 'Shiny catch'
+- `Chaque <b>mardi</b> (heure de Paris), pendant 24 h, une Méga légendaire, la même pour tout le monde.
++ `Every <b>Tuesday</b> (Paris time), for 24 h, one legendary Mega, the same for everyone.
+- D’abord sa <b>capture</b> : un combat comme une Élite I, puis une Ball à 1 % par victoire. Ensuite <b>Élite I à V</b>, une seule fois
++ First its <b>catch</b>: a battle like Elite I, then one Ball at 1% per win. Then <b>Elite I to V</b>, once
+- chacune : 2 Gemmes suprêmes, 2 Gemmes suprêmes, son cadre, 2 Gemmes suprêmes, 2 Gemmes suprêmes. Après l’Élite V, sa <b>capture chromatique</b>,
++ each: 2 Supreme Gems, 2 Supreme Gems, its frame, 2 Supreme Gems, 2 Supreme Gems. After Elite V, its <b>shiny catch</b>,
+- comme une Élite V. Niveau 100, statuts réduits, essais illimités ; 1 légendaire et 1 Méga au plus par équipe, un Pokémon prêté possible.
++ like Elite V. Level 100, reduced status effects, unlimited tries; 1 legendary and 1 Mega at most per team, one borrowed Pokémon allowed.
+- Ce qui n’est pas fait attend son retour. Il faut avoir gagné la Ligue de Kalos et posséder le Pokémon d’origine.
++ Whatever you haven’t done waits until it comes back. You must have won the Kalos League and own the original Pokémon.
+- </i>choisit la Méga et l’étape dans l’onglet Légendaires et lance le calcul ; « <i class="it it-link-cable"></i>» y place l’équipe dans la page du raid (onglet Raids du jeu).
++ </i>picks the Mega and the step in the Legendaries tab and starts the search; <i class="it it-link-cable"></i>there puts the team in the raid’s page (the game’s Raids tab).
+- Les raids Méga ne sont pas dans les données du jeu.
++ Mega raids are not in the game’s data.
+- ● En ce moment</b>
++ ● Right now</b>
+- `<b>Mardi ${esc(dayFr(wk.date))}</b>`
++ `<b>Tuesday ${esc(dayFr(wk.date))}</b>`
+- ' · jusqu’à minuit'
++ ' · until midnight'
+- Le boss de la semaine s’affiche ici quand le jeu a chargé son programme du jour (ouvre l’onglet Raids du jeu une fois).
++ This week’s boss shows here once the game has loaded its schedule of the day (open the game’s Raids tab once).
+- </i>Gagne la Ligue de Kalos pour participer aux raids Méga.
++ </i>Win the Kalos League to take part in Mega raids.
+- ${wk.open ? 'aujourd’hui' : 'mardi'}
++ ${wk.open ? 'today' : 'Tuesday'}
+- </i>Il faut posséder ${esc(nameOf(st.base))} pour participer.
++ </i>You need to own ${esc(nameOf(st.base))} to take part.
+- >Prochaine étape : <b>
++ >Next step: <b>
+- ` · récompense : ${MEGA_GIFT[st.best + 1]}`
++ ` · reward: ${MEGA_GIFT[st.best + 1]}`
+- </i>Meilleure équipe : ${esc(st.next.short)}</button>
++ </i>Best team: ${esc(st.next.short)}</button>
+- </i>Toutes les étapes</button>
++ </i>All steps</button>
+- ✓ Tout est fait pour ${esc(nameOf(b.foeId))}.
++ ✓ All done for ${esc(nameOf(b.foeId))}.
+
+# ---------- Arceus ----------
+- Chaque jour du bouclier (3 jours), 3 attaques de 6 Pokémon du PC ; un Pokémon n’attaque qu’une fois par jour. Il n’y a pas de combat : chaque Pokémon fait <b>sa puissance × la durée de l’attaque</b>. Sa puissance, c’est la plus haute de son Attaque et de son Attaque Spé., avec son niveau, son rang (× 1,15 par rang) et + 10 % s’il est chromatique. Les types, les attaques et les goûts ne comptent pas. La durée va de 20 à 80 s et grandit avec la puissance de toute l’équipe : mettre les plus forts ensemble rapporte le plus. Le jeu remplit déjà l’équipe tout seul avec les plus forts ; ici tu vois les dégâts et qui monter.
++ Each day of the shield (3 days), 3 attacks with 6 Pokémon from the PC; a Pokémon attacks only once a day. There is no battle: each Pokémon deals <b>its power × the length of the attack</b>. Its power is the higher of its Attack and Sp. Atk, with its level, its rank (× 1.15 per rank) and + 10% if it is shiny. Types, moves and tastes don’t count. The attack lasts from 20 to 80 s and grows with the whole team’s power: putting the strongest together pays the most. The game already fills the team with the strongest ones; here you see the damage and who to raise.
+- Quand le bouclier tombe, Arceus peut être capturé pendant 24 h. Là, c’est un vrai combat : niveau 100, mode normal, sans Pokémon prêté. Chaque victoire lance une Ball avec <b>1 % de chance</b> : il faut en moyenne 100 victoires (69 pour une chance sur deux, 230 pour 9 chances sur 10). La meilleure équipe gagne à coup sûr, puis le plus vite possible : plus les combats sont courts, plus tu lances de Balls. Le combat continue tout seul hors du jeu, jusqu’à 8 h. Le bouton choisit Arceus en haut et lance le calcul ; pendant la capture, « <i class="it it-link-cable"></i>» met l’équipe toute seule dans la page du world boss (onglet Raids).
++ Once the shield falls, Arceus can be caught for 24 h. That is a real battle: level 100, normal mode, no borrowed Pokémon. Each win throws one Ball with a <b>1% chance</b>: it takes 100 wins on average (69 for one chance in two, 230 for 9 chances in 10). The best team wins every time, then as fast as possible: the shorter the battles, the more Balls you throw. The battle goes on by itself while you are away, for up to 8 h. The button picks Arceus at the top and starts the search; during the catch, <i class="it it-link-cable"></i>puts the team in the World boss page by itself (Raids tab).
+- </i>Gagne la Ligue de Sinnoh pour participer au world boss.
++ </i>Win the Sinnoh League to take part in the World boss.
+- Aucun Pokémon dans ton PC.
++ No Pokémon in your PC.
+- >R${engine.rankOf(x.m)} · Niv. ${x.m.level}</div><div class="small muted">puissance ${n0(x.p)} · ${n0(x.p * dur * boost)} dégâts</div>
++ >R${engine.rankOf(x.m)} · Lv. ${x.m.level}</div><div class="small muted">power ${n0(x.p)} · ${n0(x.p * dur * boost)} damage</div>
+- <b>Attaque ${i + 1}</b>
++ <b>Attack ${i + 1}</b>
+- >dégâts (± 10 %) · ${num(a.dur, 1)} s · puissance ${n0(a.sum)}</span>
++ >damage (± 10%) · ${num(a.dur, 1)} s · power ${n0(a.sum)}</span>
+- `rang ${u.from} → ${u.to}` : `niveau ${u.from} → ${u.to}`
++ `rank ${u.from} → ${u.to}` : `level ${u.from} → ${u.to}`
+- </b> dégâts par jour (+
++ </b> damage a day (+
+- ${esc(nameOf(away.m.id))} (${away.m._source === 'pension' ? 'en pension' : 'au Souterrain'}) serait dans ta première attaque : seuls les Pokémon du PC peuvent attaquer.
++ ${esc(nameOf(away.m.id))} (${away.m._source === 'pension' ? 'at the Day Care' : 'in the Underground'}) would be in your first attack: only Pokémon in the PC can attack.
+- >Par jour : <b>${n0(plan.day * boost)}</b> dégâts en ${plan.attacks.length} attaque${plan.attacks.length > 1 ? 's' : ''}${boost > 1 ? ` (bonus × ${num(boost, boost % 1 ? 1 : 0)} compris)` : ''} · sur les 3 jours du bouclier : environ <b>
++ >Per day: <b>${n0(plan.day * boost)}</b> damage in ${plan.attacks.length} attack${plan.attacks.length > 1 ? 's' : ''}${boost > 1 ? ` (× ${num(boost, boost % 1 ? 1 : 0)} bonus included)` : ''} · over the 3 days of the shield: about <b>
+- </i>Pour taper plus fort</h4>
++ </i>To hit harder</h4>
+- Gain sur les 3 attaques d’une journée, l’équipe de chaque attaque refaite avec le Pokémon amélioré.
++ Gain over a day’s 3 attacks, with each attack’s team made again with the raised Pokémon.
+
+# ---------- the Pokémon lent by friends ----------
+- >Niv. ${x.level} · R${x.rank || 0}</span>
++ >Lv. ${x.level} · R${x.rank || 0}</span>
+- 'ajouté à la main'
++ 'added by hand'
+- title="Ne plus le compter"
++ title="Leave it out"
+- `Vus dans le jeu ${agoTxt(LEND.at)}.`
++ `Seen in the game ${agoTxt(LEND.at)}.`
+- `Pour que l’addon les connaisse : dans le jeu, ouvre l’équipe d’un légendaire, puis l’onglet « Prêtés par tes amis ». La liste est lue toute seule${env.mode === 'overlay' ? ' (rouvre ensuite ce panneau)' : ''}. Refais-le quand un ami change ses prêts.`
++ `To let the add-on know them: in the game, open a legendary’s team, then the “Lent by your friends” tab. The list is read by itself${env.mode === 'overlay' ? ' (then open this panel again)' : ''}. Do it again when a friend changes what they lend.`
+- >Contre ${esc(nameOf(b.foeId))}, pas d’emprunt possible : ${b.wb ? 'le jeu ne le permet pas contre le world boss' : `il faut d’abord gagner la Ligue de ${esc(regFr(b.region))}`}.</p>
++ >Against ${esc(nameOf(b.foeId))}, no borrowing: ${b.wb ? 'the game does not allow it against the World boss' : `win the ${esc(regFr(b.region))} League first`}.</p>
+- </i>Emprunter un Pokémon prêté par mes amis (un seul par équipe, comme dans le jeu)</label>
++ </i>Borrow a Pokémon lent by my friends (only one per team, as in the game)</label>
+- Aucun Pokémon prêté connu pour l’instant.
++ No lent Pokémon known for now.
+- Leur goût ne s’affiche pas dans le jeu : ils sont comptés sans bonus de goût.
++ The game doesn’t show their taste: they are counted without a taste bonus.
+- <summary>Ajouter à la main un Pokémon prêté</summary>
++ <summary>Add a lent Pokémon by hand</summary>
+- placeholder="Espèce (ex. Carchacrok)"
++ placeholder="Species (e.g. Garchomp)"
+- <label>Niv. <input
++ <label>Lv. <input
+- <label>Rang <select
++ <label>Rank <select
+-  ★ chromatique</label>
++  ★ shiny</label>
+- id="lend-add">Ajouter</button>
++ id="lend-add">Add</button>
+
+# ---------- the rest ----------
+- >Contre <b>${esc(nameOf(b.foeId))}</b> en <b>${esc(tierName(b, pref.tier))}</b></span>
++ >Against <b>${esc(nameOf(b.foeId))}</b> in <b>${esc(tierName(b, pref.tier))}</b></span>
+- data-tab-go="leg">Changer</button>
++ data-tab-go="leg">Change</button>
+- { real: 'niveaux réels', rank100: 'rangs 1+ au niveau 100', all100: 'tous au niveau 100' }
++ { real: 'real levels', rank100: 'ranks 1+ at level 100', all100: 'all at level 100' }
+- ${pref.away ? 'PC + pension + Souterrain' : 'PC seulement'}
++ ${pref.away ? 'PC + Day Care + Underground' : 'PC only'}
+- </i>${lent} prêté${lent > 1 ? 's' : ''}`
++ </i>${lent} lent`
+- `Données du jeu ${DATA.meta?.version || ''} (${dataFrom})`
++ `Game data ${DATA.meta?.version || ''} (${dataFrom})`
+- `Calculs faits par le moteur de combat open source <a
++ `Battles simulated by the open-source engine <a
+- </a> (licence MIT), qui reproduit les combats du jeu.
++ </a> (MIT licence), which reproduces the game’s battles.
+- Données du jeu ${esc(DATA.meta?.version || '')}. ${
++ Game data ${esc(DATA.meta?.version || '')}. ${
+- 'Les calculs se font sur la page du jeu. '
++ 'The battles run on the game’s page. '
+- 'Les calculs se font en arrière-plan. '
++ 'The battles run in the background. '
+- }Ta sauvegarde reste dans ton navigateur. Outil non officiel, sans lien avec les auteurs du jeu.
++ }Your save stays in your browser. Unofficial tool, not linked to the game’s authors.
+- <a href="__PCE_PAGE__#readme" target="_blank" rel="noopener">Mode d’emploi et nouvelles versions</a>
++ <a href="__PCE_PAGE__/blob/main/README.en.md" target="_blank" rel="noopener">User guide and new versions</a>
+- 'Espèce inconnue (ou légendaire : les légendaires ne se prêtent pas).'
++ 'Unknown species (or a legendary: legendaries can’t be lent).'
+- `${nameOf(id)} ajouté aux Pokémon prêtés.`
++ `${nameOf(id)} added to the lent Pokémon.`
+- 'Simulation de 3 000 combats…'
++ 'Simulating 3,000 battles…'
+- 'Je ne trouve pas ton équipe dans la sauvegarde.'
++ 'I can’t find your team in the save.'
+- 'Simulation de 1 000 combats…'
++ 'Simulating 1,000 battles…'
+- `${esc(nameOf(m.id))} : ${pc(((s.perMon[j]?.avgDealt || 0) + (s.perMon[j]?.avgDot || 0)) / total, 0)} des dégâts`
++ `${esc(nameOf(m.id))}: ${pc(((s.perMon[j]?.avgDealt || 0) + (s.perMon[j]?.avgDot || 0)) / total, 0)} of the damage`
+- >Erreur : ${
++ >Error: ${
+- 'L’équipe a déjà 6 Pokémon : retires-en un d’abord.'
++ 'The team already has 6 Pokémon: take one out first.'
+- `Ajouté à « Tester une équipe » (${pref.custom.length}/${TEAM_SIZE}) : onglet Outils.`
++ `Added to “Test a team” (${pref.custom.length}/${TEAM_SIZE}): Tools tab.`
+- 'Sauvegarde illisible : '
++ 'Save unreadable: '
+- 'Boîte relue depuis le jeu.'
++ 'Box read again from the game.'
+- 'Ta boîte n’a pas changé depuis la dernière lecture.'
++ 'Your box has not changed since it was last read.'
+- 'Sauvegarde introuvable : lance ta partie puis réessaie.'
++ 'Save not found: start your game, then try again.'
+- 'Ta boîte a été mise à jour depuis le jeu.'
++ 'Your box was updated from the game.'
+- 'Le calculateur n’a pas pu démarrer : '
++ 'The calculator could not start: '
+- 'Erreur : '
++ 'Error: '
+- ${nameOf(DEX[id].base)} : ${x}
++ ${nameOf(DEX[id].base)}: ${x}
+- } : <b>${pc(p, 0)}</b>
++ }: <b>${pc(p, 0)}</b>
+- ${u.x.m.shiny ? ' <span class="shiny">★</span>' : ''} :
++ ${u.x.m.shiny ? ' <span class="shiny">★</span>' : ''}:
+- ${L.label} : <select
++ ${L.label}: <select
+- `Niveau ${x.from} → ${x.to}` : `Rang ${x.from} → ${x.to}`
++ `Level ${x.from} → ${x.to}` : `Rank ${x.from} → ${x.to}`
+- DATA.tastes?.natures?.[up[0]]?.[t.h] || ''
++ ({ atk: { def: 'Lonely', spa: 'Adamant', spd: 'Naughty', spe: 'Brave' }, def: { atk: 'Bold', spa: 'Impish', spd: 'Lax', spe: 'Relaxed' }, spa: { atk: 'Modest', def: 'Mild', spd: 'Rash', spe: 'Quiet' }, spd: { atk: 'Calm', def: 'Gentle', spa: 'Careful', spe: 'Sassy' }, spe: { atk: 'Timid', def: 'Hasty', spa: 'Jolly', spd: 'Naive' } })[up[0]]?.[t.h] || ''
