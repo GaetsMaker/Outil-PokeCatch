@@ -61,8 +61,10 @@ if (Object.keys(EN.poke).join() !== Object.keys(poke).join() || Object.keys(EN.w
 
 // version and changes, read by the add-on to tell the player a newer version exists (dist/version.json)
 // (build/config.json: the GitHub repository the add-on is published from)
-const { repo: SITE, branch: BRANCH } = JSON.parse(read('build/config.json'));
+const { repo: SITE, branch: BRANCH, release: RELEASE } = JSON.parse(read('build/config.json'));
 const RAW = `https://raw.githubusercontent.com/${SITE}/${BRANCH}/dist/`;
+// the files of the latest release: the same ones, but GitHub counts how many times they are downloaded
+const REL = `https://github.com/${SITE}/releases/latest/download/`;
 const PAGE = `https://github.com/${SITE}`;
 const VERSION = JSON.parse(read('src/orion/manifest.json')).version;
 const changes = JSON.parse(read('src/changes.json'));
@@ -250,7 +252,7 @@ const header = [
   `// @supportURL   ${PAGE}/issues`,
   ...manifest.content_scripts[0].matches.map((m) => `// @match        ${m}`),
   `// @updateURL    ${RAW}outil-pokecatch.user.js`,
-  `// @downloadURL  ${RAW}outil-pokecatch.user.js`,
+  `// @downloadURL  ${REL}outil-pokecatch.user.js`,
   '// @grant        none',
   '// @run-at       document-idle',
   '// @noframes',
@@ -271,6 +273,9 @@ fs.writeFileSync(USER, `${header}(function () {\n  var module;\n${langSrc}\n;\n$
 fs.writeFileSync(path.join(DIST, 'version.json'), JSON.stringify({
   version: VERSION,
   files: { orion: RAW + 'outil-pokecatch-orion.zip', firefox: RAW + 'outil-pokecatch-firefox.xpi', userscript: RAW + 'outil-pokecatch.user.js' },
+  // the same files in the GitHub release, once it is online (build/config.json): read first since 1.16.1. Not the script: its button
+  // opens its raw page, which the script managers know how to install
+  ...(RELEASE === VERSION && { downloads: { orion: REL + 'outil-pokecatch-orion.zip', firefox: REL + 'outil-pokecatch-firefox.xpi' } }),
   changes: changes.slice(0, 8),
 }, null, 2) + '\n');
 

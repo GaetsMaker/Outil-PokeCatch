@@ -37,8 +37,19 @@ tu changes un texte, change aussi sa ligne dans `src/lang/en/`. Les noms des Pok
 2. Ajoute la version et ses nouveautés en haut de `src/changes.json`, en français (`notes`) et en anglais (`en`).
 3. Lance `node build/build.mjs`, puis envoie tout, `dist/` compris : les joueurs sont prévenus à la prochaine ouverture (au plus tard
    12 heures après), et le script se met à jour tout seul.
+4. Pour que les téléchargements soient comptés, publie la version sur GitHub (**Releases**, **Draft a new release**), avec l'étiquette
+   `vX.Y.Z` et les trois fichiers de `dist/`, sans changer leurs noms : `outil-pokecatch-orion.zip`, `outil-pokecatch-firefox.xpi` et
+   `outil-pokecatch.user.js`.
+5. Une fois la version en ligne, mets son numéro dans `release` (`build/config.json`), reconstruis et envoie : l'annonce dans l'outil donne
+   alors les fichiers de cette version, qui sont comptés. Sinon, elle garde ceux de `dist/`, qui ne le sont pas.
 
 L'adresse des mises à jour vient de `build/config.json` : si le dépôt change de nom ou de propriétaire, corrige-la et reconstruis.
+
+### Les téléchargements
+
+`https://api.github.com/repos/GaetsMaker/Outil-PokeCatch/releases` donne le nombre de téléchargements de chaque fichier
+(`download_count`). Sont comptés : les fichiers pour Orion et pour Firefox, et les mises à jour automatiques du script (`@downloadURL`). La
+première installation du script ne l'est pas : son lien ouvre le fichier de `dist/`, que les gestionnaires de scripts savent installer.
 
 ## Bon à savoir
 

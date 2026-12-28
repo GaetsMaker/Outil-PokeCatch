@@ -1135,7 +1135,7 @@ async function start(env) {
         try { localStorage.setItem('pce-update', JSON.stringify({ ...st, at: Date.now(), info })); } catch { /* storage blocked */ }
       }
       if (!info || !info.version || !newer(info.version, env.version) || st.later === info.version) return;
-      const files = info.files || {};
+      const files = { ...info.files, ...info.downloads };
       const flavor = env.flavor || 'orion';
       const link = flavor === 'firefox' ? files.firefox : flavor === 'userscript' ? files.userscript : files.orion;
       const what = flavor === 'firefox' ? 'Télécharger pour Firefox (.xpi)' : flavor === 'userscript' ? 'Mettre à jour le script' : 'Télécharger pour Orion (.zip)';
@@ -1148,7 +1148,7 @@ async function start(env) {
       box.innerHTML = `<b>🆕 Nouvelle version ${esc(info.version)} disponible</b> <span class="small muted">(tu as la ${esc(env.version)})</span>
         ${notes.length ? `<ul class="small">${notes.map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}
         <p class="small muted">${how}</p>
-        <div class="row">${link && /^https:\/\/raw\.githubusercontent\.com\//.test(link) ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${what}</a>` : ''}
+        <div class="row">${link && /^https:\/\/(raw\.githubusercontent|github)\.com\//.test(link) ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">${what}</a>` : ''}
         <button type="button" class="ghost" id="upd-later">Plus tard</button></div>`;
       box.hidden = false;
       $('#upd-later').addEventListener('click', () => {
