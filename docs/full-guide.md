@@ -114,22 +114,23 @@ placed: take it back first.
 
 ## Legendary Mega Raid
 
-**Events** tab, **Mega Raid**. From the game's code (v0.6.35):
+**Events** tab, **Mega Raid**. From the game's code (v0.6.354):
 
 - every **Tuesday** (Paris time), for 24 h, one legendary Mega, the same for all players, among 8: Mega Mewtwo X and Y, Mega Latias, Mega
   Latios, Primal Kyogre, Primal Groudon, Mega Rayquaza, Mega Diancie;
 - you must have **won the Kalos League** and **own the original Pokémon** (Mewtwo for Mega Mewtwo X…);
 - the steps, in order: its **catch** (the battle is fought like **Elite I**, then one Ball at 1% per win), then **Elite I to V**, once each
-  (rewards: 2 Supreme Gems, 2 Supreme Gems, its frame, 2 Supreme Gems, 2 Supreme Gems), then its **shiny catch**, fought like **Elite V**;
-  whatever is not done waits until it comes back;
+  (rewards: 2 Supreme Gems, 2 Supreme Gems, its frame, 2 Supreme Gems, 2 Supreme Gems), then its **shiny catch**, which has its
+  own settings (fewer HP than Elite V, but 15% more stats); whatever is not done waits until it comes back;
 - level 100, one more rank per tier, reduced status effects, unlimited tries; **1 legendary and 1 Mega** at most per team, and one Pokémon
   borrowed from a friend allowed.
 
 The section shows **the Mega of the week** (“Right now” on Tuesdays, otherwise the date of the next one), read from the schedule of the day
 that the game keeps in your browser, then the 8 raids with, for each, a row of your steps (● catch, I to V, ✦ shiny; green for what is done,
 blue for the next step) read from your save. Tap a raid to open it: **Best team: …** picks the Mega and the step in the Legendaries tab and
-starts the search; **All steps** works out the 5 tiers at once. In the list of legendaries, the **Mega Raid** group also shows the next step
-of each Mega, and the difficulty reads “Catch · Elite I” and “Elite V · catch ✦”.
+starts the search; **All steps** works out every tier at once. In the list of legendaries, the **Mega Raid** group also shows the next step
+of each Mega, and the difficulty reads “Catch · Elite I” to “Elite V”, then “Catch ✦”. These Megas have their own weather, written
+next to the name: against Primal Groudon, Water attacks only deal half the damage.
 
 **Put this team in the game** opens the **Raids** tab, then the **Legendary Mega Raid** banner, and puts the team in place without starting
 the fight. The game only prepares the team for the Mega of the week (or the next one): for another Mega, the banner says so and nothing is

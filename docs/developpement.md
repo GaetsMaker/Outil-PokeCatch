@@ -53,7 +53,10 @@ depuis `dist/` (`@downloadURL`), pour que ses mises à jour marchent même si un
 
 ## Bon à savoir
 
-- Au démarrage, le calculateur télécharge la dernière version des données de pokecatch-sim ; sans réseau, il prend celles de `data/`.
+- Au démarrage, le calculateur télécharge les données de pokecatch-sim et les prend si elles sont plus récentes que celles de `data/`
+  (`meta.syncedAt`) ; sinon, ou sans réseau, il garde celles de `data/`.
+- Les résultats gardés d'une visite à l'autre sont effacés quand les données du jeu changent. Si tu changes la façon de simuler les
+  combats (`patchEngine` dans `build/build.mjs`, ou le moteur), augmente `CALC` dans `calc-core.js` : sinon, les anciens pourcentages restent.
 - Nombre de calculs en même temps : 3 si l'appareil annonce au moins 6 cœurs, sinon 2. Pour le forcer (1 à 4), mets `pce-par` dans le
   stockage local de la page du jeu (par exemple `localStorage.setItem('pce-par', '1')` dans la console).
 - Les icônes : `python3 -I build/items.py DOSSIER`, à partir des images d'objets du jeu copiées dans `DOSSIER/items/` et `DOSSIER/ui/`.

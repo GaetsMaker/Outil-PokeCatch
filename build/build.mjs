@@ -9,7 +9,7 @@
 //                             the choice between French and English (lang.js)
 //   src/lang/en/              the English version of the texts (applied by i18n.mjs: one file holds both versions)
 //   src/firefox/, src/orion/  what differs between the two add-ons; icons/ the icons
-//   vendor/pokecatch-sim/     battle engine (MIT), copied unchanged (two small additions at build time: patchEngine)
+//   vendor/pokecatch-sim/     battle engine (MIT), copied unchanged (a few small additions at build time: patchEngine)
 //   data/                     game data (pokecatch-sim), French names and places, Pokémon pictures (see data/SOURCES.md)
 //   assets/items.json         the game's item pictures used as icons (packed by build/items.py)
 //   assets/fonts/             the pixel font Jersey 15, the game's own (SIL Open Font License, see LICENSE-jersey.txt)
@@ -76,7 +76,9 @@ JSON.parse(sprText);
 // Small additions to the engine, in the built copy only:
 // - the league battle (simulateLeagueGym), used by the Fabrique de bonbons, where the HP left after a battle carry to
 //   the next one: a Pokémon may start with less HP (startHp), and the result gives the HP each one has left (hpLeft);
-// - the game's rule for friends' Pokémon: one borrowed Pokémon at most in a team (validateTeam and canAdd).
+// - the game's rule for friends' Pokémon: one borrowed Pokémon at most in a team (validateTeam and canAdd);
+// - two rules of the game since v0.6.354: a legendary's rage fills faster as the team loses Pokémon, and a chromatic
+//   legendary has 15 % more stats (ELITE.CHROMA.STAT) instead of 10 %.
 // Nothing else changes; vendor/pokecatch-sim/engine.js itself stays as published.
 function patchEngine(src) {
   const swap = (from, to) => {
@@ -122,6 +124,18 @@ function patchEngine(src) {
         if (item.mon.lent && team.some((t) => t.mon.lent)) return false;
         const k = speciesKey(item.mon, ${k});`);
   }
+  // the rage of a legendary: each hit taken adds 6 / (Pokémon still standing), and it bursts at 8 (game v0.6.354; before,
+  // the count was that of the team at the start)
+  swap(`        foe.rage = Math.min(foe.rageMax, foe.rage + 1);
+        const isBurst = foe.rage >= foe.rageMax;
+        const targets = aliveAllies();
+        if (!targets.length) return;`, `        const targets = aliveAllies();
+        const perHit = C.LEGEND_ZONE.RAGE_TEAM ? C.TEAM_SIZE / Math.max(1, Math.min(C.TEAM_SIZE, targets.length)) : 1;
+        foe.rage = Math.min(foe.rageMax, foe.rage + perHit);
+        const isBurst = foe.rage >= foe.rageMax - 1e-9;
+        if (!targets.length) return;`);
+  swap(`      if (mon.foe) return C.SHINY_STAT_BONUS || 0.1;`,
+    `      if (mon.foe) return mon.chroma ? C.ELITE?.CHROMA?.STAT ?? 0.15 : C.SHINY_STAT_BONUS || 0.1;`);
   return src;
 }
 const engineSrc = patchEngine(read('vendor/pokecatch-sim/engine.js'));

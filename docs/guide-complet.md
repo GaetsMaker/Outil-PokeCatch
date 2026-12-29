@@ -122,14 +122,15 @@ un bandeau le dit, et rien n'est placé. Un Pokémon en pension ou au Souterrain
 
 ## Raid Méga légendaire
 
-Onglet **Événements**, **Raid Méga**. D'après le code du jeu (v0.6.35) :
+Onglet **Événements**, **Raid Méga**. D'après le code du jeu (v0.6.354) :
 
 - chaque **mardi** (heure de Paris), pendant 24 h, une Méga légendaire, la même pour tous les joueurs, parmi 8 :
   Méga-Mewtwo X et Y, Méga-Latias, Méga-Latios, Primo-Kyogre, Primo-Groudon, Méga-Rayquaza, Méga-Diancie ;
 - il faut avoir **gagné la Ligue de Kalos** et **posséder le Pokémon d'origine** (Mewtwo pour Méga-Mewtwo X…) ;
 - les étapes, dans l'ordre : sa **capture** (le combat se joue comme une **Élite I**, puis une Ball à 1 % par victoire),
   puis **Élite I à V**, une fois chacune (récompenses : 2 Gemmes suprêmes, 2 Gemmes suprêmes, son cadre, 2 Gemmes suprêmes,
-  2 Gemmes suprêmes), puis sa **capture chromatique**, qui se joue comme une **Élite V** ; ce qui n'est pas fini attend son retour ;
+  2 Gemmes suprêmes), puis sa **capture chromatique**, qui a ses propres réglages (moins de PV que l'Élite V, mais 15 % de
+  stats en plus) ; ce qui n'est pas fini attend son retour ;
 - niveau 100, un rang de plus par palier, statuts réduits, essais illimités ; **1 légendaire et 1 Méga** au plus par équipe,
   et un Pokémon prêté par un ami possible.
 
@@ -137,8 +138,9 @@ La section montre **la Méga de la semaine** (« En ce moment » le mardi, sinon
 programme du jour que le jeu garde dans ton navigateur, puis les 8 raids avec, pour chacun, une frise de tes étapes
 (● capture, I à V, ✦ chromatique ; en vert ce qui est fait, en bleu la prochaine étape) lue dans ta sauvegarde.
 Touche un raid pour l'ouvrir : **Meilleure équipe : …** choisit la Méga et l'étape dans l'onglet Légendaires et lance le
-calcul ; **Toutes les étapes** calcule les 5 paliers d'un coup. Dans la liste des légendaires, le groupe **Raid Méga**
-montre aussi la prochaine étape de chaque Méga, et la difficulté s'affiche « Capture · Élite I » et « Élite V · capture chromatique ».
+calcul ; **Toutes les étapes** calcule tous les paliers d'un coup. Dans la liste des légendaires, le groupe **Raid Méga**
+montre aussi la prochaine étape de chaque Méga, et la difficulté s'affiche « Capture · Élite I » à « Élite V », puis « Capture ✦ ». Ces Méga ont
+leur propre météo, écrite à côté du nom : contre Primo-Groudon, les attaques Eau ne font que la moitié des dégâts.
 
 **Mettre dans le jeu** ouvre l'onglet **Raids**, puis la bannière du **Raid Méga légendaire**, et place l'équipe sans lancer
 le combat. Le jeu ne prépare que l'équipe de la Méga de la semaine (ou de la prochaine) : pour une autre Méga, le bandeau le dit

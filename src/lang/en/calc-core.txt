@@ -238,8 +238,8 @@
 + </i>Mega Raid']]
 - 'Capture · Élite I'
 + 'Catch · Elite I'
-- 'Élite V · capture ✦'
-+ 'Elite V · catch ✦'
+- 'Capture ✦' : TIER_FR[t]
++ 'Catch ✦' : TIER_FR[t]
 - b.mega ? 'Raid Méga légendaire' : b.wb
 + b.mega ? 'Legendary Mega Raid' : b.wb
 - 'capture après la chute du bouclier'
@@ -258,14 +258,18 @@
 + No legendary matches.
 - 'pas de météo particulière'
 + 'no special weather'
+- ` (attaques ${d.map
++ ` (${d.map
+- .join(', ')})` : '';
++ .join(', ')} attacks)` : '';
 - · Raid Méga légendaire (le mardi) ·
 + · Legendary Mega Raid (on Tuesdays) ·
 - · prochaine étape : <b>${esc(st.next ? st.next.label : 'tout est fait')}</b>
 + · next step: <b>${esc(st.next ? st.next.label : 'all done')}</b>
 - Niveau 100, un rang de plus par palier, statuts réduits, essais illimités. La capture se joue comme l’Élite I,
 + Level 100, one more rank per tier, reduced status effects, unlimited tries. The catch is fought like Elite I,
-- la capture chromatique comme l’Élite V (1 % par Ball, une Ball par victoire). 1 légendaire et 1 Méga au plus, un Pokémon prêté possible.
-+ the shiny catch like Elite V (1% per Ball, one Ball per win). 1 legendary and 1 Mega at most, one borrowed Pokémon allowed.
+- la capture chromatique a ses propres réglages (1 % par Ball, une Ball par victoire). 1 légendaire et 1 Méga au plus, un Pokémon prêté possible.
++ the shiny catch has its own settings (1% per Ball, one Ball per win). 1 legendary and 1 Mega at most, one borrowed Pokémon allowed.
 - Le combat de capture, après la chute du bouclier : mode normal, niveau 100, sans Pokémon prêté. Chaque victoire lance une Ball (1 % de chance). L’aura d’Arceus grandit avec le niveau et le rang de ton équipe (sauf pour les chromatiques). Pour les attaques du bouclier : onglet Événements, Arceus.
 + The catch battle, once the shield has fallen: normal mode, level 100, no borrowed Pokémon. Each win throws one Ball (1% chance). Arceus’s aura grows with your team’s levels and ranks (not for Shinies). For the shield attacks: Events tab, Arceus.
 - 'Raid Méga du mardi'
@@ -898,8 +902,8 @@
 # ---------- the Mega raids ----------
 - 'capture (comme une Élite I)', short: 'Capture'
 + 'catch (like an Elite I)', short: 'Catch'
-- 'capture chromatique (comme une Élite V)', short: 'Capture ✦'
-+ 'shiny catch (like an Elite V)', short: 'Catch ✦'
+- 'capture chromatique', short: 'Capture ✦'
++ 'shiny catch', short: 'Catch ✦'
 - </i>possède ${esc(nameOf(st.base))}`
 + </i>own ${esc(nameOf(st.base))}`
 - `prochaine étape : ${esc(st.next.short)}`
@@ -920,8 +924,8 @@
 + First its <b>catch</b>: a battle like Elite I, then one Ball at 1% per win. Then <b>Elite I to V</b>, once
 - chacune : 2 Gemmes suprêmes, 2 Gemmes suprêmes, son cadre, 2 Gemmes suprêmes, 2 Gemmes suprêmes. Après l’Élite V, sa <b>capture chromatique</b>,
 + each: 2 Supreme Gems, 2 Supreme Gems, its frame, 2 Supreme Gems, 2 Supreme Gems. After Elite V, its <b>shiny catch</b>,
-- comme une Élite V. Niveau 100, statuts réduits, essais illimités ; 1 légendaire et 1 Méga au plus par équipe, un Pokémon prêté possible.
-+ like Elite V. Level 100, reduced status effects, unlimited tries; 1 legendary and 1 Mega at most per team, one borrowed Pokémon allowed.
+- avec ses propres réglages. Niveau 100, statuts réduits, essais illimités ; 1 légendaire et 1 Méga au plus par équipe, un Pokémon prêté possible.
++ with its own settings. Level 100, reduced status effects, unlimited tries; 1 legendary and 1 Mega at most per team, one borrowed Pokémon allowed.
 - Ce qui n’est pas fait attend son retour. Il faut avoir gagné la Ligue de Kalos et posséder le Pokémon d’origine.
 + Whatever you haven’t done waits until it comes back. You must have won the Kalos League and own the original Pokémon.
 - </i>choisit la Méga et l’étape dans l’onglet Légendaires et lance le calcul ; « <i class="it it-link-cable"></i>» y place l’équipe dans la page du raid (onglet Raids du jeu).

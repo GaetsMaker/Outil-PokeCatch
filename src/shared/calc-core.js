@@ -370,6 +370,11 @@ async function start(env) {
     const TIME_FR = { night: ['moon-stone', 'Nuit'], day: ['sun-stone', 'Jour'] };
     const MOON_FR = { full: ['moon-stone', 'Pleine lune'], new: ['dusk-stone', 'Nouvelle lune'] };
     const envHtml = (b) => [WEATHER_FR[b.weather], TIME_FR[b.when], MOON_FR[b.moon]].filter(Boolean).map(([k, l]) => `<span class="nw"><i class="it it-${k}"></i>${esc(l)}</span>`).join(' · ');
+    // what that weather does to the attacks (yours and the boss's); some bosses, such as Primo-Groudon, have their own numbers
+    const wxHtml = (b) => {
+      const d = Object.entries(b.weatherDamage || DATA.weather?.[b.weather]?.damage || {}).filter(([, x]) => x !== 1).sort((x, y) => x[1] - y[1]);
+      return d.length ? ` (attaques ${d.map(([t, x]) => `${esc(FR.types[t] || t)} <b>×${num(x, Math.abs(x * 10 - Math.round(x * 10)) > 1e-6 ? 2 : 1)}</b>`).join(', ')})` : '';
+    };
     const STAT_FR = { hp: 'PV', atk: 'Atq', def: 'Déf', spa: 'Atq Spé', spd: 'Déf Spé', spe: 'Vit' };
     const STATS = ['hp', 'atk', 'def', 'spa', 'spd', 'spe'];
 
@@ -515,6 +520,10 @@ async function start(env) {
       };
     })();
     const KEEP_KEY = 'results-v1';
+    // what kept results are made from: the game's data, and the way battles are simulated (raise it when that changes, so
+    // that results found before a correction are not shown again)
+    const CALC = 2;
+    const madeFrom = () => `${DATA.meta?.version || ''}|${CALC}`;
     let keepTimer = null;
     // called after each calculation: everything on screen is written a moment later
     function keep() {
@@ -524,7 +533,7 @@ async function start(env) {
         let data;
         try {
           data = JSON.parse(JSON.stringify({
-            v: 1, data: DATA.meta?.version || '', lang: globalThis.PCE_LANG || 'fr', at: Date.now(),
+            v: 1, data: madeFrom(), lang: globalThis.PCE_LANG || 'fr', at: Date.now(),
             last, sweep: sweep && sweep.done ? sweep : null,
             up: lastOf(upRes, 20), lad: lastOf(ladRes, 20), ladTeams: lastOf(ladTeams, 10), dr: lastOf(drRes, 20), ms: lastOf(msRes, 20), cr: lastOf(crRes, 20), bl: lastOf(blRes, 20),
           }));
@@ -535,7 +544,7 @@ async function start(env) {
     async function restore() {
       const k = await store.get(KEEP_KEY);
       // (the steps of "rank by rank" hold their names, so they are kept for their own language only; before 1.16.0, all are French)
-      if (!k || k.v !== 1 || k.data !== (DATA.meta?.version || '')) return;
+      if (!k || k.v !== 1 || k.data !== madeFrom()) return;
       if ((k.lang || 'fr') !== (globalThis.PCE_LANG || 'fr')) k.lad = [];
       for (const [map, list] of [[upRes, k.up], [ladRes, k.lad], [ladTeams, k.ladTeams], [drRes, k.dr], [msRes, k.ms], [crRes, k.cr], [blRes, k.bl]]) {
         for (const [key, val] of list || []) if (!map.has(key)) map.set(key, val);
@@ -566,7 +575,7 @@ async function start(env) {
       const add = (str) => { for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } };
       for (const m of BOX) add(monText(m));
       add(dexText());
-      add(DATA.meta?.version || '');
+      add(madeFrom());
       return `${(h >>> 0).toString(36)}.${BOX.length}`;
     }
     let saveError = '';
@@ -673,9 +682,10 @@ async function start(env) {
     const eliteRec = (b) => SAVE?.elite?.[b.zoneId] || null;
     // the best Élite tier beaten: since the game's Élite rework (December 2026) in elite[zone].r.t, before in elite[zone].t
     const doneTier = (b) => { if (b.wb) return 0; const e = eliteRec(b); return e ? +((e.r ? e.r.t : e.t) || 0) : 0; };
-    // a Méga raid has no normal mode: its capture is fought like an Élite I, its shiny capture like an Élite V
-    const tiersOf = (b) => (b.wb ? [0] : b.mega ? [1, 2, 3, 4, 5] : [0, 1, 2, 3, 4, 5, ...(b.chromaKnobs && C.ELITE?.CHROMA?.ON ? [6] : [])]);
-    const tierName = (b, t) => (b?.mega && t === 1 ? 'Capture · Élite I' : b?.mega && t === 5 ? 'Élite V · capture ✦' : TIER_FR[t]);
+    // a Méga raid has no normal mode: its capture is fought like an Élite I; its shiny capture has its own settings, as the
+    // shiny Élite of the other legendaries (tier 6)
+    const tiersOf = (b) => (b.wb ? [0] : [...(b.mega ? [] : [0]), 1, 2, 3, 4, 5, ...(b.chromaKnobs && C.ELITE?.CHROMA?.ON ? [6] : [])]);
+    const tierName = (b, t) => (b?.mega && t === 1 ? 'Capture · Élite I' : b?.mega && t === 6 ? 'Capture ✦' : TIER_FR[t]);
     const zoneLv = (b, tier) => (tier ? C.MAX_LEVEL : b.level);
 
     function renderBosses() {
@@ -700,14 +710,14 @@ async function start(env) {
       const b = currentBoss();
       if (!tiersOf(b).includes(pref.tier)) pref.tier = tiersOf(b).includes(5) ? 5 : tiersOf(b)[0];
       $('#tiers').innerHTML = tiersOf(b).map((t) => `<button type="button" data-t="${t}" class="${t === pref.tier ? 'on' : ''}">${tierName(b, t)}</button>`).join('');
-      const envTxt = envHtml(b) || 'pas de météo particulière';
+      const envTxt = envHtml(b) ? envHtml(b) + wxHtml(b) : 'pas de météo particulière';
       const t = doneTier(b);
       if (b.mega) {
         const st = megaState(b);
         $('#boss-info').innerHTML = `${spr(b.foeId, 28)} <b>${esc(nameOf(b.foeId))}</b> · Raid Méga légendaire (le mardi) · ${envTxt}
           ${unlocked(b) ? `· prochaine étape : <b>${esc(st.next ? st.next.label : 'tout est fait')}</b>` : '· <i class="it it-padlock"></i>gagne la Ligue de Kalos'}
           <div class="small muted">Niveau 100, un rang de plus par palier, statuts réduits, essais illimités. La capture se joue comme l’Élite I,
-          la capture chromatique comme l’Élite V (1 % par Ball, une Ball par victoire). 1 légendaire et 1 Méga au plus, un Pokémon prêté possible.</div>`;
+          la capture chromatique a ses propres réglages (1 % par Ball, une Ball par victoire). 1 légendaire et 1 Méga au plus, un Pokémon prêté possible.</div>`;
         return;
       }
       if (b.wb) {
@@ -1884,7 +1894,7 @@ async function start(env) {
     // ---------- Raid Méga légendaire ----------
     // Each Tuesday (Paris time), for 24 h, one Méga legendary, the same for everyone. As the game's code runs it
     // (MegaRaid, LegendZones): first its capture, fought like an Élite I (1 % per Ball, one Ball per victory), then
-    // Élite I to V (2 Gemmes suprêmes, its frame, 2 Gemmes suprêmes), then its shiny capture, fought like an Élite V.
+    // Élite I to V (2 Gemmes suprêmes, its frame, 2 Gemmes suprêmes), then its shiny capture (a shiny Méga: fewer HP, more stats).
     // To take part: win the Kalos League and own the Pokémon it comes from. 1 legendary and 1 Méga per team.
     const MEGAS = BOSSES.filter((b) => b.mega);
     let DAY = null; // the game's schedule of the day ("pokecatch.dayfile"), read only
@@ -1927,7 +1937,7 @@ async function start(env) {
       const owns = !SAVE || !base || BOX.some((m) => m.id === base || DEX[m.id]?.base === base);
       const next = !cap ? { t: 1, label: 'capture (comme une Élite I)', short: 'Capture' }
         : best < 5 ? { t: best + 1, label: TIER_FR[best + 1], short: TIER_FR[best + 1] }
-        : !shiny ? { t: 5, label: 'capture chromatique (comme une Élite V)', short: 'Capture ✦' } : null;
+        : !shiny ? { t: tiersOf(b).includes(6) ? 6 : 5, label: 'capture chromatique', short: 'Capture ✦' } : null;
       return { cap, best, shiny, owns, base, next };
     }
     // HTML
@@ -1944,7 +1954,7 @@ async function start(env) {
       $('#mega-intro').innerHTML = `Chaque <b>mardi</b> (heure de Paris), pendant 24 h, une Méga légendaire, la même pour tout le monde.
         D’abord sa <b>capture</b> : un combat comme une Élite I, puis une Ball à 1 % par victoire. Ensuite <b>Élite I à V</b>, une seule fois
         chacune : 2 Gemmes suprêmes, 2 Gemmes suprêmes, son cadre, 2 Gemmes suprêmes, 2 Gemmes suprêmes. Après l’Élite V, sa <b>capture chromatique</b>,
-        comme une Élite V. Niveau 100, statuts réduits, essais illimités ; 1 légendaire et 1 Méga au plus par équipe, un Pokémon prêté possible.
+        avec ses propres réglages. Niveau 100, statuts réduits, essais illimités ; 1 légendaire et 1 Méga au plus par équipe, un Pokémon prêté possible.
         Ce qui n’est pas fait attend son retour. Il faut avoir gagné la Ligue de Kalos et posséder le Pokémon d’origine.
         <i class="it it-thunder-stone"></i>choisit la Méga et l’étape dans l’onglet Légendaires et lance le calcul ; « <i class="it it-link-cable"></i>» y place l’équipe dans la page du raid (onglet Raids du jeu).`;
       if (!MEGAS.length) { $('#mega-week').innerHTML = '<p class="muted">Les raids Méga ne sont pas dans les données du jeu.</p>'; $('#mega-list').innerHTML = ''; return; }
@@ -2519,9 +2529,9 @@ async function start(env) {
     const GAME_KEY = 'game-v1';
     const gameRes = new Map(); // legendary, tier, box and borrowed Pokémon → { boss, tier, results, … } as the detailed result
     const gameKept = store.get(GAME_KEY).then((k) => {
-      if (k?.v === 1 && k.data === (DATA.meta?.version || '')) for (const [key, val] of k.res || []) if (!gameRes.has(key)) gameRes.set(key, val);
+      if (k?.v === 1 && k.data === madeFrom()) for (const [key, val] of k.res || []) if (!gameRes.has(key)) gameRes.set(key, val);
     }).catch(() => {});
-    const keepGame = () => store.set(GAME_KEY, JSON.parse(JSON.stringify({ v: 1, data: DATA.meta?.version || '', res: [...gameRes.entries()].slice(-12) })));
+    const keepGame = () => store.set(GAME_KEY, JSON.parse(JSON.stringify({ v: 1, data: madeFrom(), res: [...gameRes.entries()].slice(-12) })));
     const gameKey = (b, tier) => `${b.key}|${tier}|${boxFp}|${isReplay(b, tier) ? 'own' : lendFp()}`;
     const game = {
       // the win rate of the zone's current team
