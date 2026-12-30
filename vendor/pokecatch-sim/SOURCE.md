@@ -12,7 +12,9 @@ et l'intégration au navigateur sont propres à l'addon.
 **Quelques petits ajouts à la construction.** `build/build.mjs` (fonction `patchEngine`) ajoute au combat de
 Ligue (`simulateLeagueGym`) de la copie construite, et seulement à elle : un Pokémon peut commencer le combat avec
 moins de PV (`startHp`), et le résultat donne les PV qui restent à chacun (`hpLeft`). La Fabrique de bonbons s'en
-sert, car les PV restent d'un combat à l'autre. Elle ajoute aussi la règle du jeu sur les Pokémon prêtés par les
+sert, car les PV restent d'un combat à l'autre. Pour le Souterrain, un Pokémon peut aussi commencer le combat avec
+son statut (`startSt`), et le résultat donne le statut qui reste à chacun (`stLeft`) et la durée du combat en actions
+(`steps`). Elle ajoute aussi la règle du jeu sur les Pokémon prêtés par les
 amis : un seul par équipe (dans `validateTeam` et dans la recherche d'équipe, `canAdd`), et deux règles du jeu
 depuis la v0.6.354 : la rage d'un légendaire monte de 6 / (Pokémon encore debout) à chaque coup reçu, donc plus vite
 quand l'équipe perd des Pokémon ; un légendaire chromatique a 15 % de stats en plus. Ce fichier-ci reste identique à

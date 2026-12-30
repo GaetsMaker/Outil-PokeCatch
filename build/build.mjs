@@ -76,6 +76,7 @@ JSON.parse(sprText);
 // Small additions to the engine, in the built copy only:
 // - the league battle (simulateLeagueGym), used by the Fabrique de bonbons, where the HP left after a battle carry to
 //   the next one: a Pokémon may start with less HP (startHp), and the result gives the HP each one has left (hpLeft);
+//   in the Souterrain, also the status it carries (startSt, stLeft) and the number of actions and changes of the battle (steps);
 // - the game's rule for friends' Pokémon: one borrowed Pokémon at most in a team (validateTeam and canAdd);
 // - two rules of the game since v0.6.354: a legendary's rage fills faster as the team loses Pokémon, and a chromatic
 //   legendary has 15 % more stats (ELITE.CHROMA.STAT) instead of 10 %.
@@ -94,7 +95,15 @@ function patchEngine(src) {
           _types: DEX[src.id].types,
           _dmg: compiled.dmg.filter((x) => x.lv <= lv),
           _sts: compiled.sts.filter((x) => x.lv <= lv),
-          _slotIdx: idx,`, `          hpMult: src.hpMult || 1,
+          _slotIdx: idx,
+        };
+      }
+
+      const allies = [];
+      for (let i = 0; i < Math.min(C.TEAM_SIZE, teamInputs.length); i++) {
+        allies.push(initFighter(teamInputs[i], false, i));
+      }
+      const enemies`, `          hpMult: src.hpMult || 1,
           hp: src.startHp != null ? Math.max(0, Math.min(mh, src.startHp)) : mh,
           _maxHp: mh,
           _lv: lv,
@@ -102,7 +111,39 @@ function patchEngine(src) {
           _types: DEX[src.id].types,
           _dmg: compiled.dmg.filter((x) => x.lv <= lv),
           _sts: compiled.sts.filter((x) => x.lv <= lv),
-          _slotIdx: idx,`);
+          _slotIdx: idx,
+          ...(src.startSt || null),
+        };
+      }
+
+      const allies = [];
+      for (let i = 0; i < Math.min(C.TEAM_SIZE, teamInputs.length); i++) {
+        allies.push(initFighter(teamInputs[i], false, i));
+      }
+      const enemies`);
+  swap(`        syncActive();
+
+        if (!battle.queue.length) {`, `        if (syncActive()) battle.steps++;
+
+        if (!battle.queue.length) {`);
+  swap(`        const target = isAlly ? activeEnemy : activeAlly;`, `        battle.steps++;
+        const target = isAlly ? activeEnemy : activeAlly;`);
+  swap(`        calm: 0,
+        queue: [],
+        sr: Object.create(null),
+      };
+
+      const missPity = new WeakSet();
+      const matchupCache = new Map();
+      const meter = recordMeter`, `        calm: 0,
+        queue: [],
+        steps: 0,
+        sr: Object.create(null),
+      };
+
+      const missPity = new WeakSet();
+      const matchupCache = new Map();
+      const meter = recordMeter`);
   swap(`        survivors: live.length,
         enemiesLeft,
         meter,
@@ -110,6 +151,8 @@ function patchEngine(src) {
         enemiesLeft,
         meter,
         hpLeft: allies.map((a) => Math.max(0, a.hp)),
+        stLeft: allies.map((a) => (a.hp > 0 && a.status ? { status: a.status, sleep: a.sleep, bit: a.bit, stCap: a.stCap } : null)),
+        steps: battle.steps,
       };`);
   // the game lets a team borrow one Pokémon from a friend at most (a Pokémon with "lent" set): the team rules
   // (validateTeam) and the team search (canAdd) count them

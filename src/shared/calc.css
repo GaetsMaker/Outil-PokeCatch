@@ -112,6 +112,15 @@ details.opts>summary .muted{font-weight:400;font-size:12.5px}
 .rail .st{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;padding:0 4px;border-radius:7px;font-size:11px;font-weight:700;background:var(--soft);color:var(--mute)}
 .rail .st.got{background:#e3f6e9;color:#17663a}
 .rail .st.cur{background:var(--blue);color:#fff}
+.ug-mini{display:inline-flex;align-items:center;gap:1px;white-space:nowrap}.ug-mini b{color:#7c4dff;margin-left:5px;font-size:14px}
+.pce .ug-st{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0 8px}
+.pce .ug-st th,.pce .ug-st td{text-align:left;padding:4px 10px 4px 0;vertical-align:top;white-space:nowrap;border-bottom:0}
+.pce .ug-st th{font-weight:600;color:var(--mute);background:none;position:static}
+.pce .ug-st td{border-top:1px solid var(--line)}
+.pce .ug-st :is(th,td):last-child{white-space:normal;padding-right:0;width:99%}
+#ug .check{display:block;margin:8px 0 10px}
+.nb{white-space:nowrap}
+#ug-now p{margin:2px 0 6px}
 .fab-set{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
 .ups{display:grid;gap:8px;margin:10px 0}
 .up{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:10px;padding:7px 10px}
@@ -275,7 +284,7 @@ h3.sub{margin:16px 0 4px;font-size:15px}
   .rail .st.got{background:#1f3526;color:#9fe3b6}
   .pce .boss.on{background:#2a3a66}
   .tag.lent{background:#4a2238;color:#ffc2e0}
-  .wr.ev{color:#b39dff}.team.ev{border-color:#8f6bff}
+  .wr.ev,.ug-mini b{color:#b39dff}.team.ev{border-color:#8f6bff}
   .pce{--bg:#141823;--card:#1d2231;--ink:#e8ecf4;--mute:#9aa3b8;--line:#323a4f;--soft:#262d40}
   .tip{background:#3a3320}.tag{background:#323a4f;color:#dfe5f2}
   .tag.leg{background:#5a4613;color:#ffe7a8}.tag.mega{background:#3d2d6b;color:#e2d6ff}.pce tr.inteam td{background:#1f3526}.pce .sweep tr.on td{background:#2a3a66}.advice{background:#1f3526}.tag.own{background:#1f3526;color:#9fe3b6}.tag.half{background:#47331a;color:#ffcf8a}.tag.miss{background:#2b2f3a;color:#a3a9b6}p.ok{color:#9fe3b6}.lad-team span.me{background:#5a4613}

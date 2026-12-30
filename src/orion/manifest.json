@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Outil Poke'Catch",
   "short_name": "Outil Poke'Catch",
-  "version": "1.17.1",
+  "version": "1.18.0",
   "description": "Pour Poke'Catch, en français et en anglais : chances de victoire et meilleure équipe. For Poke'Catch: win rates and best team.",
   "homepage_url": "__PCE_PAGE__",
   "icons": {

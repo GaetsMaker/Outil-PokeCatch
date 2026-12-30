@@ -196,10 +196,11 @@ function template(mode) {
         </section>
       </div>
 
-      <!-- Événements: Raid Méga légendaire, Arceus, Fabrique de bonbons, boss des Pokéblocs -->
+      <!-- Événements: Raid Méga légendaire, Souterrain, Arceus, Fabrique de bonbons, boss des Pokéblocs -->
       <div class="pane" data-pane="ev">
         <div class="subnav" data-sub="ev">
           <button type="button" data-subtab="mega"><i class="it it-nav-mega"></i>Raid Méga</button>
+          <button type="button" data-subtab="ug"><i class="it it-explorer-kit"></i>Souterrain</button>
           <button type="button" data-subtab="wb"><i class="it it-dawn-stone"></i>Arceus</button>
           <button type="button" data-subtab="cr"><i class="it it-exp-candy-m"></i>Fabrique</button>
           <button type="button" data-subtab="bl"><i class="it it-berry-oran"></i>Pokéblocs</button>
@@ -209,6 +210,16 @@ function template(mode) {
           ${how('mega-intro')}
           <div id="mega-week"></div>
           <div id="mega-list" class="mega-list"></div>
+        </section>
+        <section class="card panel" data-panel="ug" id="ug">
+          <h2>Souterrain</h2>
+          ${how('ug-intro')}
+          <div id="ug-now"></div>
+          <button id="go-ug" class="big" type="button"><i class="it it-explorer-kit"></i>Les 12 souterrains d’un coup</button>
+          <label class="check"><input type="checkbox" id="ug-free"> Seulement les Pokémon libres aujourd’hui</label>
+          ${prog('ug-progress')}
+          <div id="ug-list" class="mega-list"></div>
+          <div id="ug-note"></div>
         </section>
         <section class="card panel" data-panel="wb" id="wb">
           <h2>Arceus (world boss)</h2>
@@ -382,7 +393,7 @@ async function start(env) {
     const PREF_KEY = 'pce-prefs';
     let saved = {};
     try { saved = JSON.parse(localStorage.getItem(PREF_KEY) || '{}'); } catch { saved = {}; }
-    const pref = Object.assign({ boss: '150:150', tier: 5, lv: 'real', away: true, onlyUnl: true, region: 'all', bossQ: '', boxQ: '', boxF: 'all', sort: 'score', dir: -1, custom: [], drRank: 5, drShiny: '0.2', msRank: 0, sdMon: null, crType: null, blBoss: null, blTaste: null, lend: true, lendHide: [], lendAdd: [], wbBoost: 1, tab: 'leg', sub: {}, megaSel: null, dayApplied: '' }, saved);
+    const pref = Object.assign({ boss: '150:150', tier: 5, lv: 'real', away: true, onlyUnl: true, region: 'all', bossQ: '', boxQ: '', boxF: 'all', sort: 'score', dir: -1, custom: [], drRank: 5, drShiny: '0.2', msRank: 0, sdMon: null, crType: null, blBoss: null, blTaste: null, lend: true, lendHide: [], lendAdd: [], wbBoost: 1, tab: 'leg', sub: {}, megaSel: null, ugSel: null, ugFree: false, dayApplied: '' }, saved);
     pref.sub = Object.assign({ prog: 'up', ev: 'mega', tools: 'box' }, pref.sub);
     const savePref = () => { try { localStorage.setItem(PREF_KEY, JSON.stringify(pref)); } catch { /* private mode */ } };
 
@@ -535,7 +546,7 @@ async function start(env) {
           data = JSON.parse(JSON.stringify({
             v: 1, data: madeFrom(), lang: globalThis.PCE_LANG || 'fr', at: Date.now(),
             last, sweep: sweep && sweep.done ? sweep : null,
-            up: lastOf(upRes, 20), lad: lastOf(ladRes, 20), ladTeams: lastOf(ladTeams, 10), dr: lastOf(drRes, 20), ms: lastOf(msRes, 20), cr: lastOf(crRes, 20), bl: lastOf(blRes, 20),
+            up: lastOf(upRes, 20), lad: lastOf(ladRes, 20), ladTeams: lastOf(ladTeams, 10), dr: lastOf(drRes, 20), ms: lastOf(msRes, 20), cr: lastOf(crRes, 20), bl: lastOf(blRes, 20), ug: lastOf(ugRes, 36),
           }));
         } catch { return; }
         store.set(KEEP_KEY, data);
@@ -546,7 +557,7 @@ async function start(env) {
       // (the steps of "rank by rank" hold their names, so they are kept for their own language only; before 1.16.0, all are French)
       if (!k || k.v !== 1 || k.data !== madeFrom()) return;
       if ((k.lang || 'fr') !== (globalThis.PCE_LANG || 'fr')) k.lad = [];
-      for (const [map, list] of [[upRes, k.up], [ladRes, k.lad], [ladTeams, k.ladTeams], [drRes, k.dr], [msRes, k.ms], [crRes, k.cr], [blRes, k.bl]]) {
+      for (const [map, list] of [[upRes, k.up], [ladRes, k.lad], [ladTeams, k.ladTeams], [drRes, k.dr], [msRes, k.ms], [crRes, k.cr], [blRes, k.bl], [ugRes, k.ug]]) {
         for (const [key, val] of list || []) if (!map.has(key)) map.set(key, val);
       }
       if (!last && k.last) last = k.last;
@@ -940,7 +951,7 @@ async function start(env) {
       out.innerHTML = `${html}<p class="small muted">Contre <b>${esc(nameOf(b.foeId))}</b> en <b>${tierName(b, last.tier)}</b> · calculé en ${num(last.ms / 1000, 1)} s · ${how}</p>${noLend}${last.results.map(teamCard).join('')}`;
     }
 
-    const GO_BTNS = ['#go', '#go-tiers', '#go-all', '#go-up', '#go-lad', '#go-dream', '#go-miss', '#go-cr', '#go-bl', '#go-wb'];
+    const GO_BTNS = ['#go', '#go-tiers', '#go-all', '#go-up', '#go-lad', '#go-dream', '#go-miss', '#go-cr', '#go-bl', '#go-wb', '#go-ug'];
     function setBusy(on) {
       busy = on;
       if (!on) activity({ busy: false });
@@ -1984,6 +1995,208 @@ async function start(env) {
       }).join('');
     }
 
+    // ---------- the Underground (Souterrain): the best 3 Pokémon for each of its 12 kinds ----------
+    // An expedition goes down floor by floor until its 3 Pokémon are fainted; every foe is of the types of the place. The
+    // battles and the search are in calc-handler.js (under). The game keeps in save.under: slots (expeditions on their way),
+    // next (the place offered by each free slot), day and used (the Pokémon already sent today), top and best (the deepest
+    // floor), log (the best expeditions of each kind); and one team per slot in eventTeams["under:<slot>"].
+    const UG = DATA.underground?.THEMES?.length ? DATA.underground : null;
+    const UG_FR = { flooded: 'Inondés', volcanic: 'Volcaniques', crystal: 'Cristaux', dark: 'Obscurs', ancient: 'Anciens', galleries: 'Galeries', lush: 'Luxuriants', industrial: 'Industriels', frozen: 'Gelés', ossuary: 'Ossuaire', hideout: 'Repaire', meteor: 'Météorite' };
+    const UG_ICON = { flooded: 'damp-rock', volcanic: 'magmarizer', crystal: 'dawn-stone', dark: 'dusk-stone', ancient: 'oval-stone', galleries: 'explorer-kit', lush: 'leaf-stone', industrial: 'thunder-stone', frozen: 'ice-stone', ossuary: 'reaper-cloth', hideout: 'razor-fang', meteor: 'moon-stone' };
+    const GEODE_FR = ['commune', 'peu commune', 'rare', 'légendaire', 'suprême'];
+    const ugName = (k) => UG_FR[k] || (UG?.THEMES.find((t) => t.key === k)?.types || []).map(typeFr).join(' / ');
+    const ugIcon = (k) => `<i class="it it-${UG_ICON[k] || 'explorer-kit'}"></i>`;
+    const ugRes = new Map(); // place|settings|box → { res, mine, ms, at }
+    const ugErr = new Map(); // place → what went wrong
+    const ugSave = () => { const u = SAVE?.raw?.under; return u && typeof u === 'object' ? u : {}; };
+    const ugUsed = () => { const u = ugSave(); return new Set(u.day === parisDay() ? Object.keys(u.used || {}) : []); };
+    const ugTop = () => { const u = ugSave(); return Math.max(0, +u.top || 0, +u.best || 0); };
+    // the slots as the game shows them: an expedition on its way, or the place offered next and the team prepared for it
+    function ugBays() {
+      const u = ugSave();
+      const runs = Array.isArray(u.slots) ? u.slots : [];
+      const n = Math.max((UG?.SLOTS || 1) + Math.min(3, +u.extra || 0), runs.length);
+      const loose = runs.filter((x) => !(x.bay >= 0 && x.bay < n));
+      return Array.from({ length: n }, (_, r) => {
+        const run = runs.find((x) => x.bay === r) || loose.shift();
+        return run ? { r, theme: run.theme, run: true, team: [] } : { r, theme: u.next?.[r] || null, run: false, team: SAVE?.eventTeams?.[`under:${r}`] || [] };
+      });
+    }
+    const ugBay = (theme) => ugBays().find((b) => !b.run && b.theme === theme) || null;
+    // the Pokémon that cannot go now: sent today, or in the team prepared for another place
+    const ugTaken = (theme) => new Set([...ugUsed(), ...ugBays().filter((b) => !b.run && b.theme !== theme).flatMap((b) => b.team)]);
+    function ugPool(theme) {
+      const all = poolFor({ region: 'sinnoh' });
+      if (!pref.ugFree) return all;
+      const no = ugTaken(theme);
+      return all.filter((m) => !no.has(m.uid) && m._source !== 'under');
+    }
+    // the wild Pokémon come from the regions already finished, Kanto at least
+    const ugMax = () => Math.max(151, ...(DATA.regions || []).filter((r) => r.key && r.dex && leagueWon(r.key)).map((r) => r.dex[1]));
+    const ugKey = (theme) => `${theme}|${pref.lv}|${pref.away}|${ugMax()}|${lendFp()}|${pref.ugFree ? [...ugTaken(theme)].sort().join() : ''}|${boxFp}`;
+    // the team to compare with: the one prepared in the game for this place, else the one that went the deepest there
+    function ugMine(theme) {
+      const ok = (uids) => Array.isArray(uids) && uids.length === (UG.TEAM || 3) && uids.every(anyUid);
+      const bay = ugBay(theme);
+      if (bay && ok(bay.team)) return { uids: bay.team, slot: bay.r + 1 };
+      const best = ugSave().log?.[theme]?.t?.[0];
+      const uids = (Array.isArray(best?.[3]) ? best[3] : []).map((x) => x?.[0]);
+      return ok(uids) ? { uids, floor: +best[0] || 0 } : null;
+    }
+    async function runUnder(themes) {
+      if (!BOX.length || !UG) return;
+      if (busy) { toast('Un calcul est déjà en cours : attends sa fin ou arrête-le.'); return; }
+      const rows = themes.map((theme) => ({ theme, key: ugKey(theme), pct: 0, on: false }));
+      const n = rows.length;
+      const token = ugRun = { stopped: false, now: new Set() };
+      setEvBusy('ug', true);
+      renderUnder();
+      const max = ugMax();
+      const chans = await lanes(n);
+      let doneN = 0;
+      const show = (text) => {
+        const run = rows.filter((x) => x.on);
+        const pct = (100 * doneN + run.reduce((a, x) => a + x.pct, 0)) / n;
+        evProgress('ug', pct, n === 1 ? text || 'Préparation…'
+          : `${run.map((x) => ugName(x.theme)).join(', ')} (${Math.min(n, doneN + run.length)}/${n})${chans.length > 1 ? ` · ${chans.length} calculs en même temps` : ''}.`);
+      };
+      let next = 0;
+      const lane = async (ch) => {
+        while (next < n && !token.stopped) {
+          const x = rows[next++];
+          const mine = ugMine(x.theme);
+          x.on = true;
+          token.now.add(x.theme);
+          ugErr.delete(x.theme);
+          show('');
+          const t0 = performance.now();
+          try {
+            const r = await ch.call({ type: 'under', pool: ugPool(x.theme), theme: x.theme, max, team: mine?.uids || [] }, (p) => { x.pct = p.pct; show(p.text); });
+            if (!r.result) { token.stopped = true; break; }
+            ugRes.delete(x.key); // the latest ones are the ones kept
+            ugRes.set(x.key, { res: r.result, mine, ms: performance.now() - t0, at: Date.now() });
+            keep();
+          } catch (e) {
+            ugErr.set(x.theme, e.message);
+          } finally {
+            x.on = false;
+            token.now.delete(x.theme);
+          }
+          doneN++;
+          renderUnder();
+        }
+      };
+      try {
+        await Promise.all(chans.map(lane));
+      } finally {
+        ugRun = null;
+        setEvBusy('ug', false);
+        renderUnder();
+        if (token.stopped) toast('Calcul arrêté.');
+        else if (n > 1) toast('Les 12 souterrains sont calculés.');
+      }
+    }
+    let ugRun = null; // the calculation on its way: { stopped, now: the places being computed }
+    async function putUnder(theme, i) {
+      const t = ugRes.get(ugKey(theme))?.res.teams[i];
+      if (!t) return;
+      const mons = t.uids.map(anyUid).filter(Boolean);
+      const job = {
+        kind: 'under', theme, size: UG.TEAM || 3, boss: ugName(theme), tier: '',
+        mons: mons.map((m) => ({ uid: m.uid, id: m.id, num: DEX[m.id]?.num ?? m.id, name: nameOf(m.id), where: m._source || 'pc', level: m.level, rank: m.rank || 0 })),
+      };
+      try {
+        const msg = await env.applyTeam(job);
+        if (msg) toast(msg);
+      } catch (e) {
+        toast('Impossible d’envoyer l’équipe au jeu : ' + e.message);
+      }
+    }
+    const durTxt = (min) => (min < 60 ? `${Math.max(1, Math.round(min))} min` : `${Math.floor(Math.round(min) / 60)} h ${String(Math.round(min) % 60).padStart(2, '0')}`);
+    function underHtml(theme, u) {
+      const r = u.res;
+      const used = ugUsed();
+      const top = ugTop();
+      const bay = ugBay(theme);
+      // what is sure, then what is not
+      const marks = (list) => {
+        const sure = list.filter(([, p]) => p >= 0.995).pop();
+        return [...(sure ? [sure] : []), ...list.filter(([, p]) => p >= 0.005 && p < 0.995)];
+      };
+      const geodes = (g) => g.map((v, i) => [v, GEODE_FR[i]]).filter(([v]) => v >= 0.05).map(([v, l]) => `<span class="nb">${num(v, 1)} ${l}</span>`).join(' · ') || '—';
+      const starts = (t) => {
+        const open = t.starts.filter((x) => x.from === 1 || top >= x.from);
+        return `<table class="ug-st"><thead><tr><th>Départ</th><th>Durée</th><th>Éclats</th><th>Géodes</th></tr></thead>
+          <tbody>${open.map((x) => `<tr><td>étage ${x.from}</td><td>${durTxt(x.min)}</td><td>${num(x.shards, 0)}</td><td>${geodes(x.geodes)}</td></tr>`).join('')}</tbody></table>`;
+      };
+      const teamHtml = (t, title, mineToo, i) => {
+        const ms = t.uids.map(anyUid).filter(Boolean);
+        const gone = mineToo ? [] : ms.filter((m) => used.has(m.uid));
+        const mk = marks(t.marks).map(([f, p]) => `${f} : <b>${pc(p, 0)}</b>`).join(' · ');
+        const put = mineToo || !env.applyTeam ? ''
+          : bay ? `${awayNote(ms.filter((m) => !used.has(m.uid)))}<div class="row"><button type="button" class="game" data-ugput="${theme}|${i}"><i class="it it-link-cable"></i>Mettre cette équipe dans le jeu</button></div>` : '';
+        return `<div class="team ev${mineToo ? ' mine' : ''}"><div class="team-h"><b>${title}</b><span class="wr ev">étage ${num(t.floor, 0)}</span>
+          <span class="small muted">en moyenne</span></div>
+          <div class="mems">${ms.map((m) => evChip(m)).join('')}</div>
+          <p class="small">8 fois sur 10, elle s’arrête entre l’étage ${t.low} et l’étage ${t.high}.${mk ? ` Chances de passer l’étage ${mk}.` : ''}</p>
+          ${mineToo || i ? '' : starts(t)}
+          ${gone.length ? `<div class="tip"><i class="it it-electirizer"></i>${gone.map((m) => `<b>${esc(nameOf(m.id))}</b>`).join(', ')} : déjà en expédition aujourd’hui, un Pokémon ne part qu’une fois par jour. Pour une équipe à envoyer maintenant, coche « Seulement les Pokémon libres aujourd’hui » et recalcule.</div>` : put}</div>`;
+      };
+      const best = r.teams[0];
+      const gain = r.mine ? best.floor - r.mine.floor : 0;
+      const what = u.mine?.slot ? `l’équipe prête dans le jeu (emplacement ${u.mine.slot})` : 'l’équipe qui y tient ton record';
+      const head = !r.mine ? '' : gain >= 1.5
+        ? `<div class="advice"><i class="it it-adventure-guide"></i>Avec l’équipe conseillée : <b>étage ${num(best.floor, 0)}</b> en moyenne, contre ${num(r.mine.floor, 0)} avec ${what} (+${num(gain, 0)} étages).</div>`
+        : `<div class="advice"><i class="it it-soothe-bell"></i>Rien à changer : ${what} est déjà parmi les meilleures possibles.</div>`;
+      const teams = r.teams.map((t, i) => teamHtml(t, i ? `Autre bonne équipe ${i}` : `${ugIcon(theme)}Équipe conseillée`, false, i)).join('');
+      const mine = r.mine && gain >= 1.5 ? teamHtml(r.mine, u.mine?.slot ? 'Ton équipe prête dans le jeu' : 'L’équipe de ton record', true) : '';
+      const wait = !env.applyTeam || bay ? '' : '<p class="small muted">Le jeu ne te propose pas ce souterrain en ce moment : le bouton pour y mettre l’équipe apparaîtra ici quand un de tes emplacements libres le proposera.</p>';
+      return `${head}${teams}${wait}${mine}
+        <p class="small muted">Adversaires possibles : ${r.wild} Pokémon sauvages et ${r.guard} gardiens. ${num(r.runs, 0)} expéditions par équipe, ${num(r.fights, 0)} combats simulés en ${num(u.ms / 1000, 1)} s.</p>`;
+    }
+    function renderUnder() {
+      if (!SAVE) return;
+      if (!UG) { $('#ug-intro').textContent = 'Le Souterrain n’est pas dans les données du jeu.'; $('#go-ug').hidden = true; $('#ug-free').closest('label').hidden = true; return; }
+      const top = ugTop();
+      const bays = ugBays();
+      $('#ug-intro').innerHTML = `Une expédition envoie 3 Pokémon. Étage après étage, tous leurs adversaires sont des 3 types du souterrain, avec un gardien deux fois plus fort tous les 10 étages.
+        L’équipe n’est soignée qu’aux campements (environ un étage sur 6) et avant chaque gardien ; l’expédition s’arrête quand les 3 Pokémon sont K.O.
+        Le calculateur joue des expéditions entières avec les Pokémon de ta boîte et garde les 3 qui descendent le plus bas. Le jeu n’accepte qu’une Méga et qu’un Pokémon prêté par équipe.
+        Un Pokémon ne part qu’une fois par jour : pour ta 2e équipe du jour, coche « Seulement les Pokémon libres aujourd’hui ».
+        ${env.applyTeam ? '« <i class="it it-link-cable"></i>» place l’équipe dans l’onglet Souterrain du jeu ; c’est toi qui la fais partir.' : 'Pour mettre l’équipe dans le jeu : Souterrain → Expéditions, puis touche un des 3 Pokémon.'}
+        Les Éclats et les Géodes sont des moyennes, sans le bonus d’un Pokémon prêté par un ami.`;
+      const seen = bays.filter((b) => b.theme);
+      $('#ug-now').innerHTML = (seen.length ? `<p class="small">Dans ton jeu : ${seen.map((b) => `emplacement ${b.r + 1} : <b>${esc(ugName(b.theme))}</b>${b.run ? ' (en route)' : ''}`).join(' · ')}.</p>` : '')
+        + (top ? `<p class="small">Étage le plus profond : <b>${top}</b>.</p>` : '');
+      $('#ug-free').checked = pref.ugFree;
+      $('#ug-free').disabled = !!ugRun;
+      $('#go-ug').disabled = busy;
+      // the places offered now come first, in the order of the game's slots
+      const free = bays.filter((b) => b.theme && !b.run).map((b) => b.theme);
+      const all = UG.THEMES.map((t) => t.key);
+      const list = [...new Set([...free.filter((k) => all.includes(k)), ...all])];
+      const open = pref.ugSel ?? list[0];
+      $('#ug-list').innerHTML = list.map((k) => {
+        const t = UG.THEMES.find((x) => x.key === k);
+        const u = ugRes.get(ugKey(k));
+        const on = k === open;
+        const bay = bays.find((b) => b.theme === k);
+        const best = u?.res.teams[0];
+        const log = +ugSave().log?.[k]?.t?.[0]?.[0] || 0;
+        const calc = !!ugRun?.now.has(k);
+        const mini = best ? `<span class="ug-mini">${best.uids.map(anyUid).filter(Boolean).map((m) => spr(m.id, 30)).join('')}<b>ét. ${num(best.floor, 0)}</b></span>` : calc ? '<span class="small muted">calcul…</span>' : '';
+        const body = !on ? '' : `<div class="mega-b">
+          ${log ? `<p class="small">Ton record ici : étage ${log}.</p>` : ''}
+          <div class="row btns"><button type="button" class="${u ? 'ghost' : 'big'}" data-ug-calc="${k}"${ugRun ? ' disabled' : ''}>${ugIcon(k)}${u ? 'Recalculer' : 'Meilleure équipe pour ce souterrain'}</button></div>
+          ${ugErr.has(k) ? `<p class="err">Le calcul a échoué : ${esc(ugErr.get(k))}</p>` : ''}
+          ${u ? underHtml(k, u) : ''}</div>`;
+        return `<div class="mega${on ? ' on' : ''}" data-ug="${k}"><button type="button" class="mega-h" data-ug-sel="${k}">${ugIcon(k)}
+          <span class="mega-t"><b>${esc(ugName(k))}</b>${bay ? `<span class="tag week">${bay.run ? 'en route' : 'proposé'}</span>` : ''}<span class="small muted">${t.types.map((x) => esc(typeFr(x))).join(', ')}</span></span>${mini}</button>${body}</div>`;
+      }).join('');
+      $('#ug-note').innerHTML = list.every((k) => ugRes.has(ugKey(k)))
+        ? '<p class="small muted">Un même Pokémon peut être dans plusieurs équipes : chacune est la meilleure pour son souterrain, comme si tous étaient libres.</p>' : '';
+    }
+
     // ---------- Arceus, the world boss ----------
     // The shield, as the game's code computes it (WorldBoss): each day 3 attacks of 1 to 6 Pokémon of the PC, each
     // Pokémon once a day. No battle: each Pokémon deals its power × the attack's duration. Power = its higher Attack or
@@ -2117,12 +2330,12 @@ async function start(env) {
 
     // ---------- tabs: only the part on screen is drawn, the others when they are opened ----------
     const TABS = ['leg', 'prog', 'ev', 'tools'];
-    const SUBS = { prog: ['up', 'dream'], ev: ['mega', 'wb', 'cr', 'bl'], tools: ['box', 'custom', 'sd'] };
+    const SUBS = { prog: ['up', 'dream'], ev: ['mega', 'ug', 'wb', 'cr', 'bl'], tools: ['box', 'custom', 'sd'] };
     if (!TABS.includes(pref.tab)) pref.tab = 'leg';
     const panelOf = (tab = pref.tab) => (tab === 'leg' ? 'leg' : SUBS[tab].includes(pref.sub[tab]) ? pref.sub[tab] : SUBS[tab][0]);
     const RAW = {
       leg: [renderBosses, renderTiers, renderLend, renderResults, renderOpts], up: [renderUps], dream: [renderDream],
-      mega: [renderMega], wb: [renderWB], cr: [renderEvents], bl: [renderEvents], box: [renderBox], custom: [renderCustom], sd: [renderShiny],
+      mega: [renderMega], ug: [renderUnder], wb: [renderWB], cr: [renderEvents], bl: [renderEvents], box: [renderBox], custom: [renderCustom], sd: [renderShiny],
     };
     const dirty = new Set();
     // a drawing asked for a part that is not on screen is kept for when it is opened
@@ -2133,7 +2346,7 @@ async function start(env) {
     renderBosses = lazy(['leg'], renderBosses); renderTiers = lazy(['leg'], renderTiers); renderLend = lazy(['leg'], renderLend);
     renderResults = lazy(['leg'], renderResults); renderOpts = lazy(['leg'], renderOpts);
     renderUps = lazy(['up'], renderUps); renderLadSel = lazy(['up'], renderLadSel); renderDream = lazy(['dream'], renderDream);
-    renderMega = lazy(['mega'], renderMega); renderWB = lazy(['wb'], renderWB); renderEvents = lazy(['cr', 'bl'], renderEvents);
+    renderMega = lazy(['mega'], renderMega); renderWB = lazy(['wb'], renderWB); renderUnder = lazy(['ug'], renderUnder); renderEvents = lazy(['cr', 'bl'], renderEvents);
     renderBox = lazy(['box'], renderBox); renderCustom = lazy(['custom'], renderCustom); renderShiny = lazy(['sd'], renderShiny);
     function renderVisible() {
       const p = panelOf();
@@ -2270,6 +2483,28 @@ async function start(env) {
       if (go) { const [key, t] = go.dataset.megaGo.split('|'); runFor(key, +t); return; }
       const all = e.target.closest('[data-mega-all]');
       if (all) { const b = bossByKey(all.dataset.megaAll); runFor(b.key, megaState(b).next?.t || 5, 'tiers'); }
+    });
+    $('#go-ug').addEventListener('click', () => {
+      // every card closed, to see the 12 results at a glance
+      if (!busy) { pref.ugSel = ''; savePref(); }
+      runUnder([...$('#ug-list').querySelectorAll('[data-ug]')].map((x) => x.dataset.ug));
+    });
+    $('#ug-stop').addEventListener('click', () => { if (ugRun) ugRun.stopped = true; cancelAll(); });
+    $('#ug-free').addEventListener('change', (e) => { pref.ugFree = e.target.checked; savePref(); renderUnder(); });
+    $('#ug-list').addEventListener('click', async (e) => {
+      const put = e.target.closest('[data-ugput]');
+      if (put) { const [theme, i] = put.dataset.ugput.split('|'); putUnder(theme, +i); return; }
+      const calc = e.target.closest('[data-ug-calc]');
+      const show = (k) => $(`[data-ug="${k}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (calc) { const k = calc.dataset.ugCalc; pref.ugSel = k; savePref(); await runUnder([k]); show(k); return; }
+      const sel = e.target.closest('[data-ug-sel]');
+      if (!sel) return;
+      const k = sel.dataset.ugSel;
+      const was = sel.closest('.mega').classList.contains('on');
+      pref.ugSel = was ? '' : k;
+      savePref();
+      renderUnder();
+      if (!was) $(`[data-ug="${k}"]`)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
     $('#tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-tab]'); if (b) showTab(b.dataset.tab); });
     $('#app').addEventListener('click', (e) => {
@@ -2639,7 +2874,7 @@ async function start(env) {
         await readDay();
         const unseen = gameUnseen;
         gameUnseen = false;
-        if (r === true || ((l || unseen) && SAVE)) renderAll(); else if (SAVE) { dirty.add('mega'); dirty.add('cr'); dirty.add('bl'); renderVisible(); } else if (!r) renderSave();
+        if (r === true || ((l || unseen) && SAVE)) renderAll(); else if (SAVE) { dirty.add('mega'); dirty.add('ug'); dirty.add('cr'); dirty.add('bl'); renderVisible(); } else if (!r) renderSave();
       },
     };
   } catch (e) {

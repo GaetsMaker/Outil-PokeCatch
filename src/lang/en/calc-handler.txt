@@ -55,6 +55,10 @@
 + `Trying other teams (round ${pass + 1}): floor ${cur.floor.toFixed(1)} on average so far…`
 - 'Vérification des meilleures équipes…'
 + 'Checking the best teams…'
+- 'souterrain inconnu : '
++ 'unknown underground: '
+- `Expéditions d’essai : étage ${best.floor.toFixed(0)} en moyenne pour l’instant…`
++ `Trial expeditions: floor ${best.floor.toFixed(0)} on average so far…`
 - 'boss inconnu : '
 + 'unknown boss: '
 - `rang ${roman(st.r)}` : `niveau ${st.lv}`

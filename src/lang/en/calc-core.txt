@@ -1088,3 +1088,72 @@
 + `Level ${x.from} → ${x.to}` : `Rank ${x.from} → ${x.to}`
 - DATA.tastes?.natures?.[up[0]]?.[t.h] || ''
 + ({ atk: { def: 'Lonely', spa: 'Adamant', spd: 'Naughty', spe: 'Brave' }, def: { atk: 'Bold', spa: 'Impish', spd: 'Lax', spe: 'Relaxed' }, spa: { atk: 'Modest', def: 'Mild', spd: 'Rash', spe: 'Quiet' }, spd: { atk: 'Calm', def: 'Gentle', spa: 'Careful', spe: 'Sassy' }, spe: { atk: 'Timid', def: 'Hasty', spa: 'Jolly', spd: 'Naive' } })[up[0]]?.[t.h] || ''
+# Souterrain (the Underground)
+- </i>Les 12 souterrains d’un coup</button>
++ </i>All 12 places at once</button>
+- > Seulement les Pokémon libres aujourd’hui</label>
++ > Only Pokémon that are free today</label>
+- </i>Souterrain</button>
++ </i>Underground</button>
+- <h2>Souterrain</h2>
++ <h2>Underground</h2>
+- { flooded: 'Inondés', volcanic: 'Volcaniques', crystal: 'Cristaux', dark: 'Obscurs', ancient: 'Anciens', galleries: 'Galeries', lush: 'Luxuriants', industrial: 'Industriels', frozen: 'Gelés', ossuary: 'Ossuaire', hideout: 'Repaire', meteor: 'Météorite' }
++ { flooded: 'Flooded', volcanic: 'Volcanic', crystal: 'Crystal', dark: 'Shadowy', ancient: 'Ancient', galleries: 'Tunnels', lush: 'Overgrown', industrial: 'Industrial', frozen: 'Frozen', ossuary: 'Boneyard', hideout: 'Hideout', meteor: 'Meteorite' }
+- ['commune', 'peu commune', 'rare', 'légendaire', 'suprême']
++ ['common', 'uncommon', 'rare', 'legendary', 'supreme']
+- 'Un calcul est déjà en cours : attends sa fin ou arrête-le.'
++ 'A search is already running: wait until it ends, or stop it.'
+- 'Les 12 souterrains sont calculés.'
++ 'All 12 places are done.'
+- <th>Départ</th><th>Durée</th><th>Éclats</th><th>Géodes</th>
++ <th>Start</th><th>Time</th><th>Shards</th><th>Geodes</th>
+- <td>étage ${x.from}</td>
++ <td>floor ${x.from}</td>
+- >étage ${num(t.floor, 0)}</span>
++ >floor ${num(t.floor, 0)}</span>
+- 8 fois sur 10, elle s’arrête entre l’étage ${t.low} et l’étage ${t.high}.${mk ? ` Chances de passer l’étage ${mk}.` : ''}
++ 8 times out of 10, it stops between floor ${t.low} and floor ${t.high}.${mk ? ` Chances of clearing floor ${mk}.` : ''}
+- .join(', ')} : déjà en expédition aujourd’hui, un Pokémon ne part qu’une fois par jour. Pour une équipe à envoyer maintenant, coche « Seulement les Pokémon libres aujourd’hui » et recalcule.</div>
++ .join(', ')}: already sent on an expedition today, and a Pokémon only goes once a day. For a team you can send now, tick “Only Pokémon that are free today” and search again.</div>
+- `l’équipe prête dans le jeu (emplacement ${u.mine.slot})` : 'l’équipe qui y tient ton record'
++ `the team ready in the game (slot ${u.mine.slot})` : 'the team that holds your record there'
+- </i>Avec l’équipe conseillée : <b>étage ${num(best.floor, 0)}</b> en moyenne, contre ${num(r.mine.floor, 0)} avec ${what} (+${num(gain, 0)} étages).
++ </i>With the best team found: <b>floor ${num(best.floor, 0)}</b> on average, against ${num(r.mine.floor, 0)} with ${what} (+${num(gain, 0)} floors).
+- </i>Rien à changer : ${what} est déjà parmi les meilleures possibles.
++ </i>Nothing to change: ${what} is already among the best possible.
+- `${ugIcon(theme)}Équipe conseillée`
++ `${ugIcon(theme)}Best team found`
+- 'Ton équipe prête dans le jeu' : 'L’équipe de ton record'
++ 'Your team ready in the game' : 'The team that holds your record'
+- Le jeu ne te propose pas ce souterrain en ce moment : le bouton pour y mettre l’équipe apparaîtra ici quand un de tes emplacements libres le proposera.
++ The game does not offer you this place right now: the button that puts the team there will show here once one of your free slots offers it.
+- Adversaires possibles : ${r.wild} Pokémon sauvages et ${r.guard} gardiens. ${num(r.runs, 0)} expéditions par équipe, ${num(r.fights, 0)} combats simulés en ${num(u.ms / 1000, 1)} s.
++ Possible foes: ${r.wild} wild Pokémon and ${r.guard} guardians. ${num(r.runs, 0)} expeditions per team, ${num(r.fights, 0)} battles simulated in ${num(u.ms / 1000, 1)} s.
+- 'Le Souterrain n’est pas dans les données du jeu.'
++ 'The Underground is not in the game’s data.'
+- `Une expédition envoie 3 Pokémon. Étage après étage, tous leurs adversaires sont des 3 types du souterrain, avec un gardien deux fois plus fort tous les 10 étages.
++ `An expedition takes 3 Pokémon. Floor after floor, all their foes are of the place’s 3 types, with a guardian twice as strong every 10 floors.
+- L’équipe n’est soignée qu’aux campements (environ un étage sur 6) et avant chaque gardien ; l’expédition s’arrête quand les 3 Pokémon sont K.O.
++ The team is only healed at camps (about one floor in 6) and before each guardian; the expedition ends when all 3 Pokémon have fainted.
+- Le calculateur joue des expéditions entières avec les Pokémon de ta boîte et garde les 3 qui descendent le plus bas. Le jeu n’accepte qu’une Méga et qu’un Pokémon prêté par équipe.
++ The calculator plays whole expeditions with the Pokémon in your box and keeps the 3 that go down the deepest. The game accepts only one Mega and one borrowed Pokémon per team.
+- Un Pokémon ne part qu’une fois par jour : pour ta 2e équipe du jour, coche « Seulement les Pokémon libres aujourd’hui ».
++ A Pokémon only goes once a day: for your 2nd team of the day, tick “Only Pokémon that are free today”.
+- '« <i class="it it-link-cable"></i>» place l’équipe dans l’onglet Souterrain du jeu ; c’est toi qui la fais partir.' : 'Pour mettre l’équipe dans le jeu : Souterrain → Expéditions, puis touche un des 3 Pokémon.'
++ '<i class="it it-link-cable"></i>puts the team in the game’s Underground tab; you are the one who sends it.' : 'To put the team in the game: Underground → Expeditions, then tap one of the 3 Pokémon.'
+- Les Éclats et les Géodes sont des moyennes, sans le bonus d’un Pokémon prêté par un ami.`
++ Shards and Geodes are averages, without the bonus of a Pokémon lent by a friend.`
+- Dans ton jeu : ${seen.map((b) => `emplacement ${b.r + 1} : <b>${esc(ugName(b.theme))}</b>${b.run ? ' (en route)' : ''}`).join(' · ')}.
++ In your game: ${seen.map((b) => `slot ${b.r + 1}: <b>${esc(ugName(b.theme))}</b>${b.run ? ' (under way)' : ''}`).join(' · ')}.
+- Étage le plus profond : <b>${top}</b>.
++ Deepest floor: <b>${top}</b>.
+- <b>ét. ${num(best.floor, 0)}</b>
++ <b>fl. ${num(best.floor, 0)}</b>
+- Ton record ici : étage ${log}.
++ Your record here: floor ${log}.
+- 'Recalculer' : 'Meilleure équipe pour ce souterrain'
++ 'Search again' : 'Best team for this place'
+- 'en route' : 'proposé'
++ 'under way' : 'offered'
+- Un même Pokémon peut être dans plusieurs équipes : chacune est la meilleure pour son souterrain, comme si tous étaient libres.
++ The same Pokémon can be in several teams: each one is the best for its own place, as if every Pokémon were free.

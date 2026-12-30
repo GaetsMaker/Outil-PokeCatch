@@ -877,6 +877,396 @@ globalThis.PCECalcHandler = function (EngineModule) {
     return { ctype: m.ctype, teams: finals, mine, runs: NF, fights, pool: foePool.length };
   }
 
+  // --- Souterrain ---
+  // 3 Pokémon go down floor after floor until they are all fainted. Each floor is a battle against one wild Pokémon of the
+  // place (up to three deep down), sometimes followed by a camp (17 %), and every 10 floors the team is healed (fainted
+  // ones too) and meets a guardian with twice the stats. So a run is a series of independent blocks: the guardian of floor
+  // 10k, then floors 10k+1 to 10k+10, where HP and statuses carry from one battle to the next.
+  function underRules() {
+    const U = DATA.underground || {};
+    const F = U.FOE_RANKS || { FROM: 100, EVERY: 50, AFTER: 0.01 };
+    const X = U.EXTRA_FIGHTS || { FROM: 250, TO: 400, MAX: 2 };
+    const RMAX = DATA.config.RANK_MAX || 5;
+    return {
+      TEAM: U.TEAM || 3, G: U.GUARD_EVERY || 10, GM: U.GUARD_MULT || 2, CAMP: U.CAMP ?? 0.17, POOL: 10,
+      THEMES: U.THEMES || [], LOOT: U.LOOT || null, STARTS: U.START_FLOORS || [1],
+      level: (f) => Math.min(100, Math.round((U.LV0 ?? 30) + (f - 1) * (U.STEP ?? 0.7))),
+      mult: (f) => 1 + Math.max(0, f - (F.FROM + RMAX * F.EVERY)) * (F.AFTER || 0),
+      // [rank, rank above, chance of the one above]; a guardian always has the one above
+      ranks: (f) => {
+        if (f < F.FROM) return [0, 0, 0];
+        const x = (f - F.FROM) / F.EVERY;
+        return x >= RMAX ? [RMAX, RMAX, 1] : [Math.floor(x), Math.floor(x) + 1, x % 1];
+      },
+      extra: (f) => (f > X.FROM ? X.MAX * Math.min(1, (f - X.FROM) / (X.TO - X.FROM)) : 0),
+      // time to dig to the next floor, longer when Pokémon are fainted
+      wall: (from, f, alive) => (f >= (U.WALL_DEEP?.FROM ?? Infinity) ? U.WALL_DEEP.MS : U.WALL_FROM?.[from] ?? U.WALL_MS ?? 30000)
+        * (U.WALL_SLOW || [1.8, 1.8, 1.2, 1])[Math.max(0, Math.min(3, alive))],
+      bonus: (from) => (+U.START_BONUS?.[from] || 1) * (+U.LOOT_MULT || 1),
+      STEP_MS: 2800, FLOOR_EXTRA: 0.83,
+    };
+  }
+  // the wild Pokémon and the guardians of a place: last stages only (none of their evolutions exists yet), no legendary, up
+  // to the last region finished (m.max: its last number); guardians are the 10 strongest of Sinnoh
+  function underPool(types, max, top) {
+    const from = (a, b) => Object.values(DATA.pokedex).filter((d) => d.id >= a && d.id <= b && !d.legend && !d.baby && !d.unique
+      && d.types.some((t) => types.includes(t)) && !(DATA.evolutions[d.id] || []).some((e) => e.to <= b && DATA.pokedex[e.to])).map((d) => d.id);
+    const total = (id) => Object.values(DATA.pokedex[id].stats).reduce((a, b) => a + b, 0);
+    const wild = from(1, Math.max(151, max));
+    const [a, b] = (DATA.regions || []).find((r) => r.key === 'sinnoh')?.dex || [387, 493];
+    const guard = from(a, b).sort((x, y) => total(y) - total(x)).slice(0, top);
+    return { wild: wild.length ? wild : guard, guard: guard.length ? guard : wild };
+  }
+  async function under(m, post) {
+    const R = underRules();
+    const G = R.G;
+    const stop = () => cancelled.has(m.id);
+    const theme = R.THEMES.find((t) => t.key === m.theme);
+    if (!theme) throw new Error('souterrain inconnu : ' + m.theme);
+    const say = (pct, text) => post({ type: 'progress', id: m.id, pct, text });
+    const { wild, guard } = underPool(theme.types, m.max || 721, R.POOL);
+    const dmgMult = DATA.config.ENEMY_DAMAGE?.trainer ?? 0.9;
+    // of each Pokémon (the shiny one apart, as only these two can go together), the strongest: the others cannot be better
+    const own = new Map();
+    for (const y of m.pool) {
+      const x = { ...y, level: Math.min(100, y.level ?? 100) };
+      const st = engine.statsOf(x, null, 0);
+      const v = st.hp + st.atk + st.def + st.spa + st.spd + st.spe;
+      const k = `${x.id}|${x.shiny ? 1 : 0}|${x.lent ? 1 : 0}`;
+      const had = own.get(k);
+      if (!had || v > had.v || (v === had.v && (m.team || []).includes(x.uid))) own.set(k, { x, v });
+    }
+    const pool = [...own.values()].map((o) => o.x);
+    if (!pool.length) throw new Error('aucun Pokémon utilisable');
+    const KMAX = 60; // floor 600
+    const NO_WEATHER = Object.create(null);
+
+    // ---- the battles ----
+    // what a block holds (its foes and camps) and the luck of its battles depend only on (place, seed, block): every team
+    // meets the same ones, so two teams are compared on the same expeditions
+    const plans = new Map();
+    const foeOf = (id, f, rank, mult) => ({ uid: 'uf', id, level: R.level(f), shiny: false, foe: true, rank, statMult: mult, hpMult: 1 });
+    function plan(k, seed) {
+      const key = k + ':' + seed;
+      let p = plans.get(key);
+      if (p) return p;
+      const r = engine.createRng(fnv(`under|${theme.key}|${seed}|${k}`));
+      const pick = (l) => l[Math.floor(r() * l.length)];
+      p = [];
+      if (k) p.push({ f: G * k, foe: foeOf(pick(guard), G * k, R.ranks(G * k)[1], R.mult(G * k) * R.GM), at: 0 });
+      for (let j = 1; j <= G; j++) {
+        const f = G * k + j;
+        const [lo, hi, q] = R.ranks(f);
+        const x = R.extra(f);
+        const n = 1 + Math.floor(x) + (r() < x % 1 ? 1 : 0);
+        for (let i = 0; i < n; i++) p.push({ f, foe: foeOf(pick(wild), f, r() < q ? hi : lo, R.mult(f)), at: j });
+        if (r() < R.CAMP) p.push({ f, camp: true, at: j });
+      }
+      p.forEach((x, i) => { x.seed = fnv(`ub|${seed}|${k}|${i}`); });
+      plans.set(key, p);
+      return p;
+    }
+    let fights = 0;
+    // one block; returns the place in the block where the team lost (0: the guardian, j: the j-th floor), or -1 if it won
+    // all; with "log", also adds, for each floor passed, the actions of its battles and the Pokémon still standing
+    function block(team, k, seed, log = null) {
+      let hp = new Map(), st = new Map();
+      for (const x of plan(k, seed)) {
+        if (x.camp) {
+          hp = new Map(); st = new Map();
+          if (log) { log[x.at].steps++; log[x.at].alive = team.length; }
+          continue;
+        }
+        const alive = team.filter((y) => !hp.has(y.uid) || hp.get(y.uid) > 0);
+        const allies = alive.map((y) => (hp.has(y.uid) ? { ...y, startHp: hp.get(y.uid), startSt: st.get(y.uid) } : y));
+        // eliteTier 5: the ranks of your Pokémon count in full, as in the game outside the Élite
+        const r = engine.simulateLeagueGym(allies, null, { eliteTier: 5, rng: engine.createRng(x.seed), _wMultByType: NO_WEATHER, _cfg: { enemyDamageMult: dmgMult, enemyMons: [x.foe] } });
+        fights++;
+        // a battle that goes nowhere is not lost: the game lets the wild Pokémon flee and the expedition goes on
+        if (!r.won && r.reason !== 'stall') return x.at;
+        for (let i = 0; i < alive.length; i++) { hp.set(alive[i].uid, r.hpLeft[i]); st.set(alive[i].uid, r.stLeft[i]); }
+        if (log) { log[x.at].steps += r.steps + 1; log[x.at].alive = r.survivors; }
+      }
+      return -1;
+    }
+    // logs of a block, by floor; the guardian's battle comes last on its floor, it is kept apart ("g" + floor)
+    const newLog = () => Array.from({ length: G + 1 }, () => ({ steps: 0, alive: -1 }));
+    const keepLog = (logs, k, log) => log.forEach((x, i) => { if (x.alive >= 0) (logs[i ? G * k + i : 'g' + G * k] ||= []).push(x); });
+    // n expeditions of a team: the floor reached on average (the last one passed) and what happens in each block. "near" is
+    // a block close to where it ends: blocks are played from a little before, and lower as long as one can be lost there
+    // (those below are taken as always passed); "sure" is how many blocks in a row must be won every time
+    function evaluate(team, n, near, seed0 = 0, sure = 1, logs = null) {
+      const played = new Map();
+      const play = (k) => {
+        const fails = new Array(G + 1).fill(0);
+        let ok = 0;
+        for (let s = 0; s < n; s++) {
+          const log = logs && newLog();
+          const w = block(team, k, seed0 + s, log);
+          if (w < 0) ok++; else fails[w]++;
+          if (log) keepLog(logs, k, log);
+        }
+        const r = { k, ok: ok / n, fails: fails.map((x) => x / n) };
+        played.set(k, r);
+        return r;
+      };
+      let from = Math.min(KMAX - 1, Math.max(0, near - 2));
+      for (let won = 0, k = from; k >= 0; k--) {
+        won = play(k).ok === 1 ? won + 1 : 0;
+        from = k;
+        if (won >= sure) break;
+      }
+      let reach = 1, floor = 0;
+      const blocks = [];
+      for (let k = from; k < KMAX; k++) {
+        const b = played.get(k) || play(k);
+        blocks.push(b);
+        for (let i = 0; i <= G; i++) floor += reach * b.fails[i] * Math.max(0, G * k - 1 + i);
+        reach *= b.ok;
+        if (reach < 0.002) { reach = 0; break; }
+      }
+      return { floor: floor + reach * G * KMAX, blocks, from };
+    }
+
+    // ---- 1. a first guess, without battles ----
+    // cost of a foe for a Pokémon at a floor: the share of its HP it loses to beat it alone (best move each way). A team
+    // sends the Pokémon that does best against each foe, so its load is spread; the guess is how many wild battles in a
+    // row the team stands after the guardian, when the load wears each one down and the others take over.
+    say(1, 'Analyse de ta boîte…');
+    const mine = pool.map((x) => ({ x, st: engine.statsOf(x, null, 0), hp: engine.maxHpOf(x, null, false, 0), moves: attacksOf(x), types: DATA.pokedex[x.id].types, lv: x.level }));
+    const ofUid = new Map(mine.map((a) => [a.x.uid, a]));
+    const hit = (lv, pw, a, d) => ((2 * lv) / 5 + 2) * pw * (a / Math.max(1, d)) / 50 + 2;
+    const strongest = (moves, lv, ast, dst, dtypes) => {
+      let top = 0;
+      for (const mv of moves) {
+        const v = hit(lv, mv.pw, mv.cat === 'phys' ? ast.atk : ast.spa, mv.cat === 'phys' ? dst.def : dst.spd) * mv.stab * engine.typeEff(mv.type, dtypes) * mv.acc;
+        if (v > top) top = v;
+      }
+      return top;
+    };
+    const foesAt = (f) => {
+      const [lo, hi, q] = R.ranks(f);
+      const lv = R.level(f);
+      const mk = (ids, rank, mult) => ids.map((id) => {
+        const y = foeOf(id, f, rank, mult);
+        return { st: engine.statsOf(y, null, 0), hp: engine.maxHpOf(y, null, false, 0), types: DATA.pokedex[id].types, moves: attacksOf({ id, level: lv }), lv };
+      });
+      return { w: mk(wild, Math.round(lo + (hi - lo) * q), R.mult(f)), g: mk(guard, hi, R.mult(f) * R.GM) };
+    };
+    const LG = DATA.config.LEVEL_GAP || 1.06;
+    const cost = (a, y) => {
+      const gap = LG ** (a.lv - y.lv);
+      const out = strongest(a.moves, a.lv, a.st, y.st, y.types) * gap;
+      if (!(out > 0)) return 9;
+      const inc = strongest(y.moves, y.lv, y.st, a.st, a.types) * dmgMult / gap;
+      const turns = Math.max(1, y.hp / out);
+      return Math.min(9, ((a.st.spe > y.st.spe ? turns - 0.75 : turns + 0.1) * inc) / a.hp);
+    };
+    const costsOf = (a, F) => ({ w: Float32Array.from(F.w, (y) => cost(a, y)), g: Float32Array.from(F.g, (y) => cost(a, y)) });
+    const load = [0, 0, 0], left = [1, 1, 1];
+    function stands(cs) {
+      const n = cs.length;
+      for (let i = 0; i < n; i++) { left[i] = 1; load[i] = 0; }
+      const spread = (key) => {
+        for (let i = 0; i < n; i++) load[i] = 0;
+        const N = cs[0][key].length;
+        for (let j = 0; j < N; j++) {
+          let b = -1, c = Infinity;
+          for (let i = 0; i < n; i++) if (left[i] > 0 && cs[i][key][j] < c) { c = cs[i][key][j]; b = i; }
+          load[b] += c;
+        }
+        for (let i = 0; i < n; i++) load[i] /= N;
+      };
+      // the guardian first (1 battle), then wild ones until nobody is left
+      let need = 1, total = 0;
+      for (let step = 0; step < 2 * n + 1; step++) {
+        const g = need > 0;
+        spread(g ? 'g' : 'w');
+        let t = Infinity, who = -1;
+        for (let i = 0; i < n; i++) if (left[i] > 0 && load[i] > 1e-6 && left[i] / load[i] < t) { t = left[i] / load[i]; who = i; }
+        if (who < 0) return total + 99;
+        if (g && t >= need) { for (let i = 0; i < n; i++) left[i] -= load[i] * need; need = 0; continue; }
+        for (let i = 0; i < n; i++) left[i] -= load[i] * t;
+        left[who] = 0;
+        if (g) need -= t; else total += t;
+        if (!left.slice(0, n).some((x) => x > 1e-9)) return g ? total - need : total;
+      }
+      return total;
+    }
+    // the floor where a team stands about one block, looked for with its guess
+    const edgeOf = (as) => {
+      let lo = 1, hi = 600;
+      while (hi - lo > 4) {
+        const f = (lo + hi) >> 1;
+        const F = foesAt(f);
+        if (stands(as.map((a) => costsOf(a, F))) > G * (1 + R.extra(f))) lo = f; else hi = f;
+      }
+      return Math.max(5, lo);
+    };
+    const mates = (t, a) => t.every((b) => beingKey(b.x) !== beingKey(a.x) && !apart(b.x, a.x) && !(b.x.lent && a.x.lent));
+    // the best teams of 3 at a floor, by the guess
+    async function guessTeams(f, count) {
+      const F = foesAt(f);
+      for (let i = 0; i < mine.length; i++) {
+        mine[i].c = costsOf(mine[i], F);
+        mine[i].alone = stands([mine[i].c]);
+        if (i % 40 === 39) { await sleep0(); if (stop()) return null; }
+      }
+      const by = [...mine].sort((a, b) => b.alone - a.alone);
+      // the strongest alone, then those that help a good pair most
+      const seen = new Set(), short = [];
+      const add = (a) => { const k = beingKey(a.x) === 'mega' ? a.x.id + 'm' : beingKey(a.x); if (!seen.has(k)) { seen.add(k); short.push(a); } };
+      for (const a of by) { if (short.length >= 26) break; add(a); }
+      const base = [];
+      for (const a of short) if (base.length < 2 && mates(base, a)) base.push(a);
+      if (base.length === 2) {
+        const help = mine.filter((a) => mates(base, a)).map((a) => [a, stands([base[0].c, base[1].c, a.c])]).sort((a, b) => b[1] - a[1]);
+        for (const [a] of help) { if (short.length >= 44) break; add(a); }
+      }
+      const out = [];
+      for (let i = 0; i < short.length; i++) {
+        for (let j = i + 1; j < short.length; j++) {
+          if (!mates([short[i]], short[j])) continue;
+          for (let k = j + 1; k < short.length; k++) {
+            if (!mates([short[i], short[j]], short[k])) continue;
+            const v = stands([short[i].c, short[j].c, short[k].c]);
+            if (out.length < count || v > out[out.length - 1].v) {
+              out.push({ v, t: [short[i], short[j], short[k]] });
+              out.sort((a, b) => b.v - a.v);
+              if (out.length > count) out.length = count;
+            }
+          }
+        }
+        if (i % 6 === 5) { await sleep0(); if (stop()) return null; }
+      }
+      // fewer than 3 that can go together: the best alone or by two
+      if (!out.length) { const t = []; for (const a of by) if (t.length < R.TEAM && mates(t, a)) t.push(a); out.push({ v: 0, t }); }
+      return out;
+    }
+    const uidsOf = (t) => t.map((x) => x.uid).sort().join();
+    const toTeam = (g) => g.t.map((a) => a.x);
+    // ---- 2. the best guesses on real battles ----
+    // the guess is made again where the first teams really end: that is where a team must be good
+    const g1 = await guessTeams(150, 1);
+    if (!g1) return null;
+    say(5, 'Analyse de ta boîte…');
+    let ref = edgeOf(g1[0].t);
+    let near = Math.floor(ref / G);
+    let best = null;
+    const tries = new Map(); // team → its average floor, on n expeditions (the same ones for every team)
+    const attempt = (team, n) => {
+      const key = uidsOf(team);
+      const had = tries.get(key);
+      if (had && had.n >= n) return had;
+      const r = { key, team, n, floor: evaluate(team, n, near).floor };
+      tries.set(key, r);
+      if (!best || (r.floor > best.floor && n >= best.n)) best = r;
+      return r;
+    };
+    const FAST = 8, MID = 24;
+    const pause = async (pct) => {
+      say(pct, `Expéditions d’essai : étage ${best.floor.toFixed(0)} en moyenne pour l’instant…`);
+      await sleep0();
+      return stop();
+    };
+    for (let i = 0; i < 2; i++) {
+      const g = await guessTeams(ref, i ? 30 : 6);
+      if (!g) return null;
+      for (let j = 0; j < g.length; j++) {
+        attempt(toTeam(g[j]), FAST);
+        near = Math.floor(best.floor / G);
+        if (j % 2 && (await pause(i ? 18 + (34 * j) / g.length : 7 + j))) return null;
+      }
+      ref = Math.max(5, Math.round(best.floor));
+    }
+    // the best of them on more expeditions
+    const topOf = (n, min) => [...tries.values()].filter((x) => x.n >= min).sort((x, y) => y.floor - x.floor).slice(0, n);
+    best = null;
+    for (const t of topOf(8, FAST)) { attempt(t.team, MID); if (await pause(56)) return null; }
+    // then one Pokémon at a time is replaced by the ones the guess likes most there, while the team gets better
+    for (let pass = 0; pass < 3; pass++) {
+      const from = best;
+      const F = foesAt(ref);
+      const cs = new Map(mine.map((a) => [a, costsOf(a, F)]));
+      const swaps = [];
+      for (let s = 0; s < from.team.length; s++) {
+        const rest = from.team.filter((_, i) => i !== s).map((x) => ofUid.get(x.uid));
+        const list = mine.filter((a) => a.x.uid !== from.team[s].uid && !rest.includes(a) && mates(rest, a))
+          .map((a) => ({ a, v: stands([...rest, a].map((y) => cs.get(y))) })).sort((x, y) => y.v - x.v).slice(0, 8);
+        for (const { a } of list) swaps.push(from.team.map((x, i) => (i === s ? a.x : x)));
+      }
+      for (let i = 0; i < swaps.length; i++) {
+        const r = attempt(swaps[i], FAST);
+        if (r.n < MID && r.floor > best.floor - 3) attempt(swaps[i], MID);
+        if (i % 3 === 2 && (await pause(60 + 9 * (pass + i / swaps.length)))) return null;
+      }
+      if (best === from) break;
+    }
+
+    // ---- 3. the final numbers, on new expeditions ----
+    say(88, 'Vérification des meilleures équipes…');
+    const NF = m.runs || 80;
+    const bands = R.LOOT?.BANDS || [];
+    const gains = DATA.underground.bandEv || [];
+    const report = (team) => {
+      const logs = {};
+      const e = evaluate(team, NF, Math.floor(best.floor / G), 20000, 2, logs);
+      // chance to pass each floor
+      const pass = [1];
+      for (let f = 1; f < G * e.from; f++) pass[f] = 1;
+      let p = 1;
+      for (const b of e.blocks) {
+        let q = p;
+        for (let i = 0; i <= G; i++) { q -= p * b.fails[i]; if (G * b.k - 1 + i >= 0) pass[G * b.k - 1 + i + 1] = q; }
+        p *= b.ok;
+      }
+      const at = (f) => pass[f] ?? 0;
+      const top = pass.length - 1;
+      const floorAt = (q) => { let f = 0; while (f < top && at(f + 1) >= q) f++; return f; };
+      // the floors before those blocks: a few expeditions to know how long they take
+      for (let k = 0; k < e.from; k++) for (let s = 0; s < 2; s++) {
+        const log = newLog();
+        block(team, k, 30000 + s, log);
+        keepLog(logs, k, log);
+      }
+      // from each floor the game lets you start at: how long the expedition lasts and what it brings back on average (the
+      // battles of a floor, then the wall to dig)
+      const mean = (l, f) => (l.length ? l.reduce((a, x) => a + f(x), 0) / l.length : 0);
+      const starts = R.STARTS.filter((s) => s === 1 || at(s - 1) > 0.5).map((s) => {
+        let ms = 0, shards = 0;
+        const geodes = [0, 0, 0, 0, 0];
+        for (let f = s; f <= top; f++) {
+          const pf = Math.min(1, at(f) / at(s - 1));
+          const before = Math.min(1, at(f - 1) / at(s - 1));
+          if (before < 1e-4) break;
+          const wildLog = logs[f] || [], guardLog = logs['g' + f] || [];
+          const steps = mean(wildLog, (x) => x.steps) + (f % G ? 0 : 1 + mean(guardLog, (x) => x.steps));
+          const wall = mean(f % G ? wildLog : guardLog, (x) => R.wall(s, f, x.alive)) || R.wall(s, f, 3);
+          ms += before * steps * R.STEP_MS + pf * (R.FLOOR_EXTRA * R.STEP_MS + wall);
+          const g = gains[Math.max(0, bands.filter((b) => f >= b).length - 1)];
+          if (!g) continue;
+          shards += pf * g.shards * R.bonus(s);
+          for (let i = 0; i < 5; i++) geodes[i] += pf * (g['g' + i] || 0) * R.bonus(s);
+        }
+        return { from: s, min: ms / 60000, shards, geodes };
+      });
+      return { uids: team.map((x) => x.uid), floor: e.floor, low: floorAt(0.9), high: floorAt(0.1), marks: [50, 75, 100, 150, 200, 250, 300, 400].map((f) => [f, at(f)]), starts };
+    };
+    const finals = [];
+    const order = topOf(3, MID);
+    for (let i = 0; i < order.length; i++) {
+      finals.push(report(order[i].team));
+      say(90 + 3 * i, 'Vérification des meilleures équipes…');
+      await sleep0();
+      if (stop()) return null;
+    }
+    finals.sort((a, b) => b.floor - a.floor);
+    const current = (m.team || []).map((uid) => m.pool.find((x) => x.uid === uid)).filter(Boolean).map((x) => ({ ...x, level: Math.min(100, x.level ?? 100) }));
+    const now = current.length === R.TEAM ? finals.find((t) => t.uids.slice().sort().join() === uidsOf(current)) || report(current) : null;
+    say(100, 'Terminé');
+    return { theme: m.theme, teams: finals, mine: now, runs: NF, fights, wild: wild.length, guard: guard.length };
+  }
+
   // --- boss de Pokéblocs ---
   // The game's own calculation, rewritten: 150 seconds against a boss that goes up one step each time its HP bar is
   // emptied; each Pokémon hits about every 1.1 s with its best move against the boss, plus a special attack (×3) every
@@ -1133,8 +1523,8 @@ globalThis.PCECalcHandler = function (EngineModule) {
         cancelled.add(m.target);
         return;
       }
-      if (m.type === 'candy' || m.type === 'bloc') {
-        const result = await (m.type === 'candy' ? candy : bloc)(m, post);
+      if (m.type === 'candy' || m.type === 'bloc' || m.type === 'under') {
+        const result = await ({ candy, bloc, under })[m.type](m, post);
         post({ type: m.type, id: m.id, result });
         cancelled.delete(m.id);
         return;

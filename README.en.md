@@ -15,7 +15,7 @@ thousands of battles, gives you your win rate and puts the team in place for you
 - **The best teams** with your own Pokémon, in Normal, in Elite I to V and in Shiny Elite.
 - **Who to raise first**: the rank or level that adds the most to your win rate.
 - **The ideal team** among all the Pokémon in the game, and the ones you still have to catch.
-- **Events**: Mega Raid, Arceus, Candy Factory, Pokéblock boss.
+- **Events**: Mega Raid, Underground, Arceus, Candy Factory, Pokéblock boss.
 - **Your Shiny Pokédex**: what to catch, and where.
 
 **Contents**: [Install](#install) · [First steps](#first-steps) · [Everything the tool can do](#everything-the-tool-can-do) ·
@@ -187,12 +187,18 @@ taste for each. The tool shows the ones you already own.
 
 <table>
 <tr>
-<td width="33%"><img src="docs/images/en/raid-mega.png" alt="Legendary Mega Raid" width="250"></td>
-<td width="33%"><img src="docs/images/en/arceus.png" alt="Arceus, World boss" width="250"></td>
-<td width="33%"><img src="docs/images/en/fabrique.png" alt="Candy Factory" width="250"></td>
+<td width="50%"><img src="docs/images/en/raid-mega.png" alt="Legendary Mega Raid" width="250"></td>
+<td width="50%"><img src="docs/images/en/souterrain.png" alt="Underground" width="250"></td>
 </tr>
 <tr>
 <td valign="top"><b>Mega Raid</b>: this week's Mega, your steps and the best team.</td>
+<td valign="top"><b>Underground</b>: the best team for each of the 12 places, the floor reached and the loot.</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/images/en/arceus.png" alt="Arceus, World boss" width="250"></td>
+<td width="50%"><img src="docs/images/en/fabrique.png" alt="Candy Factory" width="250"></td>
+</tr>
+<tr>
 <td valign="top"><b>Arceus</b>: your 3 attacks on the shield and the catch team.</td>
 <td valign="top"><b>Candy Factory</b> and <b>Pokéblock boss</b>: the team that goes the furthest, with the type or the boss of the day.</td>
 </tr>

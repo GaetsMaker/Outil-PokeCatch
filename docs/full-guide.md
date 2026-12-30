@@ -6,6 +6,7 @@ Everything the tool does, in detail. To install it and get started, read the [us
 - [The calculator](#the-calculator)
 - [The ideal team (all the Pokémon in the game)](#the-ideal-team-all-the-pokémon-in-the-game)
 - [The Pokémon worth catching](#the-pokémon-worth-catching)
+- [Underground](#underground)
 - [Candy Factory and Pokéblock boss](#candy-factory-and-pokéblock-boss)
 - [Legendary Mega Raid](#legendary-mega-raid)
 - [Arceus (World boss)](#arceus-world-boss)
@@ -30,7 +31,7 @@ The calculator has **4 tabs** (at the top, always visible):
 |---|---|
 | **Legendaries** | the choice of the legendary and the difficulty, the search options (folded under **Search options**: levels, Day Care and Underground, lent Pokémon), the best teams with your box |
 | **Progress** | **Who to raise** (and “Rank by rank”) and **Ideal team** (with the Pokémon worth catching), against the legendary and the Elite tier chosen in the 1st tab (shown at the top, with **Change**) |
-| **Events** | **Mega Raid**, **Arceus**, Candy **Factory**, **Pokéblocks** |
+| **Events** | **Mega Raid**, **Underground**, **Arceus**, Candy **Factory**, **Pokéblocks** |
 | **Tools** | **My box**, **Test a team**, **Shiny Pokédex** |
 
 The long explanations are folded under **ⓘ How it works**. Only the tab on screen is drawn: the others are drawn when you open them,
@@ -86,6 +87,30 @@ win rate the most against the chosen legendary and Elite tier:
 - for each one, **where to find it** (chapter and place, how a legendary is met, what it evolves from), from the guide's data.
 
 10 to 20 seconds on a computer.
+
+## Underground
+
+**Events** tab, **Underground**: the best team of 3 Pokémon for each of the **12 places** (Flooded, Volcanic, Crystal, Shadowy, Ancient,
+Tunnels, Overgrown, Industrial, Frozen, Boneyard, Hideout, Meteorite). The ones the game offers you right now come first, marked “offered”.
+
+- Tap a place, then **Best team for this place**; or **All 12 places at once**. 1 to 4 seconds per place on a computer, a little more on
+  a phone.
+- For each team: the floor reached **on average**, the range where it stops 8 times out of 10, your chances of clearing floors 50, 75, 100,
+  150, 200…, and, for each starting floor you have unlocked, the time, Shards and Geodes (averages).
+- The best team found is compared with the one ready in your game for this place, otherwise with the one that holds your record there.
+- **Only Pokémon that are free today**: a Pokémon only goes once a day. Tick this box for your 2nd team of the day: the tool leaves out
+  those already sent and those in the team ready in another slot.
+- **Put this team in the game**: the tool opens the Underground tab, then the team of the free slot that offers this place, and taps the 3
+  Pokémon. It never sends the expedition: you are the one who taps “Start”. The button only shows if one of your free slots offers this
+  place.
+
+The search plays whole expeditions with the rules read in the game's code (v0.6.354): every foe is of the place's 3 types, drawn from the
+Pokémon of the regions you have finished, from level 30 on the 1st floor to level 100 on floor 101; foes gain a rank every 50 floors from floor
+100; a guardian with doubled stats every 10 floors; one or two more battles per floor after floor 250; the team is only healed at camps (17% of
+floors) and before each guardian, and keeps its HP and statuses in between. One Mega at most and a single borrowed Pokémon per team.
+
+Limits: the game draws an expedition's foes at random, nobody can know them in advance; the figures are averages over 80 simulated
+expeditions. The loot bonus of a Pokémon lent by a friend is not counted.
 
 ## Candy Factory and Pokéblock boss
 

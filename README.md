@@ -15,7 +15,7 @@ Outil gratuit et **non officiel**, en français et en anglais (il suit la langue
 - **Les meilleures équipes** avec tes Pokémon, en normal, en Élite I à V et en Élite chromatique.
 - **Qui monter en priorité** : le rang ou le niveau qui te fait gagner le plus de %.
 - **L'équipe idéale** parmi tous les Pokémon du jeu, et ceux qu'il te reste à attraper.
-- **Les événements** : Raid Méga, Arceus, Fabrique de bonbons, boss des Pokéblocs.
+- **Les événements** : Raid Méga, Souterrain, Arceus, Fabrique de bonbons, boss des Pokéblocs.
 - **Ton Pokédex chromatique** : quoi attraper, et où.
 
 **Sommaire** : [Installer](#installer) · [Premiers pas](#premiers-pas) · [Tout ce que l'outil sait faire](#tout-ce-que-loutil-sait-faire) ·
@@ -188,12 +188,18 @@ avec le bon goût pour chacun. L'outil indique ceux que tu as déjà.
 
 <table>
 <tr>
-<td width="33%"><img src="docs/images/raid-mega.png" alt="Raid Méga légendaire" width="250"></td>
-<td width="33%"><img src="docs/images/arceus.png" alt="Arceus, world boss" width="250"></td>
-<td width="33%"><img src="docs/images/fabrique.png" alt="Fabrique de bonbons" width="250"></td>
+<td width="50%"><img src="docs/images/raid-mega.png" alt="Raid Méga légendaire" width="250"></td>
+<td width="50%"><img src="docs/images/souterrain.png" alt="Souterrain" width="250"></td>
 </tr>
 <tr>
 <td valign="top"><b>Raid Méga</b> : la Méga de la semaine, tes étapes et la meilleure équipe.</td>
+<td valign="top"><b>Souterrain</b> : la meilleure équipe pour chacun des 12 souterrains, l'étage atteint et le butin.</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/images/arceus.png" alt="Arceus, world boss" width="250"></td>
+<td width="50%"><img src="docs/images/fabrique.png" alt="Fabrique de bonbons" width="250"></td>
+</tr>
+<tr>
 <td valign="top"><b>Arceus</b> : tes 3 attaques du bouclier et l'équipe de capture.</td>
 <td valign="top"><b>Fabrique de bonbons</b> et <b>boss des Pokéblocs</b> : l'équipe qui va le plus loin, avec le type ou le boss du jour.</td>
 </tr>

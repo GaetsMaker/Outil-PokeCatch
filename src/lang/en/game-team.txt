@@ -103,3 +103,9 @@
 + / ${job.mons.length} placed ${pour}. ${
 - `Le placement a échoué : ${
 + `Placing the team failed: ${
+- `du <b>Souterrain</b> (${esc(job.boss)})`, go: 'Ouverture du <b>Souterrain</b>…', pour: (job) => `pour le <b>Souterrain</b> (${esc(job.boss)})`
++ `<b>Underground</b> (${esc(job.boss)})`, go: 'Opening the <b>Underground</b>…', pour: (job) => `for the <b>Underground</b> (${esc(job.boss)})`
+- la: 'l’onglet Souterrain, page Expéditions,'
++ la: 'the Underground tab, Expeditions page,'
+- `Aucun de tes emplacements libres ne propose le souterrain « ${esc(job.boss)} » en ce moment.`
++ `None of your free slots offers “${esc(job.boss)}” right now.`

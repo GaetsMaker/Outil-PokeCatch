@@ -6,6 +6,7 @@ Tout ce que fait l'outil, en détail. Pour l'installer et bien démarrer, lis d'
 - [Le calculateur](#le-calculateur)
 - [L'équipe idéale (tous les Pokémon du jeu)](#léquipe-idéale-tous-les-pokémon-du-jeu)
 - [Les Pokémon à aller chercher](#les-pokémon-à-aller-chercher)
+- [Souterrain](#souterrain)
 - [Fabrique de bonbons et boss des Pokéblocs](#fabrique-de-bonbons-et-boss-des-pokéblocs)
 - [Raid Méga légendaire](#raid-méga-légendaire)
 - [Arceus (world boss)](#arceus-world-boss)
@@ -30,7 +31,7 @@ Le calculateur est rangé en **4 onglets** (en haut, toujours visibles) :
 |---|---|
 | **Légendaires** | le choix du légendaire et de la difficulté, les options du calcul (repliées sous **Options du calcul** : niveaux, pension et Souterrain, Pokémon prêtés), les meilleures équipes avec ta boîte |
 | **Progresser** | **Qui monter** (et « Rang par rang ») et **Équipe idéale** (avec les Pokémon à aller chercher), contre le légendaire et l'Élite choisis dans le 1er onglet (rappelés en haut, avec **Changer**) |
-| **Événements** | **Raid Méga**, **Arceus**, **Fabrique** de bonbons, **Pokéblocs** |
+| **Événements** | **Raid Méga**, **Souterrain**, **Arceus**, **Fabrique** de bonbons, **Pokéblocs** |
 | **Outils** | **Ma boîte**, **Tester une équipe**, **Pokédex chromatique** |
 
 Les longues explications sont repliées sous **ⓘ Comment ça marche**. Seul l'onglet affiché est dessiné : les autres le sont
@@ -92,6 +93,32 @@ feraient le plus monter ton % contre le légendaire et l'Élite choisis :
 - pour chacun, **où le trouver** (chapitre et lieu, comment rencontrer un légendaire, de quoi il évolue), d'après les données du guide.
 
 Compte 10 à 20 secondes sur ordinateur.
+
+## Souterrain
+
+Onglet **Événements**, **Souterrain** : la meilleure équipe de 3 Pokémon pour chacun des **12 souterrains** (Inondés, Volcaniques,
+Cristaux, Obscurs, Anciens, Galeries, Luxuriants, Industriels, Gelés, Ossuaire, Repaire, Météorite). Ceux que le jeu te propose en ce
+moment sont en tête de liste, marqués « proposé ».
+
+- Touche un souterrain, puis **Meilleure équipe pour ce souterrain** ; ou **Les 12 souterrains d'un coup**. Compte 1 à 4 secondes par
+  souterrain sur ordinateur, un peu plus sur téléphone.
+- Pour chaque équipe : l'étage atteint **en moyenne**, l'intervalle où elle s'arrête 8 fois sur 10, tes chances de passer les étages
+  50, 75, 100, 150, 200…, et, pour chaque étage de départ déjà débloqué, la durée, les Éclats et les Géodes (des moyennes).
+- L'équipe conseillée est comparée à celle qui est prête dans ton jeu pour ce souterrain, sinon à celle qui y tient ton record.
+- **Seulement les Pokémon libres aujourd'hui** : un Pokémon ne part qu'une fois par jour. Coche cette case pour ta 2e équipe du jour :
+  l'outil laisse de côté ceux qui sont déjà partis et ceux de l'équipe prête dans un autre emplacement.
+- **Mettre cette équipe dans le jeu** : l'outil ouvre l'onglet Souterrain, puis l'équipe de l'emplacement libre qui propose ce
+  souterrain, et touche les 3 Pokémon. Il ne lance jamais l'expédition : c'est toi qui touches « En route ». Le bouton n'apparaît que
+  si un de tes emplacements libres propose ce souterrain.
+
+Le calcul joue des expéditions entières avec les règles lues dans le code du jeu (v0.6.354) : tous les adversaires sont des 3 types du
+souterrain, tirés parmi les Pokémon des régions que tu as finies, du niveau 30 au 1er étage au niveau 100 à l'étage 101 ; ils prennent
+un rang tous les 50 étages à partir de l'étage 100 ; un gardien aux stats doublées tous les 10 étages ; un ou deux combats de plus par
+étage après l'étage 250 ; l'équipe n'est soignée qu'aux campements (17 % des étages) et avant chaque gardien, et garde ses PV et ses
+statuts entre-temps. Une Méga au plus et un seul Pokémon prêté par équipe.
+
+Limites : les adversaires d'une expédition sont tirés au hasard par le jeu, personne ne peut les connaître d'avance ; les chiffres
+sont des moyennes sur 80 expéditions simulées. Le bonus de butin d'un Pokémon prêté par un ami n'est pas compté.
 
 ## Fabrique de bonbons et boss des Pokéblocs
 

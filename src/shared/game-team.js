@@ -8,6 +8,8 @@
 // PCEGameTeam.start(job, { auto }) with auto = true (the button on the legendary's own page): the window closes by itself once
 // everyone is in place; and job = { zoneId, region, mega, boss, tier (text), tierNum (0 normal, 1-5 Élite,
 //   6 shiny Élite), mons: [{ uid, id, num, name, where }] }
+// or, for the Underground, job = { kind: 'under', theme, boss (its name), size: 3, mons }: its tab is opened and the team of the
+// free slot that offers this place is filled (nothing is sent);
 // or, for the two daily modes of the Raids tab, job = { kind: 'candy' | 'bloc', size (6 or 10), mons }: the mode's page is
 // opened the way a player would (the Raids tab, then the mode's card) and its "Choisir l'équipe" window is used the same way.
 // Also job = { kind: 'where', name, mons: [{ id, num, name, region }] } (a species, then what it evolves from): the place
@@ -33,6 +35,13 @@ globalThis.PCEGameTeam = (() => {
       de: (job) => `du <b>Raid Méga</b> (${esc(job.boss)})`, go: 'Ouverture du <b>Raid Méga légendaire</b> (onglet Raids)…', pour: (job) => `pour le <b>Raid Méga</b> (${esc(job.boss)})`,
       la: 'le Raid Méga légendaire (onglet Raids)',
       busy: (job) => `Le Raid Méga ouvert dans le jeu n’est pas celui de ${esc(job.boss)} : le jeu ne laisse préparer que l’équipe de la Méga de la semaine (ou de la prochaine).` },
+    // the Underground: its own tab, one box per slot; the free slot that offers this place has the 3 buttons of its team
+    under: { open: openUnder, root: '#ug-root',
+      find: (job) => [...document.querySelectorAll('#ug-root .ug-bay.idle')].filter((b) => b.querySelector(`.ug-scene.t-${CSS.escape(job.theme)}`))
+        .map((b) => [...b.querySelectorAll('[data-ug-slot]')].find((x) => !x.disabled && seen(x))).find(Boolean) || null,
+      de: (job) => `du <b>Souterrain</b> (${esc(job.boss)})`, go: 'Ouverture du <b>Souterrain</b>…', pour: (job) => `pour le <b>Souterrain</b> (${esc(job.boss)})`,
+      la: 'l’onglet Souterrain, page Expéditions,',
+      busy: (job) => `Aucun de tes emplacements libres ne propose le souterrain « ${esc(job.boss)} » en ce moment.` },
   };
   const evText = (v, job) => (typeof v === 'function' ? v(job) : v);
   const seen = (el) => !!el && el.getClientRects().length > 0;
@@ -226,6 +235,7 @@ globalThis.PCEGameTeam = (() => {
   // A Méga raid has its own page (Raids, Méga), whose button is data-mr-team (data-mr-tier: 1-5 Élite, 6 shiny, 7 normal).
   function teamButton(job) {
     const ev = EVENTS[job.kind];
+    if (ev?.find) return ev.find(job);
     if (ev) {
       const all = [...document.querySelectorAll(evText(ev.team, job))].filter((b) => !b.disabled);
       return all.find(seen) || null;
@@ -286,6 +296,29 @@ globalThis.PCEGameTeam = (() => {
     card().click();
     // the day's boss may take a moment to load before its button shows
     return !!(await until(() => me.cancelled || teamButton(job), 3500)) && !me.cancelled;
+  }
+
+  // the game's Souterrain tab, on its Expéditions page (nothing is sent: the player taps « En route »)
+  async function openUnder(job, me) {
+    const on = () => document.querySelector('#screen-underground.active');
+    if (!on()) {
+      const tab = document.querySelector('button[data-screen="underground"]');
+      if (!tab) return false;
+      tab.click();
+      if (!(await until(() => me.cancelled || on(), 1500)) && !me.cancelled) {
+        // the menu group may have to be open first
+        tab.closest('.nav-grp')?.querySelector('.nav-grp-h')?.click();
+        await wait(250);
+        tab.click();
+        await until(() => me.cancelled || on(), 2500);
+      }
+      if (me.cancelled || !on()) return false;
+      await wait(300);
+    }
+    if (teamButton(job)) return true;
+    const page = document.querySelector('#ug-root [data-ug-tab="exp"]');
+    if (page && !page.classList.contains('on')) page.click();
+    return !!(await until(() => me.cancelled || teamButton(job), 2500)) && !me.cancelled;
   }
 
   // ---------- where to catch a Pokémon ----------
@@ -456,7 +489,7 @@ globalThis.PCEGameTeam = (() => {
       let btn = teamButton(job);
       if (!btn) {
         banner(ev ? ev.go : `Ouverture de la zone de ${label} sur la carte…`, { busy: true, cancel: true, top: true });
-        await (ev ? openEvent(job, me) : openZone(job, me)).catch(() => false);
+        await (ev ? (ev.open || openEvent)(job, me) : openZone(job, me)).catch(() => false);
         if (me.cancelled) return { ok: false };
         btn = teamButton(job);
       }

@@ -1,5 +1,18 @@
 [
   {
+    "version": "1.18.0",
+    "notes": [
+      "Nouveau dans Événements : le Souterrain. Pour chacun des 12 souterrains, l’addon cherche dans ta boîte les 3 Pokémon qui descendent le plus bas, un par un ou les 12 d’un coup.",
+      "Pour chaque équipe : l’étage atteint en moyenne, tes chances de passer les étages 50, 75, 100, 150…, la durée, les Éclats et les Géodes selon l’étage de départ, et la comparaison avec ton équipe du jeu ou celle de ton record.",
+      "Un bouton met l’équipe dans l’emplacement du jeu qui propose ce souterrain (c’est toi qui la fais partir), et « Seulement les Pokémon libres aujourd’hui » donne ta 2e équipe du jour, puis la suivante."
+    ],
+    "en": [
+      "New in Events: the Underground. For each of its 12 places, the add-on looks in your box for the 3 Pokémon that go down the deepest, one place at a time or all 12 at once.",
+      "For each team: the floor reached on average, your chances of clearing floors 50, 75, 100, 150…, the time, Shards and Geodes for each starting floor, and how it compares with your team in the game or the one that holds your record.",
+      "A button puts the team in the game’s slot that offers this place (you are the one who sends it), and “Only Pokémon that are free today” gives your 2nd team of the day, then the next one."
+    ]
+  },
+  {
     "version": "1.17.1",
     "notes": [
       "Correction : les pourcentages contre Primo-Groudon et les 7 autres raids Méga étaient faux. Ces boss ont leur propre météo (contre Primo-Groudon, les attaques Eau font moitié moins de dégâts) : elle est maintenant comptée, et écrite à côté du nom du boss.",
